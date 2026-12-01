@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جلسه ۱۳: اثر هال — از شک تا یقین | سیستم‌های اندازه‌گیری و کنترل</title>
+<meta name="description" content="جلسه سیزدهم: کشف اثر هال در ۱۸۷۹ و انقلاب در سنسورهای اندازه‌گیری صنعتی">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+:root{
+  --accent:#06b6d4; --accent2:#3b82f6; --success:#00d4aa; --danger:#ff4757;
+  --purple:#a855f7; --pink:#ec4899; --gold:#ffb700; --dark:#050818;
+  --bg:#070b1e; --card:rgba(255,255,255,.04); --card-border:rgba(255,255,255,.08);
+  --text:#e8eaf2; --text-dim:rgba(232,234,242,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',sans-serif;
+  background:
+    radial-gradient(ellipse at top right, rgba(6,182,212,.10), transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(59,130,246,.10), transparent 50%),
+    linear-gradient(180deg,#070b1e 0%, #0a1024 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.8;
+  overflow-x:hidden;
+}
+.progress-bar{position:fixed;top:0;right:0;height:5px;background:linear-gradient(90deg,#06b6d4,#3b82f6,#a855f7,#ec4899,#06b6d4);background-size:400% 100%;width:0;transition:width .6s cubic-bezier(.4,0,.2,1);z-index:1000;box-shadow:0 0 20px rgba(6,182,212,.8);animation:gradientFlow 3s linear infinite}
+@keyframes gradientFlow{0%{background-position:0 0}100%{background-position:400% 0}}
+.top-nav{position:fixed;top:0;right:0;left:0;z-index:900;background:rgba(7,11,30,.85);backdrop-filter:blur(18px);border-bottom:1px solid rgba(6,182,212,.15);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.92rem}
+.nav-brand .badge{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#050818;padding:3px 10px;border-radius:20px;font-size:.75rem;font-weight:900}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-size:.8rem;padding:6px 12px;border-radius:10px;transition:all .25s ease;white-space:nowrap}
+.nav-links a:hover{color:var(--accent);background:rgba(6,182,212,.1)}
+.nav-menu-btn{display:none;background:none;border:none;color:var(--text);font-size:1.2rem;cursor:pointer}
+@media(max-width:780px){
+  .nav-links{display:none;position:absolute;top:100%;right:0;left:0;flex-direction:column;background:rgba(7,11,30,.98);padding:12px;border-bottom:1px solid rgba(6,182,212,.15)}
+  .nav-links.open{display:flex}
+  .nav-menu-btn{display:block}
+  .nav-links a{padding:10px 14px}
+}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 20px 40px;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 30% 40%, rgba(6,182,212,.25), transparent 40%),radial-gradient(circle at 70% 60%, rgba(59,130,246,.25), transparent 40%),radial-gradient(circle at 50% 80%, rgba(168,85,247,.2), transparent 40%)}
+.hero-content{max-width:980px;position:relative;z-index:2}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.4);padding:8px 18px;border-radius:30px;font-size:.82rem;color:var(--accent);margin-bottom:22px;backdrop-filter:blur(10px)}
+.hero h1{font-size:clamp(2.2rem,7vw,4.6rem);font-weight:900;line-height:1.15;background:linear-gradient(135deg,#fff 0%,#06b6d4 40%,#3b82f6 70%,#a855f7 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px}
+.hero .subtitle{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--text-dim);font-weight:300;margin-bottom:8px}
+.hero .en-title{font-size:clamp(.85rem,2vw,1.05rem);color:var(--accent);font-family:'Fira Code',monospace;direction:ltr;margin-bottom:26px;letter-spacing:.5px}
+.hero .lead{font-size:1.05rem;color:var(--text-dim);max-width:760px;margin:0 auto 28px;line-height:2}
+.hero-meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.hero-meta .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--card-border);padding:9px 16px;border-radius:30px;font-size:.82rem;color:var(--text)}
+.hero-meta .pill i{color:var(--accent)}
+.scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--text-dim);font-size:1.4rem;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+.slide{max-width:1180px;margin:0 auto;padding:70px 20px;position:relative}
+.slide-title{display:flex;align-items:center;gap:14px;margin-bottom:30px;flex-wrap:wrap}
+.title-icon-wrap{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(6,182,212,.18),rgba(59,130,246,.12));border:1px solid rgba(6,182,212,.3);font-size:1.5rem;color:var(--accent);flex-shrink:0}
+.slide-title h2{font-size:clamp(1.4rem,3.5vw,2rem);font-weight:800;color:#fff}
+.subtitle-bar{flex:1;height:3px;background:linear-gradient(90deg,var(--accent),transparent);border-radius:3px;min-width:60px}
+.content-body{color:var(--text)}
+.content-body p{margin-bottom:14px;color:var(--text-dim);line-height:2}
+.content-body strong{color:var(--accent)}
+.content-body ul{list-style:none;margin:14px 0;padding:0}
+.content-body ul li{position:relative;padding-right:26px;margin-bottom:10px;color:var(--text-dim)}
+.content-body ul li::before{content:'▸';position:absolute;right:0;top:0;color:var(--accent);font-weight:bold}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:20px 0}
+.info-card{background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--card-border);border-right:4px solid var(--accent);border-radius:18px;padding:20px;transition:all .3s ease}
+.info-card:hover{transform:translateY(-4px);border-color:rgba(6,182,212,.4);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.info-icon{font-size:1.5rem;color:var(--accent);margin-bottom:10px}
+.info-card h5{font-size:1rem;color:#fff;margin-bottom:8px;font-weight:700}
+.info-card p{font-size:.88rem;color:var(--text-dim);line-height:1.8}
+.hint,.tip,.warn{border-radius:14px;padding:14px 18px;margin:14px 0;font-size:.92rem;line-height:1.9;display:flex;gap:12px;align-items:flex-start}
+.hint{background:rgba(6,182,212,.08);border-right:4px solid var(--accent);color:rgba(255,255,255,.92)}
+.tip{background:rgba(0,212,170,.08);border-right:4px solid var(--success);color:rgba(255,255,255,.92)}
+.warn{background:rgba(255,71,87,.08);border-right:4px solid var(--danger);color:rgba(255,255,255,.92)}
+.hint i,.tip i,.warn i{font-size:1.1rem;margin-top:4px;flex-shrink:0}
+.hint i{color:var(--accent)} .tip i{color:var(--success)} .warn i{color:var(--danger)}
+.sensor-table-wrap{overflow-x:auto;margin:18px 0;border-radius:18px;border:1px solid var(--card-border)}
+table.sensor-table{width:100%;border-collapse:collapse;min-width:560px;background:rgba(255,255,255,.02)}
+table.sensor-table th{background:linear-gradient(135deg,rgba(6,182,212,.2),rgba(59,130,246,.12));color:#fff;padding:14px 16px;text-align:right;font-weight:700;font-size:.85rem;border-bottom:2px solid rgba(6,182,212,.3)}
+table.sensor-table td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem;color:var(--text-dim)}
+table.sensor-table tr:hover td{background:rgba(6,182,212,.04)}
+table.sensor-table td.sensor-name{color:var(--accent);font-weight:600}
+.figure{display:block;max-width:100%;margin:18px auto;border-radius:20px;border:1px solid var(--card-border);background:rgba(255,255,255,.02);box-shadow:0 14px 40px rgba(0,0,0,.4);height:auto}
+@media(max-width:640px){.figure{max-width:100% !important;width:100% !important;}}
+.figure-caption{text-align:center;color:var(--text-dim);font-size:.82rem;margin-top:8px;font-style:italic}
+.sim-section{padding:60px 0}
+.sim-container{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1180px;margin:0 auto}
+@media(max-width:780px){.sim-container{grid-template-columns:1fr}}
+.sim-panel{background:linear-gradient(145deg,rgba(10,14,39,.7),rgba(30,40,70,.4));border:1px solid rgba(6,182,212,.25);border-radius:20px;padding:22px}
+.sim-panel h4{color:var(--accent);margin-bottom:14px;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.sim-canvas{background:radial-gradient(circle at 50% 50%, rgba(6,182,212,.05), transparent 70%),#04060f;border-radius:14px;border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sim-controls{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.sim-controls label{font-size:.85rem;color:var(--text-dim);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sim-controls input[type=range]{width:100%;accent-color:var(--accent);height:6px}
+.sim-value{font-family:'Fira Code',monospace;color:var(--accent);font-weight:700;min-width:70px;text-align:left;direction:ltr}
+.sim-readout{background:rgba(0,0,0,.3);border:1px solid rgba(0,212,170,.25);border-radius:12px;padding:14px;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sim-readout .item{font-size:.82rem}
+.sim-readout .item .label{color:var(--text-dim);display:block;margin-bottom:4px}
+.sim-readout .item .val{font-family:'Fira Code',monospace;font-size:1.1rem;font-weight:700;color:var(--success);direction:ltr}
+.led-indicator{width:18px;height:18px;border-radius:50%;background:#1a1a1a;box-shadow:inset 0 0 6px rgba(0,0,0,.5);transition:all .2s ease;display:inline-block;margin-left:6px;vertical-align:middle}
+.led-indicator.on{background:var(--success);box-shadow:0 0 14px var(--success), inset 0 0 4px rgba(255,255,255,.4)}
+.led-indicator.on.red{background:var(--danger);box-shadow:0 0 14px var(--danger), inset 0 0 4px rgba(255,255,255,.4)}
+.led-indicator.on.amber{background:var(--gold);box-shadow:0 0 14px var(--gold), inset 0 0 4px rgba(255,255,255,.4)}
+.quiz-container{background:linear-gradient(145deg,rgba(10,14,39,.9),rgba(30,40,70,.7));border-radius:24px;padding:26px;border:2px solid rgba(168,85,247,.4);max-width:900px;margin:0 auto}
+.quiz-progress{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.quiz-progress .bar{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}
+.quiz-progress .bar .fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));width:0;transition:width .4s ease;border-radius:6px}
+.quiz-progress .count{font-size:.85rem;color:var(--text-dim);font-family:'Fira Code',monospace;direction:ltr}
+.quiz-question{font-size:1.05rem;color:#fff;margin-bottom:18px;font-weight:700;line-height:1.9}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+@media(max-width:700px){.quiz-options{grid-template-columns:1fr}}
+.quiz-option{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 18px;color:#fff;cursor:pointer;transition:all .3s ease;text-align:right;font-family:'Vazirmatn',sans-serif;font-size:.88rem;line-height:1.7}
+.quiz-option:hover{background:rgba(168,85,247,.15);border-color:var(--purple)}
+.quiz-option.correct{background:rgba(0,212,170,.2);border-color:var(--success);color:var(--success)}
+.quiz-option.incorrect{background:rgba(255,71,87,.2);border-color:var(--danger);color:var(--danger)}
+.quiz-option.disabled{cursor:not-allowed;opacity:.6}
+.quiz-feedback{background:rgba(255,255,255,.05);border-radius:14px;padding:14px;font-size:.88rem;line-height:1.8;margin-top:10px;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.success{background:rgba(0,212,170,.1);border-right:4px solid var(--success);color:rgba(255,255,255,.9)}
+.quiz-feedback.error{background:rgba(255,71,87,.1);border-right:4px solid var(--danger);color:rgba(255,255,255,.9)}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.btn{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;border:none;padding:10px 22px;border-radius:30px;font-family:'Vazirmatn',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(168,85,247,.4)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.outline{background:transparent;border:1px solid var(--card-border);color:var(--text-dim)}
+.btn.outline:hover{border-color:var(--accent);color:var(--accent);box-shadow:none}
+.quiz-score{font-size:.9rem;color:var(--text-dim);font-family:'Fira Code',monospace;direction:ltr}
+.quiz-score b{color:var(--accent)}
+.accordion{margin:20px 0;border-radius:16px;overflow:hidden;border:1px solid var(--card-border)}
+.acc-item{background:rgba(255,255,255,.02);border-bottom:1px solid var(--card-border)}
+.acc-item:last-child{border-bottom:none}
+.acc-head{padding:16px 20px;cursor:pointer;display:flex;align-items:center;gap:12px;font-weight:600;color:#fff;transition:all .25s ease;font-size:.95rem}
+.acc-head:hover{background:rgba(6,182,212,.05);color:var(--accent)}
+.acc-head .acc-icon{color:var(--accent);transition:transform .25s ease;width:24px;text-align:center}
+.acc-item.open .acc-icon{transform:rotate(90deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 20px}
+.acc-item.open .acc-body{max-height:2400px;padding:0 20px 18px}
+.acc-body p{color:var(--text-dim);font-size:.9rem;line-height:2;margin:8px 0}
+.code-block{background:#04060f;border:1px solid rgba(6,182,212,.2);border-radius:14px;padding:16px 18px;overflow-x:auto;margin:16px 0;direction:ltr;text-align:left;font-family:'Fira Code',monospace;font-size:.82rem;line-height:1.7;color:#a8e6cf}
+.code-block .kw{color:#c792ea} .code-block .str{color:#c3e88d} .code-block .com{color:#5c6370;font-style:italic} .code-block .fn{color:#82aaff} .code-block .num{color:#f78c6c}
+.chart-card{background:linear-gradient(145deg,rgba(10,14,39,.7),rgba(30,40,70,.4));border:1px solid var(--card-border);border-radius:20px;padding:20px;margin:18px 0}
+.chart-card h4{color:var(--accent);margin-bottom:12px;font-size:1rem;display:flex;align-items:center;gap:8px}
+.chart-wrapper{position:relative;width:100%;height:340px}
+.chart-wrapper.tall{height:420px}
+@media(max-width:640px){.chart-wrapper{height:280px}.chart-wrapper.tall{height:340px}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0;border-bottom:1px solid var(--card-border)}
+.tab{background:transparent;border:none;color:var(--text-dim);padding:10px 18px;cursor:pointer;font-family:'Vazirmatn',sans-serif;font-size:.88rem;border-bottom:3px solid transparent;transition:all .25s ease;font-weight:600}
+.tab:hover{color:var(--accent)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-panel{display:none;padding:20px 0;animation:fadeIn .35s ease}
+.tab-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.phase-track{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}
+@media(max-width:640px){.phase-track{grid-template-columns:1fr}}
+.phase-item{background:rgba(255,255,255,.03);border:1px solid var(--card-border);border-right:4px solid var(--accent);border-radius:14px;padding:14px}
+.phase-item.p2{border-right-color:var(--success)} .phase-item.p3{border-right-color:var(--purple)} .phase-item.p4{border-right-color:var(--pink)}
+.phase-item .num{font-size:1.4rem;font-weight:900;color:var(--accent);font-family:'Fira Code',monospace;direction:ltr}
+.phase-item.p2 .num{color:var(--success)} .phase-item.p3 .num{color:var(--purple)} .phase-item.p4 .num{color:var(--pink)}
+.phase-item .title{font-weight:700;color:#fff;margin:4px 0;font-size:.92rem}
+.phase-item .desc{font-size:.8rem;color:var(--text-dim);line-height:1.7}
+.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}
+.market-stat{background:linear-gradient(145deg,rgba(6,182,212,.06),rgba(59,130,246,.03));border:1px solid rgba(6,182,212,.2);border-radius:16px;padding:18px;text-align:center}
+.market-stat .val{font-size:1.8rem;font-weight:900;color:var(--accent);font-family:'Fira Code',monospace;direction:ltr}
+.market-stat .lbl{font-size:.82rem;color:var(--text-dim);margin-top:4px}
+.market-stat.green{background:linear-gradient(145deg,rgba(0,212,170,.06),rgba(0,212,170,.03));border-color:rgba(0,212,170,.2)}
+.market-stat.green .val{color:var(--success)}
+.market-stat.purple{background:linear-gradient(145deg,rgba(168,85,247,.06),rgba(168,85,247,.03));border-color:rgba(168,85,247,.2)}
+.market-stat.purple .val{color:var(--purple)}
+.timeline{position:relative;padding:20px 0;margin:20px 0}
+.timeline::before{content:'';position:absolute;right:20px;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent),var(--accent2),var(--purple),var(--pink));border-radius:3px}
+.timeline-item{position:relative;padding-right:55px;margin-bottom:24px}
+.timeline-item::before{content:'';position:absolute;right:13px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 12px var(--accent)}
+.timeline-item .year{font-family:'Fira Code',monospace;color:var(--accent);font-weight:900;font-size:1.1rem;direction:ltr;display:block;margin-bottom:4px}
+.timeline-item .ttl{color:#fff;font-weight:700;font-size:.95rem;margin-bottom:4px}
+.timeline-item .desc{color:var(--text-dim);font-size:.85rem;line-height:1.8}
+.app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+.app-card{background:rgba(255,255,255,.03);border:1px solid var(--card-border);border-radius:16px;padding:18px;transition:all .3s ease}
+.app-card:hover{transform:translateY(-3px);border-color:rgba(6,182,212,.4)}
+.app-card .icon{width:42px;height:42px;border-radius:10px;background:rgba(6,182,212,.1);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1.1rem;margin-bottom:10px}
+.app-card h5{color:#fff;font-size:.95rem;margin-bottom:6px}
+.app-card p{color:var(--text-dim);font-size:.82rem;line-height:1.7}
+.app-card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.app-card .tags span{font-size:.72rem;padding:3px 9px;border-radius:12px;background:rgba(168,85,247,.12);color:var(--purple)}
+.footer{text-align:center;padding:40px 20px;border-top:1px solid var(--card-border);color:var(--text-dim);font-size:.85rem;background:rgba(0,0,0,.3)}
+.footer a{color:var(--accent);text-decoration:none}
+.footer .credits{margin-top:10px;font-size:.78rem;color:rgba(232,234,242,.5)}
+.animate-in{opacity:0;transform:translateY(20px);transition:all .7s cubic-bezier(.2,.7,.2,1)}
+.animate-in.in{opacity:1;transform:translateY(0)}
+.mermaid-wrap{background:rgba(255,255,255,.02);border:1px solid var(--card-border);border-radius:16px;padding:18px;margin:18px 0;text-align:center;overflow-x:auto}
+.mermaid{display:inline-block;min-width:100%}
+.formula-box{background:linear-gradient(135deg,rgba(6,182,212,.08),rgba(168,85,247,.05));border:1px solid rgba(6,182,212,.25);border-radius:16px;padding:20px;margin:18px 0;text-align:center}
+.formula-box .formula{font-family:'Fira Code',monospace;font-size:1.3rem;color:var(--accent);direction:ltr;display:block;margin:8px 0;font-weight:700}
+.formula-box .var-list{font-size:.85rem;color:var(--text-dim);direction:ltr;text-align:right;display:inline-block;margin-top:8px}
+@media print{.top-nav,.progress-bar,.scroll-cue{display:none}body{background:#fff;color:#000}.slide{page-break-inside:avoid}}
+</style>
+</head>
+<body><div class="progress-bar" id="progressBar"></div>
+<nav class="top-nav"><div class="nav-brand"><span class="badge">جلسه ۱۳</span><span>اثر هال: از شک تا یقین</span></div><button class="nav-menu-btn" id="navMenuBtn"><i class="fas fa-bars"></i></button><div class="nav-links" id="navLinks"><a href="#hero">شروع</a><a href="#context">بستر تاریخی</a><a href="#maxwell">شک هال</a><a href="#exp">آزمایش</a><a href="#data">داده‌ها</a><a href="#model">دو مدل</a><a href="#lab">آزمایشگاه</a><a href="#chain">زنجیره سیگنال</a><a href="#abs">ABS و TPMS</a><a href="#quiz">کوییز</a></div></nav>
+<section class="hero" id="hero"><div class="hero-bg"></div><div class="hero-content">
+<div class="hero-chip animate-in"><i class="fas fa-magnet"></i> فاز ۳ — جلسه سیزدهم از ۲۴ · سه‌شنبه ۱۰ آذر ۱۴۰۵</div>
+<h1 class="animate-in">از شک تا یقین: کشف اثر هال و انقلاب در سنسورهای صنعتی</h1>
+<div class="subtitle animate-in">Hall Effect — از ناهنجاری آزمایشگاهی ۱۸۷۹ تا ABS و TPMS</div>
+<div class="en-title animate-in">Maxwell · Rowland · E. H. Hall · Gold Leaf · Hall Voltage · Gear-Tooth Sensor · ABS</div>
+<p class="lead animate-in">ادوین هال در ۲۴ سالگی با یک جمله از ماکسول دچار شک شد. نتیجهٔ این شک، پدیده‌ای است که امروز <strong style="color:var(--accent)">در هر خودرو ده‌ها بار</strong> سرعت چرخ‌ها را می‌خواند.</p>
+<div class="hero-meta animate-in"><span class="pill"><i class="fas fa-chalkboard-teacher"></i> دکتر مسعود گوهری‌منش</span><span class="pill"><i class="fas fa-scroll"></i> مقالهٔ اصلی ۱۸۷۹</span><span class="pill"><i class="fas fa-flask"></i> ۲ شبیه‌ساز + ۱ ماشین‌حساب</span><span class="pill"><i class="fas fa-graduation-cap"></i> کوییز ۸ سؤالی</span></div></div><div class="scroll-cue animate-in"><i class="fas fa-chevron-down"></i></div></section>
+<section class="slide" id="context"><div class="slide-title animate-in"><div class="title-icon-wrap"><i class="fas fa-landmark"></i></div><h2>🌍 بستر تاریخی — ایران و آمریکا در یک سال</h2><span class="subtitle-bar"></span></div><div class="content-body"><p class="animate-in">مطالعهٔ تاریخ، جلوگیری از تکرار اشتباهات گذشته است؛ مهندسِ مؤثر نیازمند درک بستر اجتماعی است. دو تصویر از سال ۱۸۷۹ میلادی (۱۲۵۷ شمسی):</p><div class="timeline animate-in"><div class="timeline-item"><span class="year">۱۲۵۷ ش — ایران</span><div class="ttl">اوج دوران قحطی بزرگ</div><div class="desc">سیاست‌های مخرب کشت اجباری خشخاش و پنبه به‌جای گندم؛ دومین سفر تفریحی ناصرالدین‌شاه به اروپا.</div></div><div class="timeline-item"><span class="year">۱۲۵۷ ش — روشنایی</span><div class="ttl">تولد علامه علی‌اکبر دهخدا</div><div class="desc">تلاش‌های پیشگامانهٔ بانو طوبی آزموده برای تأسیس اولین مدارس دخترانه.</div></div><div class="timeline-item"><span class="year">۱۸۷۹ م — آمریکا</span><div class="ttl">ادوین هال، ۲۴ ساله</div><div class="desc">مقاله‌ای منتشر می‌کند که فیزیک الکتریسیته را متحول می‌سازد؛ دانشگاه جانز هاپکینز (بالتیمور) زیر نظر هنری رولند.</div></div><div class="timeline-item"><span class="year">۱۸۹۷ م</span><div class="ttl">کشف الکترون (جی.جی. تامسون)</div><div class="desc">هال ۱۸ سال پیش از شناخت حامل بار، اثرش را اندازه گرفته بود؛ یکی از دلایل ابهام در تفسیر علامت ولتاژ.</div></div><div class="timeline-item"><span class="year">۱۹۸۰ م</span><div class="ttl">اثر هال کوانتومی (فون کلیتسینگ)</div><div class="desc">نوبل ۱۹۸۵؛ همان آزمایش، این‌بار در دمای بسیار پایین و میدان قوی.</div></div></div><div class="hint animate-in"><i class="fas fa-lightbulb"></i><div><strong>درس مهندسی:</strong> ما فقط با ابزار زمانهٔ خود می‌سازیم؛ هال بدون الکترون، بدون نیمه‌هادی و فقط با ورقهٔ طلا و گالوانومتر توانست یک قانون جدید کشف کند.</div></div></div></section>
+<section class="slide" id="maxwell"><div class="slide-title animate-in"><div class="title-icon-wrap"><i class="fas fa-eye"></i></div><h2>📖 جمله‌ای که هال را به شک انداخت</h2><span class="subtitle-bar"></span></div><div class="content-body"><p class="animate-in">هال هنگام مطالعهٔ کتاب «الکتریسیته و مغناطیس» ماکسول (جلد ۲، صفحهٔ ۱۴۴) و درس‌های رولند به این عبارت رسید:</p><div class="formula-box animate-in"><span class="formula" style="font-size:1.1rem;line-height:2">«نیروی مغناطیسی منحصراً بر خود هادی (سیم) اثر می‌گذارد، نه بر جریان الکتریکی درون آن.»</span><span class="var-list">— جیمز کلارک ماکسول؛ تنها نیروی وارد بر جریان، «نیروی محرکهٔ الکتریکی» است.</span></div><p class="animate-in">هال سه دلیل برای شک داشت: (۱) سیم بدون جریان تحت تأثیر آهنربا نیست؛ (۲) نیرو دقیقاً با شدت جریان متناسب است و جنس و ضخامت سیم اهمیت ندارد؛ (۳) در الکتریسیتهٔ ساکن نیز می‌گوییم بارها مستقیماً به هم نیرو وارد می‌کنند. به‌علاوه، مقالهٔ «القای تک‌قطبی» ادلوند عکس ماکسول را فرض می‌کرد. دو مرجع معتبر در تناقض بودند!</p><div class="timeline animate-in"><div class="timeline-item"><span class="year">گام ۱</span><div class="ttl">مطالعهٔ دقیق متن</div><div class="desc">ادوین هال جوان جملهٔ ماکسول را بدون پذیرش بررسی می‌کند.</div></div><div class="timeline-item"><span class="year">گام ۲</span><div class="ttl">شک علمی</div><div class="desc">با «طبیعی‌ترین فرض» ناسازگار است.</div></div><div class="timeline-item"><span class="year">گام ۳</span><div class="ttl">مشورت با رولند</div><div class="desc">رولند هم تردید داشت و آزمایشی شتاب‌زده بی‌نتیجه انجام داده بود؛ طرح هال را با اصلاحات مهم پذیرفت.</div></div><div class="timeline-item"><span class="year">گام ۴</span><div class="ttl">آزمایش مستقل و جسورانه</div><div class="desc">طراحی دستگاه‌هایی که پاسخ را از طبیعت بگیرند.</div></div></div><div class="hint animate-in"><i class="fas fa-lightbulb"></i><div><strong>مهارت کلیدی ۲۰۳۰: تفکر انتقادی.</strong> هیچ گزاره‌ای را بدون بررسی و استدلال نپذیرید، حتی اگر گوینده ماکسول باشد.</div></div></div></section>
+<section class="slide" id="exp"><div class="slide-title animate-in"><div class="title-icon-wrap"><i class="fas fa-microscope"></i></div><h2>🧪 دو آزمایش: شکست و پیروزی (مهر–آبان ۱۸۷۹)</h2><span class="subtitle-bar"></span></div><div class="content-body"><p class="animate-in"><strong>آزمایش اول — تغییر مقاومت.</strong> اگر آهنربا جریان را به یک سمت سیم بکشد، مقاومت باید زیاد شود. هال مارپیچ سیم نقرهٔ آلمانی (قطر ½ میلی‌متر، حدود ۲ اهم) را در میدانی ۱۵ تا ۲۰ هزار برابر مؤلفهٔ افقی میدان زمین و در یک پل وتستون قرار داد؛ ۱۳ سری ۴۰ قرائتی از ۷ تا ۱۱ اکتبر. میانگین تغییر مقاومت حدود <strong>یک در پنج میلیون</strong> بود: عملاً صفر.</p><p class="animate-in"><strong>ایدهٔ نجات‌بخش.</strong> شاید جریان نتواند جابه‌جا شود (مثل سیال تراکم‌ناپذیر) ولی به یک سو «فشار» بیاورد. پس باید <em>اختلاف پتانسیل عرضی</em> را سنجید. رولند توصیه کرد: به‌جای دیسک فلزی ضخیم، <strong>ورقهٔ نازک طلا روی شیشه</strong>.</p><div class="timeline animate-in"><div class="timeline-item"><span class="year">۷–۱۱ اکتبر</span><div class="ttl">۱۳ سری مقاومت‌سنجی</div><div class="desc">نتیجهٔ منفی؛ تغییر مقاومت ناپیدا.</div></div><div class="timeline-item"><span class="year">۲۸ اکتبر</span><div class="ttl">نخستین انحراف دائمی گالوانومتر</div><div class="desc">ورقهٔ طلا بین قطب‌های آهنربا؛ انحراف دائمی (نه القایی) و با وارونه‌شدن آهنربا وارونه می‌شد.</div></div><div class="timeline-item"><span class="year">۱۲ نوامبر</span><div class="ttl">آزمایش‌های کمّی</div><div class="desc">نوار طلای ۲ سانتی‌متر × ۹ سانتی‌متر، باتری بونسن، گالوانومتر تامسون با مقاومت بالا.</div></div><div class="timeline-item"><span class="year">۱۹ نوامبر</span><div class="ttl">تحویل مقاله</div><div class="desc">«دربارهٔ کنش جدید آهنربا بر جریان‌های الکتریکی»، American Journal of Mathematics.</div></div><div class="timeline-item"><span class="year">۲۲ نوامبر</span><div class="ttl">یادداشت پایانی</div><div class="desc">E′ ∝ M·v؛ نخستین فرمول پدیده.</div></div></div><div class="hint animate-in"><i class="fas fa-lightbulb"></i><div><strong>یک نکتهٔ جذاب:</strong> هال خودش نوشت که اثر «در شرایط عادی» نمی‌تواند خود را نشان دهد، چون مداری برای آن کامل نیست؛ فقط وقتی گالوانومتر مدار را می‌بندد، جریان برقرار می‌شود. مسیر جریان تغییر نمی‌کند — بلکه یک نیروی محرکهٔ الکتریکی عمود بر آن پدید می‌آید.</div></div></div></section>
+<section class="slide" id="data"><div class="slide-title animate-in"><div class="title-icon-wrap"><i class="fas fa-chart-column"></i></div><h2>📊 داده‌های جدول مقالهٔ اصلی</h2><span class="subtitle-bar"></span></div><div class="content-body"><p class="animate-in">هال برای ۵ اندازه‌گیری، جریان نوار طلا (C)، شدت میدان (M، بر حسب مضرب H=۰٫۱۹) و جریان گالوانومتر (c) را ثبت کرد و حاصل <code>C×M/c</code> را حساب نمود. اگر اثر متناسب با <code>C×M</code> باشد، این نسبت باید ثابت بماند:</p><div class="sensor-table-wrap animate-in"><table class="sensor-table"><thead><tr><th>C (جریان نوار)</th><th>M (میدان)</th><th>c (گالوانومتر)</th><th>C×M / c</th></tr></thead><tbody><tr><td>۰٫۰۶۱۶</td><td>۱۱۴۲۰</td><td>۲٫۳۲×۱۰⁻⁹</td><td>۳٫۰۳×۱۰¹¹</td></tr><tr><td>۰٫۰۲۴۹</td><td>۱۱۲۴۰</td><td>۸٫۵×۱۰⁻¹⁰</td><td>۳٫۲۹×۱۰¹¹</td></tr><tr><td>۰٫۰۳۸۹</td><td>۱۱۰۶۰</td><td>۱٫۳۵×۱۰⁻⁹</td><td>۳٫۱۹×۱۰¹¹</td></tr><tr><td>۰٫۰۵۹۸</td><td>۷۶۷۰</td><td>۱٫۴۷×۱۰⁻⁹</td><td>۳٫۱۲×۱۰¹¹</td></tr><tr><td>۰٫۰۵۹۵</td><td>۵۷۰۰</td><td>۱٫۰۴×۱۰⁻⁹</td><td>۳٫۲۶×۱۰¹¹</td></tr></tbody></table></div><div class="chart-card animate-in"><h4>ثابت‌بودن C×M/c — شواهد تناسب خطی (پراکندگی حدود ۸٪)</h4><div class="chart-wrapper"><canvas id="hallChart"></canvas></div></div><div class="hint animate-in"><i class="fas fa-lightbulb"></i><div><strong>مقایسهٔ تعیین‌کننده:</strong> وقتی هال نوار طلا را با نواری مسی به ضخامت ¼ میلی‌متر عوض کرد، گالوانومتر جز جریان لحظه‌ایِ القا چیزی نشان نداد. ضخامت کم = خروجی قوی‌تر؛ همان جمله‌ای که در فرمول <code>t</code> در مخرج می‌بینید.</div></div></div></section>
+<section class="slide" id="model"><div class="slide-title animate-in"><div class="title-icon-wrap"><i class="fas fa-arrows-split-up-and-left"></i></div><h2>⚔️ دو مدل: ماکسول در برابر هال</h2><span class="subtitle-bar"></span></div><div class="content-body"><div class="info-grid animate-in"><div class="info-card"><div class="info-icon"><i class="fas fa-gears"></i></div><h4>مدل ماکسول</h4><p>تأثیر نیروی مغناطیسی تنها بر بدنهٔ هادی است؛ توزیع جریان پس از گذرای القا، تغییری نمی‌کند.</p></div><div class="info-card"><div class="info-icon"><i class="fas fa-arrows-turn-right"></i></div><h4>مدل ادوین هال</h4><p>میدان مغناطیسی مسیر جریان بار را منحرف می‌کند (تغییر پارادایم)؛ بارها یک سو انباشته و ولتاژ عرضی ایجاد می‌شود.</p></div></div><div class="formula-box animate-in"><span class="formula">E′ ∝ M·v</span><span class="formula">V<sub>H</sub> = (I × B) / (n · e · t)</span><span class="var-list">I = شدت جریان · B = میدان مغناطیسی · n = چگالی حامل‌ها · e = بار الکترون · t = ضخامت ماده (ضخامت کمتر = خروجی قوی‌تر)</span></div><p class="animate-in">هال به‌جای سرعت از جریان استفاده کرد: v = C/s، پس E′ ∝ M·C/s. نسبت میدان طولی به عرضی (E/E′) در آزمایش‌هایش بین ۳۰۰۰ و ۶۵۰۰ بود.</p></div></section>
+<section class="slide sim-section" id="lab"><div class="slide-title animate-in"><div class="title-icon-wrap"><i class="fas fa-flask"></i></div><h2>🧪 آزمایشگاه تعاملی</h2><span class="subtitle-bar"></span></div><div class="content-body"><h3 style="color:var(--accent);margin:10px 0 12px">⚡ ۱ — صفحهٔ هال: طلا ۱۸۷۹ یا مس؟</h3><div class="sim-container animate-in"><div class="sim-panel"><h4>صفحهٔ هال و انحراف حامل‌ها</h4><div class="sim-canvas" style="height:260px"><canvas id="hallCv" style="width:100%;height:100%"></canvas></div><div class="sim-controls"><label>ماده:</label><select id="mat" style="padding:8px;border-radius:10px;background:#0a1024;color:#fff;border:1px solid #06b6d4"><option value="gold">ورقهٔ طلا (۱۰۰ نانومتر)</option><option value="copper">مس ¼ میلی‌متر</option><option value="si">نیمه‌هادی نازک (n کم)</option></select><label>جریان I (mA): <span class="sim-value" id="sIV"></span></label><input type="range" id="sI" min="10" max="100" step="1" value="62"><label>میدان B (T): <span class="sim-value" id="sBV"></span></label><input type="range" id="sB" min="-0.5" max="0.5" step="0.01" value="0.22"></div></div><div class="sim-panel"><h4>📟 خروجی</h4><div class="sim-readout"><div class="item"><span class="label">V<sub>H</sub> (میکروولت):</span><span class="val" id="vH">—</span></div><div class="item"><span class="label">قطب پایین:</span><span class="val" id="pol">—</span></div><div class="item"><span class="label">پیام:</span><span class="val" id="msg">—</span></div></div></div></div><h3 style="color:var(--accent);margin:34px 0 12px">⚙️ ۲ — سنسور دندانهٔ چرخ‌دنده</h3><div class="sim-container animate-in"><div class="sim-panel"><h4>چرخ‌دندهٔ فلزی مقابل سنسور هال</h4><div class="sim-canvas" style="height:260px"><canvas id="gearCv" style="width:100%;height:100%"></canvas></div><div class="sim-controls"><label>تعداد دندانه: <span class="sim-value" id="sNV"></span></label><input type="range" id="sN" min="8" max="60" step="1" value="30"><label>سرعت چرخش (RPM): <span class="sim-value" id="sRV"></span></label><input type="range" id="sR" min="10" max="1500" step="10" value="300"></div></div><div class="sim-panel"><h4>📟 خروجی</h4><div class="sim-readout"><div class="item"><span class="label">فرکانس پالس:</span><span class="val" id="fOut">—</span></div><div class="item"><span class="label">سرعت محیطی (چرخ ۰٫۳ m):</span><span class="val" id="vOut">—</span></div><div class="item"><span class="label">خروجی لحظه‌ای:</span><span class="val" id="dig">—</span></div></div></div></div><div class="hint animate-in"><i class="fas fa-lightbulb"></i><div><strong>نکته:</strong> در RPM=۰ هم پالس منطقی (۰ یا ۱) روی خروجی ثابت می‌ماند؛ سنسور القایی (Passive) در آن‌جا سیگنالی ندارد.</div></div></div></section>
+<section class="slide" id="chain"><div class="slide-title animate-in"><div class="title-icon-wrap"><i class="fas fa-link"></i></div><h2>🔗 از میلی‌ولت تا ریزپردازنده</h2><span class="subtitle-bar"></span></div><div class="content-body"><pre class="mermaid">flowchart LR
+ A["ولتاژ آنالوگ هال (میلی‌ولت)"] --> B["تقویت‌کنندهٔ عملیاتی"] --> C["اشمیت تریگر"] --> D["پالس ۰ و ۱"] --> E["ریزپردازنده / ECU"]</pre><div class="info-grid animate-in"><div class="info-card"><div class="info-icon"><i class="fas fa-shield-halved"></i></div><h4>پایداری حرارتی</h4><p>گرد و غبار، لرزش و دمای −۴۰ تا بیش از ۱۰۰ °C.</p></div><div class="info-card"><div class="info-icon"><i class="fas fa-microchip"></i></div><h4>انطباق دیجیتال</h4><p>خروجی موج مربعی تمیز؛ اتصال بی‌واسطه به بردهای الکترونیکی.</p></div><div class="info-card"><div class="info-icon"><i class="fas fa-house"></i></div><h4>بومی‌سازی</h4><p>ساخت سنسور در ابعاد میکرو در محیط‌های آزمایشگاهی و دانشگاهی؛ طراحی و تولید به‌جای واردات صرف.</p></div></div><div class="sensor-table-wrap animate-in"><table class="sensor-table"><thead><tr><th>ویژگی</th><th>اثر هال (Active)</th><th>القایی (Passive)</th></tr></thead><tbody><tr><td class="sensor-name">منبع تغذیه</td><td>لازم</td><td>ندارد</td></tr><tr><td class="sensor-name">سرعت صفر</td><td>توانایی کامل</td><td>ناتوان</td></tr><tr><td class="sensor-name">دامنهٔ خروجی</td><td>ثابت و استاندارد</td><td>متغیر با سرعت</td></tr><tr><td class="sensor-name">پاسخ فرکانسی</td><td>بسیار بالا</td><td>محدود</td></tr><tr><td class="sensor-name">کاربرد ایده‌آل</td><td>سیستم‌های حیاتی (ABS)</td><td>ارزان و ساده</td></tr></tbody></table></div></div></section>
+<section class="slide" id="abs"><div class="slide-title animate-in"><div class="title-icon-wrap"><i class="fas fa-car-burst"></i></div><h2>🚗 ABS و پایش غیرمستقیم فشار تایر (TPMS)</h2><span class="subtitle-bar"></span></div><div class="content-body"><pre class="mermaid">flowchart LR
+ S["سنسور هال: سرعت چرخ در هر میلی‌ثانیه"] --> U["ECU: پیش‌بینی لحظهٔ قفل‌شدن"] --> V["آزادسازی و اعمال سریع فشار ترمز"] --> S</pre><p class="animate-in"><strong>نکتهٔ کلینیکی:</strong> ECU عیب سنسورها را بسیار سریع تشخیص می‌دهد؛ در صورت خرابی، جریان قطع و چراغ ABS روشن می‌شود (سنسور «بگیر-نگیر» ندارد).</p><h3 style="color:var(--accent);margin:20px 0 12px">🛞 ماشین‌حساب TPMS غیرمستقیم</h3><div class="sim-container animate-in"><div class="sim-panel"><h4>کاهش فشار ⇒ شعاع مؤثر کمتر ⇒ RPM بیشتر</h4><div class="sim-canvas" style="height:260px"><canvas id="tpmsCv" style="width:100%;height:100%"></canvas></div><div class="sim-controls"><label>کاهش شعاع مؤثر (٪): <span class="sim-value" id="sTV"></span></label><input type="range" id="sT" min="0" max="6" step="0.1" value="2"></div></div><div class="sim-panel"><h4>📟 خروجی</h4><div class="sim-readout"><div class="item"><span class="label">RPM چرخ سالم:</span><span class="val" id="r0">—</span></div><div class="item"><span class="label">RPM چرخ کم‌باد:</span><span class="val" id="r1">—</span></div><div class="item"><span class="label">اختلاف:</span><span class="val" id="rd">—</span></div><div class="item"><span class="label">هشدار (آستانه ≈ ۱٫۵٪):</span><span class="val" id="warn">—</span></div></div></div></div><div class="hint animate-in"><i class="fas fa-lightbulb"></i><div>چرخ کم‌باد برای طی مسافت برابر باید تندتر بچرخد؛ ω ∝ 1/r. هزینه کم می‌شود چون به سنسور جدای داخل لاستیک نیازی نیست — «کاهش هزینه از طریق مهندسی هوشمندانه و پردازش داده».</div></div></div></section>
+<section class="slide" id="quiz"><div class="slide-title animate-in"><div class="title-icon-wrap"><i class="fas fa-brain"></i></div><h2>🧠 کوییز تعاملی — ۸ سؤال</h2><span class="subtitle-bar"></span></div><div class="content-body"><div class="quiz-container animate-in"><div class="quiz-progress"><div class="bar"><div class="fill" id="quizFill"></div></div><div class="count" id="quizCount"></div></div><div class="quiz-question" id="quizQuestion"></div><div class="quiz-options" id="quizOptions"></div><div class="quiz-feedback" id="quizFeedback"></div><div class="quiz-actions"><button class="btn" id="quizNext" disabled>سؤال بعدی ←</button><div class="quiz-score">امتیاز: <b id="quizScore">۰</b></div></div></div>
+<div class="hint animate-in" style="margin-top:24px"><i class="fas fa-flag-checkered"></i><div><strong>پیام مدرس به مهندسان آینده:</strong> مهندسی صرفاً حفظ‌کردن فرمول‌ها نیست؛ مهندسی یعنی پیوند دادن تفکر انتقادی، درک زمینه‌های تاریخی و کاربردی‌سازی علم برای حل مسائل واقعی. پدیده‌ای که در ۱۸۷۹ فقط یک ناهنجاری آزمایشگاهی بود، امروز مغز متفکر هزاران ماشین صنعتی است.</div></div></div></section>
+<footer class="footer"><div>جلسه سیزدهم — <strong>اثر هال</strong> | سیستم‌های اندازه‌گیری و کنترل</div><div class="credits">مدرس: دکتر مسعود گوهری‌منش · دانشگاه تربت حیدریه · <a href="https://goharimanesh.github.io/Measurement-Class/">صفحهٔ درس</a></div></footer>
+<script>
+mermaid.initialize({startOnLoad:true,theme:'dark',themeVariables:{primaryColor:'#06b6d4',primaryTextColor:'#fff',primaryBorderColor:'#3b82f6',lineColor:'#a855f7',fontFamily:'Vazirmatn,sans-serif'}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.animate-in').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>{const h=document.documentElement;progressBar.style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%'});
+navMenuBtn.onclick=()=>navLinks.classList.toggle('open');
+document.querySelectorAll('.nav-links a').forEach(a=>a.onclick=()=>navLinks.classList.remove('open'));
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const $=i=>document.getElementById(i);
+new Chart($('hallChart'),{type:'bar',data:{labels:['۱','۲','۳','۴','۵'],datasets:[{label:'C×M/c (×10¹¹)',data:[3.03,3.29,3.19,3.12,3.26],backgroundColor:'rgba(6,182,212,.6)',borderColor:'#06b6d4',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:4,ticks:{color:'#e8eaf2'}},x:{ticks:{color:'#e8eaf2'}}},plugins:{legend:{labels:{color:'#e8eaf2'}}}}});
+/* Hall sim */
+(function(){const c=$('hallCv'),x=c.getContext('2d');const M={gold:{n:5.9e28,t:1e-7},copper:{n:8.5e28,t:2.5e-4},si:{n:1e22,t:1e-5}};let ps=[];for(let i=0;i<40;i++)ps.push({x:Math.random(),y:.5,dy:0});
+function vh(){const m=M[$('mat').value],I=$('sI').value/1000,B=parseFloat($('sB').value);return I*B/(m.n*1.602e-19*m.t)}
+function draw(){const w=c.width=c.offsetWidth,h=c.height=260;x.clearRect(0,0,w,h);const B=parseFloat($('sB').value),V=vh();
+$('sIV').textContent=fa($('sI').value);$('sBV').textContent=fa(B.toFixed(2));
+const uv=V*1e6;$('vH').textContent=fa(Math.abs(uv)>=1000?uv.toExponential(2):uv.toFixed(Math.abs(uv)<0.01?6:2));
+$('pol').textContent=B==0?'—':(B>0?'پایین':'بالا');$('msg').textContent=Math.abs(uv)<0.01?'نامحسوس برای گالوانومتر ۱۸۷۹':'قابل‌اندازه‌گیری';
+const px=w*.12,py=h*.2,pw=w*.76,ph=h*.6;x.strokeStyle='#06b6d4';x.lineWidth=2;x.strokeRect(px,py,pw,ph);
+x.fillStyle='rgba(6,182,212,.08)';x.fillRect(px,py,pw,ph);
+x.fillStyle='#e8eaf2';x.font='13px Vazirmatn';x.fillText('I →',px-34,py+ph/2);x.fillText(B>0?'B ⊗ (به داخل)':B<0?'B ⊙ (به بیرون)':'B=0',px+8,py+18);
+const k=Math.max(-1,Math.min(1,B*2))*ph*.4;
+ps.forEach(p=>{p.x+=.006;p.dy+=((-k*(0.4+p.x))-p.dy)*.05;if(p.x>1){p.x=0;p.dy=0;p.y=.15+Math.random()*.7}
+x.fillStyle='#ffb700';x.beginPath();x.arc(px+p.x*pw,py+p.y*ph+p.dy*.5,3,0,7);x.fill()});
+x.fillStyle=B>0?'#ff4757':'#3b82f6';x.fillRect(px,py+ph-4,pw,4);x.fillStyle=B>0?'#3b82f6':'#ff4757';x.fillRect(px,py,pw,4);
+requestAnimationFrame(draw)}
+draw()})();
+/* Gear sim */
+(function(){const c=$('gearCv'),x=c.getContext('2d');let ang=0,tr=[];
+function draw(){const w=c.width=c.offsetWidth,h=c.height=260,N=+$('sN').value,R=+$('sR').value;$('sNV').textContent=fa(N);$('sRV').textContent=fa(R);
+ang+=R/60*2*Math.PI/60;const cx=w*.28,cy=h/2,r=h*.32;x.clearRect(0,0,w,h);x.beginPath();
+for(let i=0;i<N*8;i++){const a=ang+i/(N*8)*2*Math.PI,tooth=(i%8)<4;const rr=r+(tooth?12:0);x[i?'lineTo':'moveTo'](cx+rr*Math.cos(a),cy+rr*Math.sin(a))}
+x.closePath();x.fillStyle='#64748b';x.fill();x.fillStyle='#050818';x.beginPath();x.arc(cx,cy,r*.4,0,7);x.fill();
+x.fillStyle='#ff4757';x.fillRect(cx+r+18,cy-14,34,28);x.fillStyle='#e8eaf2';x.font='12px Vazirmatn';x.fillText('Hall',cx+r+20,cy-20);
+const ph=((-ang*N/(2*Math.PI))%1+1)%1,d=ph<.5?1:0;tr.unshift(d);if(tr.length>w*.45)tr.pop();
+x.strokeStyle='#00d4aa';x.lineWidth=2;x.beginPath();tr.forEach((v,i)=>{const X=w-8-i,Y=h*.5-v*50+25;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();
+const f=N*R/60;$('fOut').textContent=fa(f.toFixed(0))+' هرتز';$('vOut').textContent=fa((R/60*2*Math.PI*.3*3.6).toFixed(1))+' km/h';$('dig').textContent=fa(d);
+requestAnimationFrame(draw)}draw()})();
+/* TPMS */
+(function(){const c=$('tpmsCv'),x=c.getContext('2d');function draw(){const w=c.width=c.offsetWidth,h=c.height=260,p=+$('sT').value;$('sTV').textContent=fa(p.toFixed(1));
+const r0=500,r1=r0*(1-p/100)/(1),rpm0=500,rpm1=rpm0/(1-p/100);$('r0').textContent=fa(rpm0);$('r1').textContent=fa(rpm1.toFixed(1));const d=(rpm1/rpm0-1)*100;$('rd').textContent=fa(d.toFixed(2))+'٪';
+$('warn').textContent=d>=1.5?'🔴 هشدار روشن':'🟢 عادی';x.clearRect(0,0,w,h);
+[[w*.3,1,'#06b6d4','سالم'],[w*.7,1-p/100,'#ff4757','کم‌باد']].forEach(([cx,s,col,l])=>{x.strokeStyle=col;x.lineWidth=14;x.beginPath();x.arc(cx,h/2,80*s,0,7);x.stroke();x.fillStyle='#e8eaf2';x.font='14px Vazirmatn';x.textAlign='center';x.fillText(l,cx,h-14)});x.textAlign='start';requestAnimationFrame(draw)}draw()})();
+['mat','sI','sB'].forEach(()=>{});
+/* Quiz */
+(function(){const Q=[
+['چه جمله‌ای از ماکسول هال را به شک انداخت؟',['نیرو بر جریان نیز اثر می‌کند','نیروی مغناطیسی بر هادی اثر می‌گذارد نه بر جریان درون آن','جریان با میدان موازی است','مقاومت با میدان ثابت می‌ماند'],1,'ماکسول، جلد ۲ صفحهٔ ۱۴۴: نیرو بر هادی است و تنها نیرویی که بر جریان اثر می‌کند نیروی محرکهٔ الکتریکی است.'],
+['چرا آزمایش اول هال (تغییر مقاومت) موفق نبود؟',['باتری ضعیف بود','تغییر مقاومت (حدود ۱ در ۵ میلیون) عملاً صفر بود','گالوانومتر خراب بود','سیم نقره‌ای آلمانی رسانا نبود'],1,'جریان به سمت نمی‌رفت؛ فشار بود نه جابه‌جایی، پس باید ولتاژ عرضی سنجیده می‌شد.'],
+['رولند چه ماده‌ای را برای موفقیت پیشنهاد داد؟',['دیسک مسی ضخیم','ورقهٔ نازک طلا روی شیشه','سیم پلاتین','ورقهٔ آهن'],1,'ورقهٔ نازک (ضخامت کم) ولتاژ هال را بزرگ می‌کند؛ V∝1/t.'],
+['در V_H=IB/(net) با افزایش ضخامت t، ولتاژ هال…',['زیاد می‌شود','کم می‌شود','ثابت می‌ماند','صفر می‌شود'],1,'t در مخرج است.'],
+['چرا سنسور هال برای ABS بهتر از سنسور القایی است؟',['ارزان‌تر است','در سرعت صفر هم کار می‌کند و دامنهٔ ثابت دارد','نیاز به برق ندارد','فرکانس پایین دارد'],1,'سنسور فعال هال به تغذیه نیاز دارد ولی سرعت صفر و دامنهٔ ثابت دارد.'],
+['مدار اشمیت تریگر چه می‌کند؟',['ولتاژ را زیاد می‌کند','نوسان آنالوگ را به پالس ۰ و ۱ دیجیتال تبدیل می‌کند','جریان را قطع می‌کند','دما را اندازه می‌گیرد'],1,'پس از تقویت‌کنندهٔ عملیاتی، سیگنال به پالس دیجیتال تمیز تبدیل می‌شود.'],
+['در TPMS غیرمستقیم، تایر کم‌باد چه تغییری می‌کند؟',['شعاع مؤثر کمتر و RPM بالاتر','شعاع بیشتر و RPM کمتر','RPM ثابت','سرعت صفر'],0,'ω ∝ 1/r؛ ECU اختلاف جزئی با سایر چرخ‌ها را کشف می‌کند.'],
+['هال اثر خود را چه سالی و در چند سالگی منتشر کرد؟',['۱۸۹۷ و ۴۰ سالگی','۱۸۷۹ و ۲۴ سالگی','۱۹۵۲ و ۳۰ سالگی','۱۷۹۷ و ۲۴ سالگی'],1,'۱۸۷۹، ۱۸ سال پیش از کشف الکترون.']];
+let cur=0,s=0,ans=false;
+function render(){ans=false;const q=Q[cur];quizCount.textContent='سؤال '+fa(cur+1)+' از '+fa(Q.length);quizFill.style.width=cur/Q.length*100+'%';quizQuestion.textContent=q[0];quizOptions.innerHTML='';
+q[1].forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-option';b.textContent=o;b.onclick=()=>{if(ans)return;ans=true;const ok=i==q[2];if(ok){b.classList.add('correct');s++;quizScore.textContent=fa(s)}else{b.classList.add('incorrect');quizOptions.children[q[2]].classList.add('correct')}
+[...quizOptions.children].forEach(e=>e.classList.add('disabled'));quizFeedback.className='quiz-feedback show '+(ok?'success':'error');quizFeedback.innerHTML=(ok?'درست! ':'نادرست. ')+'<strong>توضیح:</strong> '+q[3];quizNext.disabled=false};quizOptions.appendChild(b)});
+quizFeedback.className='quiz-feedback';quizNext.disabled=true;quizNext.textContent=cur==Q.length-1?'مشاهدهٔ نتیجه ←':'سؤال بعدی ←'}
+quizNext.onclick=()=>{if(cur<Q.length-1){cur++;render()}else{quizFill.style.width='100%';quizCount.textContent='پایان';quizQuestion.innerHTML='<strong style="color:var(--accent)">امتیاز نهایی: '+fa(s)+' از '+fa(Q.length)+'</strong>';quizOptions.innerHTML='';quizFeedback.className='quiz-feedback';quizNext.textContent='شروع دوباره';quizNext.onclick=()=>{cur=0;s=0;quizScore.textContent='۰';location.reload()}}};
+render()})();
+</script></body></html>
