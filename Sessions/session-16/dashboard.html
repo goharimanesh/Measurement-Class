@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>داشبورد اندازه‌گیری</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- هدر ثابت — در همه صفحات درج می‌شود -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-course">
+        <span class="course-title">درس سیستم‌های اندازه‌گیری و کنترل — جلسه شانزدهم</span>
+        | استاد درس: <b>دکتر مسعود گوهری منش</b>
+        | سامانه‌های ذخیره‌سازی و نظارت با تأکید بر کتابخانه MediaPipe
+      </div>
+      <nav class="header-nav">
+        <a href="index.html">خانه</a>
+        <a href="lesson.html">درسنامه</a>
+        <a href="index.html#labs">آزمایشگاه‌ها</a>
+        <a href="papers.html">مقالات</a>
+        <a href="history.html">تاریخچه</a>
+        <a href="compare.html">مقایسه داده کلاس</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="dash-root">
+
+    <div class="dash-head">
+      <h1 id="dash-title">در حال بارگذاری…</h1>
+      <p id="dash-sub" style="color:var(--muted); margin:4px 0 0;"></p>
+    </div>
+
+    <!-- جعبه توضیح اندازه‌گیری -->
+    <section class="measure-box">
+      <h2>این داشبورد چه چیزی را اندازه می‌گیرد؟</h2>
+      <p class="key-sentence" id="key-sentence"></p>
+      <p id="concept-body"></p>
+    </section>
+
+    <!-- ناحیه بازی / تعامل -->
+    <section class="game-area">
+      <div class="hud" id="hud">
+        <span class="chip">برای شروع، دکمه زیر را بزنید</span>
+      </div>
+      <div class="stage" id="stage">
+        <video id="cam-video" playsinline muted autoplay class="mirror"></video>
+        <canvas id="game-canvas" width="960" height="720" class="layer-2d mirror"></canvas>
+      </div>
+      <p class="center" style="margin-top:14px;">
+        <button class="btn" id="start-btn">شروع دوربین و مدل</button>
+      </p>
+      <p class="load-status" id="load-status"></p>
+    </section>
+
+    <!-- پنل ثبت اندازه‌گیری (قابل جمع‌شدن) — محتوای آن توسط logger.js ساخته می‌شود -->
+    <details class="logger-panel" id="logger-panel" open></details>
+
+    <p style="color:var(--muted); font-size:0.82rem; margin-top:8px;">
+      ⚠ دوربین فقط در «زمین امن» (https یا localhost) فعال می‌شود؛ فایل‌ها را با یک سرور محلی باز کنید.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    پروژه آموزشی کتابخانه MediaPipe — سامانه‌های ذخیره‌سازی و نظارت | درس سیستم‌های اندازه‌گیری و کنترل
+  </footer>
+
+  <!-- بارگذاری پویا ماژول بازی متناظر با ?id=1..11 -->
+  <script type="module">
+    const id = new URLSearchParams(location.search).get("id") || "1";
+    if (!/^(10|11|[1-9])$/.test(id)) {
+      const st = document.getElementById("load-status");
+      st.classList.add("error");
+      st.textContent = "داشبورد یافت نشد — شناسه باید بین ۱ تا ۱۱ باشد.";
+    } else {
+      await import(`./assets/js/games/d${id.padStart(2, "0")}.js`);
+    }
+  </script>
+</body>
+</html>

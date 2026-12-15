@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آزمایشگاه اندازه‌گیری | جلسه ۱۶</title>
+  <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/lab.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-course">
+        <span class="course-title">درس سیستم‌های اندازه‌گیری و کنترل — جلسه شانزدهم</span>
+        | استاد درس: <b>دکتر مسعود گوهری منش</b> | دانشگاه تربت حیدریه
+      </div>
+      <nav class="header-nav">
+        <a href="index.html">خانه</a>
+        <a href="lesson.html">درسنامه</a>
+        <a href="index.html#labs">آزمایشگاه‌ها</a>
+        <a href="papers.html">مقالات</a>
+        <a href="compare.html">داده کلاس</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container wide">
+    <div class="lab-nav" id="lab-nav"></div>
+
+    <div class="dash-head">
+      <h1 id="dash-title">در حال بارگذاری…</h1>
+      <p id="dash-sub" class="dash-sub"></p>
+    </div>
+
+    <div class="lab-grid">
+      <!-- ستون اصلی: تصویر -->
+      <section class="lab-main">
+        <div class="stage" id="stage">
+          <video id="cam-video" playsinline muted autoplay class="hidden-video"></video>
+          <canvas id="lab-canvas" width="960" height="540"></canvas>
+          <div class="stage-hint" id="stage-hint">
+            <div>📷 برای شروع، دوربین را فعال کنید یا یک فایل ویدیو انتخاب کنید.</div>
+          </div>
+        </div>
+        <div class="stage-actions">
+          <button class="btn" id="start-btn">▶ شروع دوربین و مدل</button>
+          <button class="btn small ghost" id="file-btn">🎞 تحلیل فایل ویدیو</button>
+          <input type="file" id="file-input" accept="video/*" hidden>
+          <button class="btn small ghost" id="pause-btn" disabled>⏸ توقف</button>
+          <button class="btn small ghost" id="snap-btn" disabled>📸 ذخیره تصویر</button>
+        </div>
+        <p class="load-status" id="load-status"></p>
+        <div id="below-stage"></div>
+      </section>
+
+      <!-- ستون کناری: خوانش و کنترل -->
+      <aside class="lab-side">
+        <div class="side-card">
+          <h3>خوانش زنده</h3>
+          <div class="readouts" id="readouts"></div>
+        </div>
+        <div class="side-card">
+          <h3>تنظیمات و فرمان‌ها</h3>
+          <div class="controls" id="controls"></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="charts" id="charts"></section>
+
+    <div class="theory-grid">
+      <section class="measure-box">
+        <h2>این آزمایشگاه چه چیزی را اندازه می‌گیرد؟</h2>
+        <div id="concept-body"></div>
+        <div class="formula" id="formula-body"></div>
+      </section>
+      <section class="measure-box alt">
+        <h2>روش کار</h2>
+        <ol id="steps-list"></ol>
+        <h2>پرسش و تمرین</h2>
+        <ol id="exercise-list"></ol>
+        <h2>منابع مرتبط</h2>
+        <ul id="refs-list" class="refs"></ul>
+      </section>
+    </div>
+
+    <details class="logger-panel" id="logger-panel"></details>
+
+    <p class="foot-note">
+      🔒 همه پردازش‌ها روی مرورگر خودتان انجام می‌شود و تصویری به سرور ارسال نمی‌شود. دوربین فقط روی https (مثل GitHub Pages) یا localhost کار می‌کند.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    جلسه ۱۶: سامانه‌های ذخیره‌سازی و نظارت با MediaPipe | درس سیستم‌های اندازه‌گیری و کنترل | دکتر مسعود گوهری منش
+  </footer>
+
+  <script type="module">
+    import { LABS } from "./assets/js/labs/registry.js";
+    const id = +(new URLSearchParams(location.search).get("id") || 1);
+    const lab = LABS.find((l) => l.id === id);
+    const nav = document.getElementById("lab-nav");
+    const fa = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    if (!lab) {
+      document.getElementById("dash-title").textContent = "آزمایشگاه یافت نشد (شناسه ۱ تا ۲۰)";
+    } else {
+      const prev = LABS.find((l) => l.id === id - 1), next = LABS.find((l) => l.id === id + 1);
+      nav.innerHTML = `
+        ${prev ? `<a href="lab.html?id=${prev.id}">→ ${fa(prev.id)}. ${prev.title}</a>` : "<span></span>"}
+        <select id="lab-jump">${LABS.map((l) => `<option value="${l.id}" ${l.id === id ? "selected" : ""}>${fa(l.id)}. ${l.title}</option>`).join("")}</select>
+        ${next ? `<a href="lab.html?id=${next.id}">${fa(next.id)}. ${next.title} ←</a>` : "<span></span>"}`;
+      document.getElementById("lab-jump").addEventListener("change", (e) => (location.href = `lab.html?id=${e.target.value}${location.search.includes("mock") ? "&mock=1" : ""}`));
+      document.getElementById("start-btn").addEventListener("click", () => document.getElementById("stage-hint").remove(), { once: true });
+      document.getElementById("file-input").addEventListener("change", () => document.getElementById("stage-hint")?.remove(), { once: true });
+      await import(`./assets/js/labs/lab${String(id).padStart(2, "0")}.js`);
+    }
+  </script>
+</body>
+</html>

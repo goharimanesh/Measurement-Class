@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>درسنامه جلسه ۱۶: MediaPipe به‌عنوان سامانه اندازه‌گیری | سیستم‌های اندازه‌گیری و کنترل</title>
+  <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/lab.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-course">
+        <span class="course-title">درس سیستم‌های اندازه‌گیری و کنترل — جلسه شانزدهم</span>
+        | استاد درس: <b>دکتر مسعود گوهری منش</b> | دانشگاه تربت حیدریه
+      </div>
+      <nav class="header-nav">
+        <a href="index.html">خانه</a>
+        <a href="lesson.html" class="active">درسنامه</a>
+        <a href="index.html#labs">آزمایشگاه‌ها</a>
+        <a href="papers.html">مقالات</a>
+        <a href="compare.html">داده کلاس</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1 style="margin-top:28px">درسنامه جلسه ۱۶: سامانه‌های ذخیره‌سازی و نظارت با تأکید بر MediaPipe</h1>
+    <p style="color:var(--muted)">مدت جلسه: ۹۰ دقیقه | پیش‌نیاز: جلسات حسگرها (HC-SR04، PIR، MPU6050)، کالیبراسیون استاتیک، خطا و عدم قطعیت، نمونه‌برداری</p>
+
+    <nav class="toc">
+      <b>فهرست</b>
+      <ol>
+        <li><a href="#goals">اهداف یادگیری</a></li>
+        <li><a href="#what">MediaPipe چیست و چرا در درس اندازه‌گیری؟</a></li>
+        <li><a href="#tasks">وظایف بینایی MediaPipe Tasks و خروجی هر کدام</a></li>
+        <li><a href="#coords">دستگاه‌های مختصات خروجی</a></li>
+        <li><a href="#pinhole">از پیکسل به میلی‌متر: مدل دوربین سوراخ‌سوزنی</a></li>
+        <li><a href="#errors">منابع خطا در اندازه‌گیری تصویری</a></li>
+        <li><a href="#sampling">نمونه‌برداری زمانی، نایکوئیست و آلیاسینگ</a></li>
+        <li><a href="#filters">فیلتر و تصمیم: EMA، One Euro، میانه، هیسترزیس</a></li>
+        <li><a href="#eval">کالیبراسیون و ارزیابی سامانه</a></li>
+        <li><a href="#storage">ذخیره‌سازی و نظارت</a></li>
+        <li><a href="#code">کد حداقلی (جاوااسکریپت و پایتون)</a></li>
+        <li><a href="#plan">برنامه پیشنهادی کلاس ۹۰ دقیقه‌ای</a></li>
+        <li><a href="#hw">تکلیف و پروژه</a></li>
+        <li><a href="#glossary">واژه‌نامه</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="goals">۱. اهداف یادگیری</h2>
+    <p>پس از این جلسه دانشجو باید بتواند:</p>
+    <ul>
+      <li>یک مدل یادگیری ماشین (مثل Face/Hand/Pose Landmarker) را به‌عنوان <b>یک حسگر</b> با ورودی، خروجی، محدوده، دقت، تکرارپذیری و تأخیر توصیف کند.</li>
+      <li>خروجی نرمال‌شده تصویر را با یک <b>مرجع مقیاس</b> یا مدل دوربین به کمیت فیزیکی (mm، cm، درجه، Hz) تبدیل کند و <b>بودجه عدم قطعیت</b> آن را بنویسد.</li>
+      <li>منحنی <b>کالیبراسیون استاتیک</b> بسازد و دو روش اندازه‌گیری را با <b>Bland–Altman</b> مقایسه کند.</li>
+      <li>اثر <b>نرخ نمونه‌برداری نایکنواخت</b>، فیلتر و آستانه هیسترزیس را بر کیفیت اندازه‌گیری دینامیکی توضیح دهد.</li>
+      <li>یک طبقه‌بند را با <b>ماتریس درهم‌ریختگی</b>، Precision، Recall، F1 و کاپا ارزیابی کند.</li>
+      <li>یک طرح <b>ذخیره‌سازی و نظارت</b> با قاعده اعتبار داده و حفظ حریم خصوصی طراحی کند.</li>
+    </ul>
+
+    <h2 id="what">۲. MediaPipe چیست و چرا در درس اندازه‌گیری؟</h2>
+    <p>MediaPipe چارچوب متن‌باز گوگل برای ساختن «خط لوله‌های ادراکی» است. مقاله پایه آن (Lugaresi و همکاران، ۲۰۱۹) یک خط لوله را به‌صورت <b>گراف</b>ی از اجزای ماژولار
+      (استنتاج مدل، پردازش تصویر، تبدیل داده) تعریف می‌کند و از همان ابتدا بر <b>اندازه‌گیری کارایی و مصرف منابع روی سکوی هدف</b> تأکید دارد. نسخه فعلی با نام
+      <b>MediaPipe Tasks</b> (از سال ۲۰۲۳) رابط‌های آماده برای وب (WebAssembly + WebGL)، اندروید، iOS و پایتون دارد؛ همه آزمایشگاه‌های این جلسه با بسته
+      <code>@mediapipe/tasks-vision</code> نسخه 1.4.0 کاملاً در مرورگر اجرا می‌شوند.</p>
+    <div class="callout">از دید درس ما، MediaPipe یک <b>حسگر نرم‌افزاری</b> است: ورودی آن شدت نور پیکسل‌هاست و خروجی آن کمیت‌های هندسی (مختصات نقاط کلیدی) یا اسمی (برچسب).
+      پس همه مفاهیم این درس—محدوده، حساسیت، تفکیک‌پذیری، دقت، تکرارپذیری، تأخیر، پهنای باند و کالیبراسیون—برای آن معنا دارد. تاریخچه تعاملی را در <a href="history.html">این صفحه</a> ببینید.</div>
+
+    <h2 id="tasks">۳. وظایف بینایی MediaPipe Tasks و خروجی هر کدام</h2>
+    <table>
+      <thead><tr><th>وظیفه (Task)</th><th>مدل پایه</th><th>خروجی</th><th>کاربرد اندازه‌گیری</th><th>آزمایشگاه</th></tr></thead>
+      <tbody>
+        <tr><td>Face Landmarker</td><td>BlazeFace + Face Mesh + Iris</td><td>۴۷۸ نقطه سه‌بعدی، ۵۲ ضریب blendshape، ماتریس تبدیل ۴×۴</td><td>فاصله، زاویه سر، EAR، نگاه، rPPG</td><td>۱، ۲، ۳، ۱۴ تا ۱۷، ۱۹</td></tr>
+        <tr><td>Hand Landmarker</td><td>Palm detector + Hand landmark</td><td>۲۱ نقطه تصویری + ۲۱ نقطه جهانی (متر) + دست چپ/راست</td><td>زاویه مفاصل، طول، لرزش، فرمان کنترلی</td><td>۴، ۱۰ تا ۱۳</td></tr>
+        <tr><td>Pose Landmarker</td><td>BlazePose (lite/full/heavy)</td><td>۳۳ نقطه تصویری + جهانی + visibility + ماسک اختیاری</td><td>گونیامتر، ارگونومی، شمارش تکرار، پرش</td><td>۶ تا ۹</td></tr>
+        <tr><td>Gesture Recognizer</td><td>Hand landmarks + طبقه‌بند ژست</td><td>۷ ژست + None با امتیاز</td><td>ارزیابی طبقه‌بند</td><td>۲۰</td></tr>
+        <tr><td>Object Detector</td><td>EfficientDet-Lite0 (COCO، ۸۰ کلاس)</td><td>کادر، برچسب، امتیاز</td><td>شمارش، اندازه با شیء مرجع</td><td>۴، ۵</td></tr>
+        <tr><td>Image Classifier</td><td>EfficientNet-Lite0 (ImageNet، ۱۰۰۰ کلاس)</td><td>فهرست برچسب و امتیاز</td><td>تشخیص خودکار در دست</td><td>۴</td></tr>
+        <tr><td>Image Segmenter</td><td>Selfie segmenter / DeepLab-v3</td><td>ماسک اطمینان پیکسلی</td><td>حسگر حضور، سهم پیکسل</td><td>۱۸</td></tr>
+        <tr><td>Face Detector / Holistic / Interactive Segmenter / Image Embedder</td><td>—</td><td>کادر چهره، ۵۴۳ نقطه، ماسک با کلیک، بردار ویژگی</td><td>پروژه‌های تکمیلی</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p>نکته طراحی مهم: مدل‌های لندمارک <b>دو مرحله‌ای</b> هستند—یک آشکارساز سبک ناحیه (کف دست، چهره یا بدن) را پیدا می‌کند و مدل دوم روی برش آن ناحیه نقاط را تخمین می‌زند؛
+      در حالت ویدیو، آشکارساز فقط وقتی ردیابی گم شود دوباره اجرا می‌شود. همین ایده «برش ناحیه موردعلاقه» را در آزمایشگاه ۴ دستی پیاده کرده‌ایم.</p>
+
+    <h2 id="coords">۴. دستگاه‌های مختصات خروجی</h2>
+    <ul>
+      <li><b>مختصات نرمال‌شده تصویری</b> (<code>landmarks</code>): x و y بین ۰ و ۱ نسبت به <b>عرض و ارتفاع</b> تصویر. چون عرض و ارتفاع برابر نیستند، فاصله را باید در فضای پیکسلی حساب کرد:
+        $$d_{px}=\sqrt{\big((x_a-x_b)W\big)^2+\big((y_a-y_b)H\big)^2}$$ خطای رایج دانشجویی: محاسبه فاصله مستقیم با x و y نرمال‌شده، که در تصویر ۱۶:۹ خطای جهت‌دار ایجاد می‌کند.</li>
+      <li><b>z نسبی</b>: عمق نسبت به یک نقطه مرجع (مچ دست، وسط لگن، مرکز سر) با مقیاسی تقریباً هم‌اندازه x؛ برای مقایسه نسبی مناسب است نه برای فاصله مطلق.</li>
+      <li><b>مختصات جهانی</b> (<code>worldLandmarks</code>): بر حسب <b>متر</b>؛ برای دست مبدأ در مرکز هندسی دست و برای بدن مبدأ در وسط لگن. مقیاس مطلق از مدل آماری بدن «حدس» زده می‌شود (آزمایشگاه ۱۱).</li>
+      <li><b>visibility / presence</b>: احتمال دیده‌شدن و وجود نقطه؛ معیار مستقیم کیفیت داده (آزمایشگاه ۶). در Face Landmarker امتیاز هر نقطه منتشر نمی‌شود.</li>
+      <li><b>handedness</b>: برچسب دست چپ/راست برای <i>خود شخص</i> است و با تصویر آینه‌ای برعکس می‌شود.</li>
+    </ul>
+
+    <h2 id="pinhole">۵. از پیکسل به میلی‌متر: مدل دوربین سوراخ‌سوزنی</h2>
+    <p>جسمی به طول \(S\) در فاصله \(Z\) از دوربینی با فاصله کانونی \(f\) (بر حسب پیکسل) روی تصویر طول \(s\) پیکسل دارد:</p>
+    $$s=\frac{f\,S}{Z}\quad\Rightarrow\quad Z=\frac{f\,S}{s},\qquad S=\frac{Z\,s}{f},\qquad f_{px}=\frac{W/2}{\tan(\mathrm{HFOV}/2)}$$
+    <p>از این رابطه دو راهبرد اندازه‌گیری به‌دست می‌آید:</p>
+    <ol>
+      <li><b>مرجع هم‌صفحه</b>: اگر جسمی با طول معلوم در همان فاصله باشد، نیازی به \(f\) و \(Z\) نیست: \(L=L_{px}\cdot S_{ref}/s_{ref}\). قطر افقی عنبیه (\(11.7\pm0.5\) mm) مرجع طبیعی صورت است (آزمایشگاه ۲)؛ گوشی همراه مرجع روی میز (آزمایشگاه ۵).</li>
+      <li><b>فاصله از اندازه معلوم</b>: با دانستن \(f\) و \(S\)، فاصله \(Z\) به‌دست می‌آید (آزمایشگاه ۳). گوگل خطای نسبی این روش را برای عنبیه کمتر از ۱۰٪ گزارش کرده است.</li>
+    </ol>
+    <p><b>بودجه عدم قطعیت</b> (ریشه مجموع مربعات عدم قطعیت‌های نسبی مستقل):</p>
+    $$\frac{u_L}{L}=\sqrt{\left(\frac{u_{S_{ref}}}{S_{ref}}\right)^2+\left(\frac{u_{s_{ref}}}{s_{ref}}\right)^2+\left(\frac{u_{L_{px}}}{L_{px}}\right)^2}\;,\qquad \frac{0.5}{11.7}\approx4.3\%$$
+    <p>حساسیت فاصله‌سنج عنبیه: \(\partial Z/\partial s=-fS/s^2=-Z/s\)؛ یعنی یک پیکسل خطا در قطر عنبیه در فاصله‌های دور (s کوچک) خطای نسبی بزرگ‌تری می‌دهد—همان رفتاری که در هر حسگر «معکوس» مثل HC-SR04 هم می‌بینیم.</p>
+
+    <h2 id="errors">۶. منابع خطا در اندازه‌گیری تصویری</h2>
+    <table>
+      <thead><tr><th>منبع خطا</th><th>نوع</th><th>اثر</th><th>راه کاهش</th><th>آزمایشگاه</th></tr></thead>
+      <tbody>
+        <tr><td>لرزش لندمارک (jitter)</td><td>تصادفی</td><td>نویز ایستای ۰٫۵ تا چند پیکسل</td><td>میانگین‌گیری، EMA، One Euro</td><td>۱</td></tr>
+        <tr><td>کوانتش پیکسل</td><td>تصادفی/تفکیک‌پذیری</td><td>±۰٫۵ پیکسل؛ مهم برای اجسام کوچک</td><td>نزدیک‌تر شدن، دوربین با تفکیک بالاتر</td><td>۲، ۳</td></tr>
+        <tr><td>خطای کسینوسی / تصویرشدن</td><td>سیستماتیک</td><td>\(L_{proj}=L\cos\theta\)؛ زاویه‌های 2D اشتباه</td><td>نما عمود بر صفحه حرکت، مختصات جهانی</td><td>۲، ۶</td></tr>
+        <tr><td>فرض مرجع (مثلاً عنبیه ۱۱٫۷ mm)</td><td>سیستماتیک</td><td>±۴٪ برای افراد مختلف</td><td>کالیبراسیون فردی</td><td>۲، ۳</td></tr>
+        <tr><td>سوگیری مدل آماری</td><td>سیستماتیک</td><td>طول دست کوچک/بزرگ به سمت میانگین</td><td>کالیبراسیون با خط‌کش</td><td>۱۱</td></tr>
+        <tr><td>انسداد و visibility پایین</td><td>پرت (outlier)</td><td>جهش ناگهانی مقدار</td><td>قاعده اعتبار داده (conf &lt; 0.5)</td><td>۶</td></tr>
+        <tr><td>تاری حرکت، نور کم، نور چشمک‌زن</td><td>تصادفی/سیستماتیک</td><td>کاهش اطمینان، نویز رنگ</td><td>نور کافی و ثابت، شاتر سریع‌تر</td><td>۱۹</td></tr>
+        <tr><td>نوسان نرخ فریم</td><td>زمانی</td><td>خطای سرعت و فرکانس</td><td>برچسب زمانی واقعی + بازنمونه‌برداری</td><td>۱۲</td></tr>
+        <tr><td>تأخیر زنجیره (دوربین + استنتاج)</td><td>دینامیکی</td><td>۵۰ تا ۱۵۰ ms؛ محدودیت بهره حلقه کنترل</td><td>مدل سبک‌تر، GPU، پیش‌بینی</td><td>۱۳</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="sampling">۷. نمونه‌برداری زمانی، نایکوئیست و آلیاسینگ</h2>
+    <p>وب‌کم «تقریباً» ۳۰ فریم در ثانیه می‌دهد؛ ولی فاصله فریم‌ها ثابت نیست (σΔt چند میلی‌ثانیه) و گاهی فریم می‌افتد. برای هر تحلیل فرکانسی:</p>
+    <ol>
+      <li>با هر نمونه <b>برچسب زمانی واقعی</b> ذخیره کنید (نه شماره فریم).</li>
+      <li>پیش از FFT، سیگنال را روی شبکه زمانی یکنواخت <b>بازنمونه‌برداری</b> کنید (درون‌یابی خطی).</li>
+      <li>روند (trend) را حذف و پنجره هنینگ اعمال کنید تا نشت طیفی کم شود.</li>
+    </ol>
+    $$f_N=\frac{f_s}{2},\qquad f_{\text{apparent}}=\left|f-k f_s\right|_{\min},\qquad \Delta f=\frac{1}{T_{win}}$$
+    <p>مثال: لرزش فیزیولوژیک ۱۰ هرتزی با ۳۰ fps قابل اندازه‌گیری است (\(f_N=15\))، ولی با ۱۵ fps به‌صورت ۵ هرتز دیده می‌شود! پژوهش‌های بالینی ترمور به همین دلیل از
+      ویدیوی پرسرعت استفاده کرده‌اند (Güney و همکاران، ۲۰۲۲). در آزمایشگاه ۱۲ این پدیده را با کاهش مصنوعی نرخ نمونه‌برداری ببینید.</p>
+
+    <h2 id="filters">۸. فیلتر و تصمیم: EMA، One Euro، میانه، هیسترزیس</h2>
+    <table>
+      <thead><tr><th>روش</th><th>رابطه</th><th>مزیت</th><th>هزینه</th></tr></thead>
+      <tbody>
+        <tr><td>میانگین متحرک نمایی (EMA)</td><td>\(y_k=y_{k-1}+\alpha(x_k-y_{k-1})\)</td><td>ساده، یک پارامتر</td><td>تأخیر ثابت ≈ \((1-\alpha)/\alpha\) نمونه</td></tr>
+        <tr><td>One Euro</td><td>\(f_c=f_{c,min}+\beta|\dot{\hat x}|\)</td><td>نرم در سکون، سریع در حرکت</td><td>دو پارامتر برای تنظیم</td></tr>
+        <tr><td>میانه متحرک</td><td>\(\operatorname{median}\{x_{k-M+1..k}\}\)</td><td>حذف پرش و داده پرت؛ مناسب سیگنال گسسته</td><td>تأخیر \((M-1)/2\) نمونه</td></tr>
+        <tr><td>هیسترزیس</td><td>دو آستانه \(\theta_{in}\ne\theta_{out}\)</td><td>حذف شمارش کاذب حول آستانه</td><td>باند مرده</td></tr>
+        <tr><td>تأخیر زمانی (debounce)</td><td>شرط برقرار به مدت \(T_d\)</td><td>حذف آلارم کاذب کوتاه</td><td>هشدار دیرتر</td></tr>
+      </tbody>
+    </table>
+    <p>قاعده عملی: پهنای باند هیسترزیس را حداقل ۴ تا ۶ برابر انحراف معیار نویز ایستا انتخاب کنید (آزمایشگاه‌های ۸ و ۱۵).</p>
+
+    <h2 id="eval">۹. کالیبراسیون و ارزیابی سامانه</h2>
+    <h3>۹-۱ کالیبراسیون استاتیک</h3>
+    <p>خروجی سامانه \(y\) را در برابر مرجع \(x\) در چند نقطه ثبت و خط \(y=ax+b\) را برازش کنید. \(a\) حساسیت، \(b\) آفست و \(R^2\) کیفیت خطی بودن است؛ مقدار اصلاح‌شده \(\hat x=(y-b)/a\) است (آزمایشگاه ۳).</p>
+    <h3>۹-۲ توافق دو روش (Bland–Altman)</h3>
+    $$d_i=y_i^{cam}-y_i^{ref},\qquad \text{bias}=\bar d,\qquad \text{LoA}_{95\%}=\bar d\pm1.96\,s_d$$
+    <p>همبستگی بالا به معنای توافق نیست! دو روش می‌توانند ۰٫۹۹ همبستگی و ۱۰ درجه بایاس داشته باشند. مطالعه Latreche و همکاران (Measurement، ۲۰۲۳) برای سامانه توان‌بخشی مبتنی بر MediaPipe
+      از ICC برای تکرارپذیری و Bland–Altman برای اعتبار استفاده کرده است (آزمایشگاه ۶). همین الگو را آزمایشگاه ۹ برای مقایسه دو روش اندازه‌گیری ارتفاع پرش به کار می‌برد.</p>
+    <h3>۹-۳ ارزیابی طبقه‌بند</h3>
+    $$P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R},\quad \kappa=\frac{p_o-p_e}{1-p_e}$$
+    <p>برای حسگر دودویی (آزمایشگاه ۴) و چندکلاسه (آزمایشگاه ۲۰). تغییر آستانه تصمیم، Precision و Recall را در جهت مخالف جابه‌جا می‌کند.</p>
+
+    <h2 id="storage">۱۰. ذخیره‌سازی و نظارت</h2>
+    <p>هر آزمایشگاه یک «پنل ثبت» دارد که رکوردها را با این طرح ذخیره می‌کند:</p>
+    <table>
+      <thead><tr><th>فیلد</th><th>توضیح</th></tr></thead>
+      <tbody>
+        <tr><td><code>timestamp</code></td><td>زمان (میلی‌ثانیه از epoch)</td></tr>
+        <tr><td><code>task_type</code></td><td>Face / Hand / Pose / Object / Segment / Gesture</td></tr>
+        <tr><td><code>confidence_avg</code></td><td>معیار کیفیت داده همان لحظه (۰ تا ۱)</td></tr>
+        <tr><td><code>metric_value</code></td><td>کمیت اصلی آزمایشگاه</td></tr>
+        <tr><td><code>event_flag</code></td><td>نوع رخداد (cal، rep، alarm، blink، enter، exit، …)</td></tr>
+        <tr><td><code>valid</code></td><td>اگر <code>confidence_avg &lt; 0.5</code> باشد false و از آمار حذف می‌شود</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>دو الگوی ذخیره‌سازی</b>: ثبت <i>پیوسته</i> با نرخ پایین (مثلاً هر ۱ تا ۲ ثانیه) برای روند، و ثبت <i>رویدادمحور</i> (آلارم، تکرار، ورود/خروج) برای نظارت. ذخیره هر فریم (۳۰ رکورد در ثانیه) معمولاً اتلاف است.</li>
+      <li><b>localStorage</b> حدود ۵ مگابایت برای هر دامنه جا دارد (سقف این پروژه ۲۰۰۰ رکورد برای هر آزمایشگاه)؛ برای پایش طولانی از IndexedDB یا ارسال به سرور (مثلاً ESP32 + پایگاه داده جلسات قبل) استفاده کنید.</li>
+      <li><b>حریم خصوصی از طراحی</b>: همه استنتاج‌ها روی دستگاه کاربر انجام می‌شود؛ تصویر ذخیره یا ارسال نمی‌شود و فقط کمیت‌ها و رویدادها ثبت می‌شوند.</li>
+      <li>صفحه <a href="compare.html">داده کلاس</a> داده‌های همه داشبوردها را برای مقایسه و بحث «حجم نمونه مؤثر» جمع می‌کند.</li>
+    </ul>
+
+    <h2 id="code">۱۱. کد حداقلی</h2>
+    <h3>جاوااسکریپت (مرورگر) — فاصله نوک شست تا اشاره بر حسب سانتی‌متر</h3>
+<pre><code>import { FilesetResolver, HandLandmarker } from
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/vision_bundle.mjs";
+
+const vision = await FilesetResolver.forVisionTasks(
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm");
+const hands = await HandLandmarker.createFromOptions(vision, {
+  baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/" +
+    "hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task", delegate: "GPU" },
+  runningMode: "VIDEO", numHands: 1 });
+
+const video = document.querySelector("video");
+video.srcObject = await navigator.mediaDevices.getUserMedia({ video: true });
+await video.play();
+
+function loop() {
+  const r = hands.detectForVideo(video, performance.now());
+  const w = r.worldLandmarks?.[0];                 // مختصات جهانی بر حسب متر
+  if (w) {
+    const d = Math.hypot(w[4].x - w[8].x, w[4].y - w[8].y, w[4].z - w[8].z);
+    console.log((d * 100).toFixed(1), "cm");
+  }
+  requestAnimationFrame(loop);
+}
+loop();</code></pre>
+    <h3>پایتون — زاویه آرنج از یک فایل ویدیو و ذخیره CSV</h3>
+<pre><code>import cv2, csv, numpy as np, mediapipe as mp
+from mediapipe.tasks.python import vision, BaseOptions
+
+opts = vision.PoseLandmarkerOptions(
+    base_options=BaseOptions(model_asset_path="pose_landmarker_full.task"),
+    running_mode=vision.RunningMode.VIDEO)
+cap = cv2.VideoCapture("elbow.mp4"); fps = cap.get(cv2.CAP_PROP_FPS)
+
+def angle(a, b, c):
+    u, v = np.subtract(a, b), np.subtract(c, b)
+    return np.degrees(np.arccos(np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v))))
+
+with vision.PoseLandmarker.create_from_options(opts) as pose, open("elbow.csv", "w", newline="") as f:
+    wr = csv.writer(f); wr.writerow(["t_s", "elbow_deg", "visibility"]); k = 0
+    while True:
+        ok, frame = cap.read()
+        if not ok: break
+        img = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+        r = pose.detect_for_video(img, int(k * 1000 / fps)); k += 1
+        if r.pose_world_landmarks:
+            w = r.pose_world_landmarks[0]; P = lambda i: (w[i].x, w[i].y, w[i].z)
+            wr.writerow([k / fps, 180 - angle(P(12), P(14), P(16)), w[14].visibility])</code></pre>
+
+    <h2 id="plan">۱۲. برنامه پیشنهادی کلاس ۹۰ دقیقه‌ای</h2>
+    <table>
+      <thead><tr><th>زمان</th><th>فعالیت</th><th>منبع</th></tr></thead>
+      <tbody>
+        <tr><td>۰–۱۰</td><td>شروع با یک نمایش جذاب: «خودکار در دست من است؟» و ضربان قلب بدون تماس</td><td>آزمایشگاه ۴ و ۱۹</td></tr>
+        <tr><td>۱۰–۳۰</td><td>MediaPipe به‌عنوان حسگر: خروجی‌ها، مختصات، مدل دوربین، بودجه عدم قطعیت</td><td>بخش‌های ۳ تا ۶ این درسنامه</td></tr>
+        <tr><td>۳۰–۶۵</td><td>کار گروهی: هر گروه ۲ آزمایشگاه (یکی ایستا، یکی دینامیکی) و پر کردن برگه گزارش</td><td>گروه‌بندی: (۲،۳)، (۶،۹)، (۱۰،۱۲)، (۱۴،۱۵)، (۵،۲۰)، (۱۳،۱۸)</td></tr>
+        <tr><td>۶۵–۸۰</td><td>ارائه کوتاه نتایج گروه‌ها و جمع‌کردن CSVها در صفحه داده کلاس</td><td><a href="compare.html">داده کلاس</a></td></tr>
+        <tr><td>۸۰–۹۰</td><td>جمع‌بندی: کالیبراسیون، Bland–Altman و ذخیره‌سازی برای نظارت؛ معرفی تکلیف</td><td>بخش‌های ۹ و ۱۰</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="hw">۱۳. تکلیف و پروژه</h2>
+    <h3>تکلیف (تحویل یک هفته بعد)</h3>
+    <ol>
+      <li>آزمایشگاه ۳: منحنی کالیبراسیون فاصله‌سنج عنبیه با حداقل ۶ نقطه، معادله خط، R² و جدول خطا. با HC-SR04 مقایسه کنید.</li>
+      <li>آزمایشگاه ۶: ۱۰ اندازه‌گیری هم‌زمان با گونیامتر دستی و نمودار Bland–Altman (در Excel یا پایتون از خروجی CSV).</li>
+      <li>آزمایشگاه ۱۲: نشان دادن آلیاسینگ با دو نرخ نمونه‌برداری و توضیح نظری.</li>
+    </ol>
+    <h3>پروژه‌های پیشنهادی پایان ترم</h3>
+    <ul>
+      <li>سامانه پایش ارگونومی کلاس با ESP32 (ارسال رویدادها) و داشبورد تحت وب—ترکیب آزمایشگاه ۷ با جلسات IoT.</li>
+      <li>گونیامتر دیجیتال کالیبره‌شده برای توان‌بخشی زانو با مقایسه در برابر MPU6050 روی ساق پا.</li>
+      <li>کنترل یک بازوی رباتیک/سروو با زاویه انگشتان (آزمایشگاه ۱۰ + Web Serial به آردوینو).</li>
+      <li>شمارنده محصول روی نوار نقاله با مدل سفارشی آموزش‌دیده در MediaPipe Model Maker.</li>
+      <li>اعتبارسنجی rPPG در برابر پالس‌اکسیمتر روی ۱۰ نفر و گزارش MAE و Bland–Altman.</li>
+    </ul>
+
+    <h2 id="glossary">۱۴. واژه‌نامه</h2>
+    <table>
+      <tbody>
+        <tr><td>لندمارک / نقطه کلیدی</td><td>Landmark / Keypoint</td><td>تکرارپذیری</td><td>Repeatability / Precision</td></tr>
+        <tr><td>مختصات جهانی</td><td>World coordinates</td><td>صحت / درستی</td><td>Accuracy / Trueness</td></tr>
+        <tr><td>مدل دوربین سوراخ‌سوزنی</td><td>Pinhole camera model</td><td>بایاس / حدود توافق</td><td>Bias / Limits of agreement</td></tr>
+        <tr><td>ناحیه موردعلاقه</td><td>Region of Interest (ROI)</td><td>ماتریس درهم‌ریختگی</td><td>Confusion matrix</td></tr>
+        <tr><td>ضرایب شکل ترکیبی</td><td>Blendshapes</td><td>دقت / فراخوانی</td><td>Precision / Recall</td></tr>
+        <tr><td>بازنمونه‌برداری</td><td>Resampling</td><td>نشت طیفی</td><td>Spectral leakage</td></tr>
+        <tr><td>آلیاسینگ</td><td>Aliasing</td><td>نسبت ابعادی چشم</td><td>Eye Aspect Ratio (EAR)</td></tr>
+        <tr><td>فوتوپلتیسموگرافی از راه دور</td><td>Remote PPG (rPPG)</td><td>درصد بسته‌بودن چشم</td><td>PERCLOS</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:30px"><a class="btn" href="index.html#labs">🧪 رفتن به آزمایشگاه‌ها</a> <a class="btn ghost" href="papers.html">📄 مقالات علمی</a></p>
+  </main>
+
+  <footer class="site-footer">
+    درسنامه جلسه ۱۶ | درس سیستم‌های اندازه‌گیری و کنترل | دکتر مسعود گوهری منش — دانشگاه تربت حیدریه
+  </footer>
+</body>
+</html>

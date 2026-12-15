@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مقالات علمی مبتنی بر MediaPipe | جلسه ۱۶ — سیستم‌های اندازه‌گیری و کنترل</title>
+  <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/lab.css">
+  <style>
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0; }
+    .filters button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-family: inherit; cursor: pointer; font-size: .85rem; }
+    .filters button.on { border-color: var(--accent-2); color: var(--accent-2); }
+    .paper .tag { display: inline-block; font-size: .72rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--warn); margin-inline-end: 6px; }
+    .paper .tag.core { color: #f0abfc; } .paper .tag.valid { color: var(--ok); } .paper .tag.related { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-course">
+        <span class="course-title">درس سیستم‌های اندازه‌گیری و کنترل — جلسه شانزدهم</span>
+        | استاد درس: <b>دکتر مسعود گوهری منش</b> | دانشگاه تربت حیدریه
+      </div>
+      <nav class="header-nav">
+        <a href="index.html">خانه</a>
+        <a href="lesson.html">درسنامه</a>
+        <a href="index.html#labs">آزمایشگاه‌ها</a>
+        <a href="papers.html" class="active">مقالات</a>
+        <a href="compare.html">داده کلاس</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1 style="margin-top:28px">مقالات علمی: از معماری MediaPipe تا اعتبارسنجی آن به‌عنوان ابزار اندازه‌گیری</h1>
+    <p>این فهرست گزیده سه دسته مقاله است: (۱) <b>مقالات پایه</b> که خود مدل‌های MediaPipe را معرفی کرده‌اند، (۲) <b>مطالعات اعتبارسنجی</b> که MediaPipe را در برابر یک
+      مرجع (گونیامتر، Vicon، Qualisys، شتاب‌سنج، Kinect) سنجیده‌اند—دقیقاً نگاه درس اندازه‌گیری—و (۳) <b>کاربردها</b>. مقالاتی که با برچسب «مرتبط» آمده‌اند از MediaPipe استفاده نکرده‌اند
+      ولی روش اندازه‌گیری آن‌ها مبنای یکی از آزمایشگاه‌هاست. پیشنهاد مطالعه: برای هر مقاله اعتبارسنجی، «کمیت اندازه‌گیری»، «مرجع»، «شاخص توافق» و «نتیجه» را در یک جدول خلاصه کنید.</p>
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+
+    <h2>چطور مقالات جدید را پیدا کنیم؟</h2>
+    <ul>
+      <li>در Google Scholar ترکیب‌هایی مثل <code>"MediaPipe" validity reliability</code>، <code>"MediaPipe" "Bland-Altman"</code>، <code>"MediaPipe" goniometer</code> یا <code>"MediaPipe" accelerometer tremor</code> را جست‌وجو کنید.</li>
+      <li>مجله‌های پرتکرار در این حوزه: <i>Sensors</i>، <i>Measurement</i>، <i>Gait &amp; Posture</i>، <i>Biomedical Signal Processing and Control</i>، <i>npj Digital Medicine</i>، <i>JMIR Rehabilitation and Assistive Technologies</i>.</li>
+      <li>در هر مقاله ابتدا جدول «مرجع اندازه‌گیری و شاخص‌های خطا» را بخوانید: RMSE، MAE، ICC، بایاس و حدود توافق.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    مقالات جلسه ۱۶ | درس سیستم‌های اندازه‌گیری و کنترل | دکتر مسعود گوهری منش — دانشگاه تربت حیدریه
+  </footer>
+
+  <script>
+    const P = [
+      // ---------- مقالات پایه ----------
+      { c: "core", g: "پایه", cite: "Lugaresi C., Tang J., Nash H., McClanahan C., Uboweja E., Hays M., Zhang F., Chang C.-L., Yong M. G., Lee J., Chang W.-T., Hua W., Georg M., Grundmann M. (2019). MediaPipe: A Framework for Building Perception Pipelines. arXiv:1906.08172 (CVPR Workshop on CV for AR/VR).", url: "https://arxiv.org/abs/1906.08172",
+        why: "مقاله بنیادی چارچوب: خط لوله ادراکی به‌صورت گراف ماژول‌ها، هم‌گام‌سازی داده‌های زمانی و ابزار سنجش کارایی و مصرف منابع روی سکوی هدف.", labs: [] },
+      { c: "core", g: "پایه", cite: "Bazarevsky V., Kartynnik Y., Vakunov A., Raveendran K., Grundmann M. (2019). BlazeFace: Sub-millisecond Neural Face Detection on Mobile GPUs. arXiv:1907.05047.", url: "https://arxiv.org/abs/1907.05047",
+        why: "آشکارساز چهره سبک که مرحله اول Face Landmarker است.", labs: [1] },
+      { c: "core", g: "پایه", cite: "Kartynnik Y., Ablavatski A., Grishchenko I., Grundmann M. (2019). Real-time Facial Surface Geometry from Monocular Video on Mobile GPUs. arXiv:1907.06724.", url: "https://arxiv.org/abs/1907.06724",
+        why: "مش ۴۶۸ نقطه‌ای صورت از یک دوربین تک؛ پایه آزمایشگاه‌های چهره.", labs: [1, 2, 14] },
+      { c: "core", g: "پایه", cite: "Ablavatski A., Vakunov A., Grishchenko I., Raveendran K., Zhdanovich M. (2020). Real-time Pupil Tracking from Monocular Video for Digital Puppetry. arXiv:2006.11341.", url: "https://arxiv.org/abs/2006.11341",
+        why: "افزودن ۱۰ نقطه عنبیه و رسیدن به مش ۴۷۸ نقطه‌ای؛ مبنای فاصله‌سنجی و ردیابی نگاه.", labs: [2, 3, 17] },
+      { c: "core", g: "پایه", cite: "Grishchenko I., Ablavatski A., Kartynnik Y., Raveendran K., Grundmann M. (2020). Attention Mesh: High-fidelity Face Mesh Prediction in Real-time. arXiv:2006.10962.", url: "https://arxiv.org/abs/2006.10962",
+        why: "بهبود دقت نواحی حساس (چشم، لب، عنبیه) با سازوکار توجه؛ مرتبط با EAR و blendshapeها.", labs: [15, 16] },
+      { c: "core", g: "پایه", cite: "Zhang F., Bazarevsky V., Vakunov A., Tkachenka A., Sung G., Chang C.-L., Grundmann M. (2020). MediaPipe Hands: On-device Real-time Hand Tracking. arXiv:2006.10214.", url: "https://arxiv.org/abs/2006.10214",
+        why: "آشکارساز کف دست + مدل ۲۱ نقطه؛ در بخش کاربردها، تشخیص ژست از روی زاویه تجمعی مفاصل را پیشنهاد می‌دهد.", labs: [4, 10, 11, 12, 13, 20] },
+      { c: "core", g: "پایه", cite: "Bazarevsky V., Grishchenko I., Raveendran K., Zhu T., Zhang F., Grundmann M. (2020). BlazePose: On-device Real-time Body Pose tracking. arXiv:2006.10204.", url: "https://arxiv.org/abs/2006.10204",
+        why: "مدل ۳۳ نقطه‌ای بدن با شمارش تکرار تمرین و پایش تناسب اندام به‌عنوان کاربردهای هدف.", labs: [6, 7, 8, 9] },
+      { c: "core", g: "پایه", cite: "Grishchenko I., Bazarevsky V., et al. (2022). BlazePose GHUM Holistic: Real-time 3D Human Landmarks and Pose Estimation. arXiv:2206.11678.", url: "https://arxiv.org/abs/2206.11678",
+        why: "مختصات سه‌بعدی جهانی بدن بر حسب متر با مدل بدن GHUM؛ پایه worldLandmarks.", labs: [6, 9] },
+      { c: "core", g: "پایه", cite: "Vakunov A., Lagun D. (2020). MediaPipe Iris: Real-time Iris Tracking & Depth Estimation. Google Research Blog, Aug. 6, 2020.", url: "https://research.google/blog/mediapipe-iris-real-time-iris-tracking-depth-estimation/",
+        why: "فرض قطر افقی عنبیه 11.7±0.5 mm و تخمین فاصله با خطای نسبی کمتر از ۱۰٪ بدون حسگر عمق.", labs: [2, 3] },
+
+      // ---------- اعتبارسنجی به‌عنوان ابزار اندازه‌گیری ----------
+      { c: "valid", g: "اعتبارسنجی", cite: "Latreche A., Kelaiaia R., Chemori A., Kerboua A. (2023). Reliability and validity analysis of MediaPipe-based measurement system for some human rehabilitation motions. Measurement (2023), 112826.", url: "https://doi.org/10.1016/j.measurement.2023.112826",
+        why: "مستقیم‌ترین مقاله برای این درس، چاپ‌شده در مجله Measurement (IMEKO): سامانه اندازه‌گیری زاویه شانه مبتنی بر MediaPipe با حدود ۵۰ داوطلب، تحلیل تکرارپذیری و اعتبار در برابر گونیامتر.", labs: [6] },
+      { c: "valid", g: "اعتبارسنجی", cite: "Amprimo G., Masi G., Pettiti G., Olmo G., Priano L., Ferraris C. (2024). Hand tracking for clinical applications: validation of the Google MediaPipe Hand (GMH) and the depth-enhanced GMH-D frameworks. Biomedical Signal Processing and Control, 96, 106508.", url: "https://doi.org/10.1016/j.bspc.2024.106508",
+        why: "اعتبارسنجی ردیابی دست برای ارزیابی بالینی؛ نسخه ترکیبی با دوربین RGB-D (GMH-D) دقت فضایی بهتری از MediaPipe خالص نشان داد.", labs: [10, 11] },
+      { c: "valid", g: "اعتبارسنجی", cite: "Amprimo G., Ferraris C., Masi G., Pettiti G., Priano L. (2022). GMH-D: Combining Google MediaPipe and RGB-Depth Cameras for Hand Motor Skills Remote Assessment. IEEE ICDH 2022, pp. 132–141.", url: "https://doi.org/10.1109/ICDH55609.2022.00029",
+        why: "ترکیب MediaPipe با دوربین عمق برای رفع ابهام مقیاس مختصات تک‌چشمی؛ مثال خوبی از «ترکیب حسگرها».", labs: [11] },
+      { c: "valid", g: "اعتبارسنجی", cite: "Washabaugh E. P., Shanmugam T. A., Ranganathan R., Krishnan C. (2022). Comparing the accuracy of open-source pose estimation methods for measuring gait kinematics. Gait & Posture, 97, 188–195.", url: "https://doi.org/10.1016/j.gaitpost.2022.08.008",
+        why: "مقایسه دقت روش‌های متن‌باز تخمین وضعیت (از جمله MediaPipe) در اندازه‌گیری سینماتیک راه رفتن در برابر سامانه مرجع.", labs: [6] },
+      { c: "valid", g: "اعتبارسنجی", cite: "Menychtas D., Petrou N., Kansizoglou I., Giannakou E., Grekidis A., Gasteratos A., Gourgoulis V., Douda E., Smilios I., Michalopoulou M., Sirakoulis G. C., Aggelousis N. (2023). Gait analysis comparison between manual marking, 2D pose estimation algorithms, and 3D marker-based system. Frontiers in Rehabilitation Sciences, 4, 1238134.", url: "https://doi.org/10.3389/fresc.2023.1238134",
+        why: "مقایسه OpenPose و MediaPipe با Vicon و نشانه‌گذاری دستی در Kinovea برای زوایای مفاصل.", labs: [6] },
+      { c: "valid", g: "اعتبارسنجی", cite: "Güney G., Jansen T. S., Dill S., Schulz J. B., Dafotakis M., Hoog Antink C., Braczynski A. K. (2022). Video-Based Hand Movement Analysis of Parkinson Patients before and after Medication Using High-Frame-Rate Videos and MediaPipe. Sensors, 22(20), 7992.", url: "https://doi.org/10.3390/s22207992",
+        why: "فرکانس ترمور از ویدیوی پرسرعت با MediaPipe در مقایسه با شتاب‌سنج: میانگین خطای مطلق حدود ۰٫۲۳ هرتز؛ تأکید بر نقش نرخ فریم.", labs: [12] },
+      { c: "valid", g: "اعتبارسنجی", cite: "Friedrich M. U., Roenn A.-J., Palmisano C., Alty J., Paschen S., Deuschl G., Ip C. W., Volkmann J., Muthuraman M., Peach R., Reich M. M. (2024). Validation and application of computer vision algorithms for video-based tremor analysis. npj Digital Medicine, 7, 165.", url: "https://doi.org/10.1038/s41746-024-01153-1",
+        why: "۶۶ بیمار ترمور اساسی؛ مقایسه شاخص‌های MediaPipe با Motion Capture سه‌بعدی، شتاب‌سنج مچ و امتیازدهی بالینی.", labs: [12] },
+      { c: "valid", g: "اعتبارسنجی", cite: "Validity of tremor analysis using smartphone compatible computer vision frameworks (MediaPipe vs. Apple Vision). Scientific Reports, 15, 13391 (2025).", url: "https://doi.org/10.1038/s41598-025-97252-4",
+        why: "تعیین حداقل دامنه و فرکانس قابل‌آشکارسازی با شبیه‌سازی و مقایسه با OMC و IMU؛ نتیجه: فرکانس دقیق، دامنه هنوز ناکافی برای کاربرد بالینی.", labs: [12] },
+
+      // ---------- کاربردها ----------
+      { c: "app", g: "کاربرد", cite: "Boccignone G., Conte D., Cuculo V., D’Amelio A., Grossi G., Lanzarotti R., Mortara E. (2022). pyVHR: a Python framework for remote photoplethysmography. PeerJ Computer Science, 8, e929.", url: "https://doi.org/10.7717/peerj-cs.929",
+        why: "چارچوب متن‌باز rPPG که لندمارک‌های چهره MediaPipe را برای انتخاب نواحی پوست به کار می‌برد؛ مقایسه آماری روش‌های GREEN، CHROM، POS و یادگیری عمیق.", labs: [19] },
+      { c: "app", g: "کاربرد", cite: "Amprimo G., Masi G., Olmo G., Ferraris C. (2024). Deep Learning for hand tracking in Parkinson’s Disease video-based assessment: Current and future perspectives. Artificial Intelligence in Medicine, 154, 102914.", url: "https://doi.org/10.1016/j.artmed.2024.102914",
+        why: "مرور ردیابی دست در ارزیابی ویدیویی پارکینسون؛ تأکید بر نیاز به اعتبارسنجی و استانداردسازی.", labs: [10, 12] },
+      { c: "app", g: "کاربرد", cite: "Sawant A. G., Kamble S. S., Kanade R. S., Kanugo R. N., Kapse T. A., Bhapse K. A. (2025). A Real-Time Driver Drowsiness Detection System Using MediaPipe and Eye Aspect Ratio. arXiv:2511.13618.", url: "https://arxiv.org/abs/2511.13618",
+        why: "سامانه هشدار خواب‌آلودگی راننده با Face Mesh و EAR روی وب‌کم معمولی.", labs: [15] },
+      { c: "app", g: "کاربرد", cite: "Srivastava S., Singh S., Pooja, Prakash S. (2024). Continuous Sign Language Recognition System using Deep Learning with MediaPipe Holistic. Wireless Personal Communications.", url: "https://doi.org/10.1007/s11277-024-11356-0",
+        why: "تشخیص پیوسته زبان اشاره هندی با لندمارک‌های Holistic و LSTM (صحت گزارش‌شده حدود ۸۸٪).", labs: [20] },
+      { c: "app", g: "کاربرد", cite: "Velmathi G., Goyal K. (2023). Indian Sign Language Recognition Using Mediapipe Holistic. arXiv:2304.10256.", url: "https://arxiv.org/abs/2304.10256",
+        why: "مقایسه CNN و LSTM روی ویژگی‌های لندمارک برای اشاره‌های ایستا و پویا.", labs: [20] },
+
+      // ---------- مرتبط (بدون MediaPipe ولی مبنای روش) ----------
+      { c: "related", g: "مرتبط", cite: "Pirayesh Z., Hassanzadeh-Samani S., Farzan A., Rohban M. H., Ghorbanimehr M. S., Mohammad-Rahimi H., Motamedian S. R. (2023). A deep learning framework to scale linear facial measurements to actual size using horizontal visible iris diameter: a study on an Iranian population. Scientific Reports.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447546/",
+        why: "پژوهش ایرانی: مقیاس‌دهی اندازه‌های صورت با قطر عنبیه (با فرض 12.2 mm) و Bland–Altman؛ خطای میانگین مطلق ۲٫۹٪ افقی و ۴٫۳٪ عمودی. مقایسه فرض 12.2 و 11.7 میلی‌متر، تمرین خوبی برای خطای سیستماتیک است.", labs: [2] },
+      { c: "related", g: "مرتبط", cite: "Soukupová T., Čech J. (2016). Real-Time Eye Blink Detection using Facial Landmarks. 21st Computer Vision Winter Workshop.", url: "https://scholar.google.com/scholar?q=Real-Time+Eye+Blink+Detection+using+Facial+Landmarks+Soukupova",
+        why: "تعریف نسبت ابعادی چشم (EAR) که امروز با لندمارک‌های MediaPipe پیاده می‌شود.", labs: [15] },
+      { c: "related", g: "مرتبط", cite: "de Haan G., Jeanne V. (2013). Robust Pulse Rate From Chrominance-Based rPPG. IEEE Transactions on Biomedical Engineering, 60(10), 2878–2886.", url: "https://doi.org/10.1109/TBME.2013.2266196",
+        why: "روش CHROM که در آزمایشگاه ۱۹ پیاده شده است.", labs: [19] },
+      { c: "related", g: "مرتبط", cite: "Williams S., Fang H., Relton S. D., et al. (2021). Accuracy of Smartphone Video for Contactless Measurement of Hand Tremor Frequency. Movement Disorders Clinical Practice.", url: "https://eprints.whiterose.ac.uk/id/eprint/235974",
+        why: "اندازه‌گیری فرکانس ترمور با جریان نوری از ویدیوی گوشی؛ حدود توافق Bland–Altman حدود ±۰٫۳۷ هرتز در برابر شتاب‌سنج.", labs: [12] },
+    ];
+    const fa = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    const groups = ["همه", "پایه", "اعتبارسنجی", "کاربرد", "مرتبط"];
+    let cur = "همه";
+    function render() {
+      document.getElementById("filters").innerHTML = groups.map((g) => `<button class="${g === cur ? "on" : ""}" data-g="${g}">${g} (${fa(g === "همه" ? P.length : P.filter((p) => p.g === g).length)})</button>`).join("");
+      document.querySelectorAll("#filters button").forEach((b) => (b.onclick = () => { cur = b.dataset.g; render(); }));
+      document.getElementById("list").innerHTML = P.filter((p) => cur === "همه" || p.g === cur).map((p, i) => `
+        <div class="paper">
+          <span class="tag ${p.c}">${p.g}</span>
+          <div class="cite">${p.cite} <a href="${p.url}" target="_blank" rel="noopener">[link]</a></div>
+          <div class="why">${p.why}</div>
+          ${p.labs.length ? `<div class="lab-link">آزمایشگاه‌های مرتبط: ${p.labs.map((l) => `<a href="lab.html?id=${l}">${fa(l)}</a>`).join("، ")}</div>` : ""}
+        </div>`).join("");
+    }
+    render();
+  </script>
+</body>
+</html>

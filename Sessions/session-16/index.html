@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جلسه ۱۶: سامانه‌های ذخیره‌سازی و نظارت با MediaPipe | سیستم‌های اندازه‌گیری و کنترل</title>
+  <meta name="description" content="جلسه شانزدهم درس سیستم‌های اندازه‌گیری و کنترل — ۲۰ آزمایشگاه تعاملی MediaPipe در مرورگر | دکتر مسعود گوهری منش، دانشگاه تربت حیدریه">
+  <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/lab.css">
+  <style>
+    .hero { padding: 46px 0 20px; }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); }
+    .hero .kicker { color: var(--accent-2); font-weight: 700; letter-spacing: .5px; }
+    .cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+    .cta a { text-decoration: none; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 26px 0; }
+    .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; text-align: center; }
+    .stat b { display: block; font-size: 1.7rem; color: var(--accent-2); }
+    .stat span { font-size: .8rem; color: var(--muted); }
+    .chain { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 14px 0; }
+    .chain .node { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: .88rem; text-align: center; min-width: 120px; }
+    .chain .node small { display: block; color: var(--muted); font-size: .72rem; }
+    .chain .arr { color: var(--accent); font-size: 1.3rem; }
+    .card-grid.labs { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .card .icon { font-size: 1.6rem; }
+    .old-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+    .old-games a { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; color: var(--text); text-decoration: none; font-size: .86rem; }
+    .old-games a:hover { border-color: var(--accent); }
+    .steps-deploy li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-course">
+        <span class="course-title">درس سیستم‌های اندازه‌گیری و کنترل — جلسه شانزدهم</span>
+        | استاد درس: <b>دکتر مسعود گوهری منش</b> | دانشگاه تربت حیدریه
+      </div>
+      <nav class="header-nav">
+        <a href="index.html" class="active">خانه</a>
+        <a href="lesson.html">درسنامه</a>
+        <a href="#labs">آزمایشگاه‌ها</a>
+        <a href="papers.html">مقالات</a>
+        <a href="history.html">تاریخچه</a>
+        <a href="compare.html">داده کلاس</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container wide">
+    <section class="hero center">
+      <div class="kicker">جلسه ۱۶ — سامانه‌های ذخیره‌سازی و نظارت</div>
+      <h1>وب‌کم، یک سامانه اندازه‌گیری کامل: آزمایشگاه MediaPipe</h1>
+      <p>در این جلسه کتابخانه <b>MediaPipe</b> گوگل را نه به‌عنوان «بازی»، بلکه به‌عنوان یک <b>حسگر هوشمند</b> بررسی می‌کنیم:
+        از ۴۷۸ نقطه چهره و فاصله‌سنجی میلی‌متری با عنبیه، تا تشخیص خودکار در دست، گونیامتر مفاصل، تحلیل لرزش با FFT،
+        ضربان قلب بدون تماس و یک حلقه کنترل PID که نقطه کار آن را دست شما تعیین می‌کند. هر آزمایشگاه کالیبراسیون، عدم قطعیت،
+        ثبت داده و خروجی CSV دارد و همه‌چیز در مرورگر خودتان اجرا می‌شود.</p>
+      <div class="cta">
+        <a class="btn" href="lesson.html">📘 درسنامه جلسه</a>
+        <a class="btn ghost" href="#labs">🧪 ۲۰ آزمایشگاه تعاملی</a>
+        <a class="btn ghost" href="papers.html">📄 مقالات علمی MediaPipe</a>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><b>۲۰</b><span>آزمایشگاه کاربردی</span></div>
+      <div class="stat"><b>۸</b><span>مدل MediaPipe</span></div>
+      <div class="stat"><b>۴۷۸</b><span>لندمارک چهره</span></div>
+      <div class="stat"><b>۵۲</b><span>شاخص بیان چهره</span></div>
+      <div class="stat"><b>۳۳ + ۲۱</b><span>نقطه بدن + دست</span></div>
+      <div class="stat"><b>۰</b><span>تصویر ارسالی به سرور</span></div>
+    </div>
+
+    <h2 class="section-title">زنجیره اندازه‌گیری مشترک همه آزمایشگاه‌ها</h2>
+    <div class="chain">
+      <div class="node">📷 دوربین / فایل ویدیو<small>حسگر اولیه (پیکسل)</small></div><span class="arr">←</span>
+      <div class="node">🧠 مدل MediaPipe<small>لندمارک، کادر، ماسک، برچسب</small></div><span class="arr">←</span>
+      <div class="node">📐 کمیت مشتق‌شده<small>زاویه، فاصله، فرکانس، شمارش</small></div><span class="arr">←</span>
+      <div class="node">🎯 کالیبراسیون و فیلتر<small>مرجع، رگرسیون، EMA، هیسترزیس</small></div><span class="arr">←</span>
+      <div class="node">💾 ذخیره‌سازی<small>localStorage + CSV</small></div><span class="arr">←</span>
+      <div class="node">📊 نظارت<small>نمودار، آلارم، داده کلاس</small></div>
+    </div>
+
+    <div id="labs"></div>
+    <div id="lab-groups"></div>
+
+    <h2 class="section-title">بخش تکمیلی: ۱۱ داشبورد بازی‌گونه (نسخه قبلی)</h2>
+    <p style="color:var(--muted);font-size:.9rem">این داشبوردها مفاهیم آستانه، تأخیر، نویز تفاضلی و هیسترزیس را در قالب بازی نشان می‌دهند و برای شروع کلاس یا تمرین آزاد مناسب‌اند.</p>
+    <div class="old-games">
+      <a href="dashboard.html?id=1">۱. سنگ کاغذ قیچی — آستانه اطمینان</a>
+      <a href="dashboard.html?id=2">۲. پدال دست — فیلتر One Euro</a>
+      <a href="dashboard.html?id=3">۳. پرتو انرژی — دقت زمان</a>
+      <a href="dashboard.html?id=4">۴. برش میوه — نویز تفاضلی</a>
+      <a href="dashboard.html?id=5">۵. فشارسنج نیشگون — نرمال‌سازی</a>
+      <a href="dashboard.html?id=6">۶. مجسمه چوبی — عدم قطعیت زاویه</a>
+      <a href="dashboard.html?id=7">۷. گیج احساسات — اندازه‌گیری غیرمستقیم</a>
+      <a href="dashboard.html?id=8">۸. دست سه‌بعدی Three.js</a>
+      <a href="dashboard.html?id=9">۹. شمارنده پلک — هیسترزیس</a>
+      <a href="dashboard.html?id=10">۱۰. سرعت دست — زمان واکنش</a>
+      <a href="dashboard.html?id=11">۱۱. چالش تعادل — مرکز جرم</a>
+    </div>
+
+    <h2 class="section-title">اجرا و انتشار روی GitHub Pages</h2>
+    <div class="theory-grid">
+      <div class="measure-box">
+        <h2>اجرای محلی</h2>
+        <ol class="steps-deploy">
+          <li>دوربین فقط روی <code>https</code> یا <code>localhost</code> فعال می‌شود؛ فایل HTML را مستقیم باز نکنید.</li>
+          <li>در پوشه پروژه: <code>python -m http.server 8000</code> و سپس <code>http://localhost:8000</code></li>
+          <li>مدل‌ها (۳ تا ۸ مگابایت) و کتابخانه‌ها در اولین اجرا از CDN بارگذاری و در حافظه مرورگر نگه داشته می‌شوند.</li>
+          <li>Chrome یا Edge به‌روز پیشنهاد می‌شود (WebGL2 برای GPU delegate).</li>
+        </ol>
+      </div>
+      <div class="measure-box alt">
+        <h2>انتشار روی GitHub Pages</h2>
+        <ol class="steps-deploy">
+          <li>یک مخزن جدید (مثلاً <code>Measurement-Class-S16</code>) بسازید یا پوشه را داخل مخزن <code>Measurement-Class</code> بگذارید (مثلاً <code>/session16/</code>).</li>
+          <li>همه فایل‌ها (از جمله <code>.nojekyll</code>) را push کنید.</li>
+          <li>Settings ← Pages ← Source: <b>Deploy from a branch</b> ← شاخه <code>main</code>، پوشه <code>/ (root)</code>.</li>
+          <li>پس از ۱ تا ۲ دقیقه، سایت روی <code>https://goharimanesh.github.io/…</code> با دسترسی دوربین کار می‌کند.</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    جلسه ۱۶: سامانه‌های ذخیره‌سازی و نظارت با MediaPipe | درس سیستم‌های اندازه‌گیری و کنترل | دکتر مسعود گوهری منش — دانشگاه تربت حیدریه
+  </footer>
+
+  <script type="module">
+    import { LABS, GROUPS } from "./assets/js/labs/registry.js";
+    const fa = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    const host = document.getElementById("lab-groups");
+    host.innerHTML = `<h2 class="section-title">۲۰ آزمایشگاه کاربردی اندازه‌گیری</h2>` + Object.entries(GROUPS).map(([g, info]) => `
+      <h3 class="group-title">${info.title}</h3>
+      <div class="card-grid labs">${LABS.filter((l) => l.group === g).map((l, i) => `
+        <a class="card" href="lab.html?id=${l.id}" style="animation-delay:${i * 0.04}s">
+          <span class="card-num">${fa(l.id)}</span>
+          <div class="icon">${l.icon}</div>
+          <h3>${l.title}</h3>
+          <p>${l.desc}</p>
+          <span class="concept-line">🎯 مفهوم اندازه‌گیری: ${l.concept}</span>
+        </a>`).join("")}
+      </div>`).join("");
+  </script>
+</body>
+</html>

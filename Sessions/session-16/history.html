@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تاریخچه تعاملی MediaPipe | درس سیستم‌های اندازه‌گیری و کنترل</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- هدر ثابت — در همه صفحات درج می‌شود -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-course">
+        <span class="course-title">درس سیستم‌های اندازه‌گیری و کنترل — جلسه شانزدهم</span>
+        | استاد درس: <b>دکتر مسعود گوهری منش</b>
+        | سامانه‌های ذخیره‌سازی و نظارت با تأکید بر کتابخانه MediaPipe
+      </div>
+      <nav class="header-nav">
+        <a href="index.html">خانه</a>
+        <a href="lesson.html">درسنامه</a>
+        <a href="index.html#labs">آزمایشگاه‌ها</a>
+        <a href="papers.html">مقالات</a>
+        <a href="history.html" class="active">تاریخچه</a>
+        <a href="compare.html">مقایسه داده کلاس</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <h1>تاریخچه تعاملی MediaPipe</h1>
+      <p>
+        اسلایدر را جابه‌جا کنید تا از سال ۲۰۱۲ تا نسخه ۱.۰.۰ جلو بروید؛ پنل سمت چپ وظایف
+        (Hand / Face / Pose / Holistic) و پیوند هر دوره با «اندازه‌گیری بلادرنگ» و
+        «ذخیره‌سازی برای نظارت» را نشان می‌دهد.
+      </p>
+    </section>
+
+    <!-- اسلایدر زمان -->
+    <section class="timeline-widget">
+      <div class="timeline-years" id="timeline-years"></div>
+      <input type="range" class="timeline-slider" id="timeline-slider"
+             min="0" max="4" step="1" value="0" aria-label="نوار زمان تاریخچه MediaPipe">
+    </section>
+
+    <!-- پنل دوره -->
+    <section class="history-panel" id="history-panel"></section>
+
+    <!-- جمع‌بندی اندازه‌گیری -->
+    <section class="measure-box" style="max-width:860px; margin:26px auto 0;">
+      <h2>این نوار زمان چه چیزی را اندازه می‌گیرد؟</h2>
+      <p class="key-sentence">این بازی در واقع یک آزمایش اندازه‌گیری است: تکامل «سنسور نرم‌افزاری» و مسیر رسیدن اندازه‌گیری بلادرنگ به مرورگر</p>
+      <p>
+        هر نقطه از تاریخ MediaPipe، یک گام در این مسیر است: اول استنتاج داخل شرکت، بعد انتشار متن‌باز،
+        بعد تعریف «وظیفه‌های آماده» (Solutions) و در نهایت یک API یکپارچه. در همین مسیر، خروجی مدل از
+        «تصویر پردازش‌شده» به «آرایه‌ای از نقاط کلیدی عددی» تغییر کرد — یعنی تبدیل به کمیت اندازه‌گیری
+        قابل ثبت، ذخیره و نظارت؛ دقیقاً همان چیزی که پنل ثبت اندازه‌گیری داشبوردها انجام می‌دهد.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    پروژه آموزشی کتابخانه MediaPipe — سامانه‌های ذخیره‌سازی و نظارت | درس سیستم‌های اندازه‌گیری و کنترل
+  </footer>
+
+  <script type="module">
+    /* ---------- داده‌های دوره‌های تاریخی (مطابق طرح درس) ---------- */
+    const PERIODS = [
+      {
+        year: "2012",
+        title: "استفاده داخلی در یوتیوب",
+        desc:
+          "حلقه نخست این داستان، سیستم تشخیص چهره است که گوگل برای محافظت از کپی‌رایت ویدئوهای یوتیوب ساخته بود؛ " +
+          "فناوری پشت MediaPipe از همین سیستم داخلی سرچشمه می‌گیرد. در این دوره، استنتاج مدل فقط داخل زیرساخت گوگل اجرا می‌شد.",
+        tasks: [],
+        measureRealtime:
+          "هنوز «اندازه‌گیری بلادرنگ» برای کاربر عادی وجود ندارد؛ پردازش سمت سرور انجام می‌شود و تأخیر شبکه به زنجیره اندازه‌گیری اضافه است.",
+        measureStore:
+          "خروجی پردازش در سمت زیرساخت شرکت ذخیره می‌شود؛ ایده «ذخیره‌سازی برای نظارت» در این دوره فقط در دسترس تیم داخلی است.",
+      },
+      {
+        year: "2019.06",
+        title: "انتشار متن‌باز v0.5.0 با ۵ خط لوله",
+        desc:
+          "MediaPipe به‌صورت متن‌باز منتشر شد و پنج خط لوله آماده عرضه کرد: Face، Hands، Iris، Pose و Holistic — " +
+          "همان پنج وظیفه‌ای که امروز در داشبوردهای این پروژه با آن‌ها کار می‌کنیم. انتشار متن‌باز یعنی هر کسی می‌تواند " +
+          "از این «سنسورهای نرم‌افزاری» در مرورگر خودش استفاده کند.",
+        tasks: ["face", "hand", "pose", "holistic"],
+        measureRealtime:
+          "استنتاج روی دستگاه، اندازه‌گیری بلادرنگ را بدون تأخیر شبکه ممکن کرد: هر فریم دوربین، یک نمونه اندازه‌گیری است که بلافاصله تولید و مصرف می‌شود.",
+        measureStore:
+          "از این نقطه، داده نقاط کلیدی قابل ثبت روی همان دستگاه است — پایه پنل ثبت اندازه‌گیری و خروجی CSV این پروژه.",
+      },
+      {
+        year: "2023.04",
+        title: "توسعه خط لوله‌ها",
+        desc:
+          "در این دوره خط لوله‌ها گسترش و بهینه‌سازی شدند: معماری جدید Tasks (مانند HandLandmarker و FaceLandmarker که در این پروژه استفاده می‌کنیم)، " +
+          "پشتیبانی از چند پلتفرم (وب، اندروید، iOS، پایتون) و مبدل‌های GPU/CPU. عددهای نقاط هم استاندارد شد: ۲۱ نقطه دست، ۳۳ نقطه بدن، ۴۶۸ نقطه چهره.",
+        tasks: ["face", "hand", "pose", "holistic"],
+        measureRealtime:
+          "runningMode=\"VIDEO\" دقیقاً از همین معماری می‌آید: مدل بین فریم‌ها وضعیت نگه می‌دارد تا اندازه‌گیری حرکت (سرعت و شتاب) ممکن شود.",
+        measureStore:
+          "خروجی استاندارد Tasks یعنی فیلدهای داده مثل confidence و visibility قابل تعریف و ثبت‌اند — ستون‌های همان جدولی که در پنل ثبت می‌بینید.",
+      },
+      {
+        year: "2025.05",
+        title: "MediaPipe Solutions",
+        desc:
+          "پکیج «Solutions» وظایف را به‌صورت راهکارهای آماده ارائه کرد: یک مدل از پیش آموزش‌دیده + کد نمونه + ابزار شخصی‌سازی، برای هر وظیفه. " +
+          "توسعه‌دهنده به‌جای ساختن خط لوله از صفر، فقط وظیفه را به قاب دوربین وصل می‌کند — مانند همین پروژه که با چند خط، لندمارکرها را از CDN می‌گیرد.",
+        tasks: ["face", "hand", "pose", "holistic"],
+        measureRealtime:
+          "پکیج‌شدن راهکارها، زمان از ایده تا اندازه‌گیری بلادرنگ را از هفته‌ها به دقیقه رساند؛ مرز مهندسی اندازه‌گیری از «تولید مدل» به «پیکربندی سنسور» جابه‌جا شد.",
+        measureStore:
+          "چون راهکارها استانداردند، داده‌های کلاس هم قابل مقایسه‌اند: CSV هر دانشجو ساختار یکسانی دارد و در صفحه مقایسه کنار هم می‌نشیند.",
+      },
+      {
+        year: "2026.07",
+        title: "نسخه v1.0.0 — بلوغ کتابخانه",
+        desc:
+          "انتشار نسخه ۱.۰.۰ نشان بلوغ API است: پایدار، پشتیبانی بلندمدت و قابل اتکا در سیستم‌های عملیاتی. برای سامانه نظارت، پایداری خودِ " +
+          "سنسور به‌اندازه دقتش مهم است — یک اندازه‌گیر که نسخه به نسخه خروجی‌اش تغییر کند، برای نظارت طولانی‌مدت بی‌ارزش است.",
+        tasks: ["face", "hand", "pose", "holistic"],
+        measureRealtime:
+          "بلوغ نسخه یعنی زنجیره اندازه‌گیری بلادرنگ (دوربین → مدل → کمیت) قابل اعتماد و تکرارپذیر شده است.",
+        measureStore:
+          "داده‌های ذخیره‌شده در این نسخه معیار «مبنای مقایسه» (baseline) دارند — بدون نسخه پایدار، نظارت تاریخی معنا نمی‌دهد.",
+      },
+    ];
+
+    const ICONS = {
+      hand: { icon: "✋", label: "Hand (۲۱ نقطه)" },
+      face: { icon: "🙂", label: "Face (۴۶۸ نقطه)" },
+      pose: { icon: "🧍", label: "Pose (۳۳ نقطه)" },
+      holistic: { icon: "🌐", label: "Holistic (ترکیبی)" },
+    };
+
+    const slider = document.getElementById("timeline-slider");
+    const years = document.getElementById("timeline-years");
+    const panel = document.getElementById("history-panel");
+
+    /* ردیف سال‌ها زیر اسلایدر (چپ‌به‌راست، مانند خود اسلایدر) */
+    years.innerHTML = PERIODS.map((p, i) =>
+      `<span data-i="${i}" title="${p.title}">${p.year}</span>`
+    ).join("");
+    years.addEventListener("click", (e) => {
+      const i = e.target.dataset.i;
+      if (i !== undefined) { slider.value = i; render(); }
+    });
+
+    function render() {
+      const i = +slider.value;
+      const p = PERIODS[i];
+
+      // برجسته‌سازی سال فعال
+      years.querySelectorAll("span").forEach((s, j) => s.classList.toggle("active", j === i));
+
+      const icons = p.tasks.length
+        ? `<div class="task-icons">` + p.tasks.map((t) =>
+            `<span class="task-icon">${ICONS[t].icon} ${ICONS[t].label}</span>`
+          ).join("") + `</div>`
+        : `<div class="task-icons"><span class="task-icon">🔒 فقط سیستم داخلی گوگل</span></div>`;
+
+      panel.innerHTML = `
+        <div class="year-big">${p.year}</div>
+        <h3>${p.title}</h3>
+        ${icons}
+        <p class="desc">${p.desc}</p>
+        <div class="measure-links">
+          <div class="link-item"><b>⏱ پیوند با اندازه‌گیری بلادرنگ:</b> ${p.measureRealtime}</div>
+          <div class="link-item"><b>💾 پیوند با ذخیره‌سازی برای نظارت:</b> ${p.measureStore}</div>
+        </div>`;
+    }
+
+    slider.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
