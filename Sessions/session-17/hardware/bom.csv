@@ -1,0 +1,34 @@
+﻿Reference,Value,Footprint,Block,Description (FA)
+J1,USB-C 5V in,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,power,ورودی تغذیه USB-C فقط برق (از پاوربانک یا شارژر ۵ ولت). مقاومت‌های ۵٫۱k روی CC به منبع USB-C می‌گویند «من یک مصرف‌کننده‌ام» تا ۵ ولت را روشن کند.
+R13,5.1k,Resistor_SMD:R_0805_2012Metric,power,پایین‌کش CC1 — شناسایی مصرف‌کننده در استاندارد USB-C (Rd = 5.1kΩ).
+R14,5.1k,Resistor_SMD:R_0805_2012Metric,power,پایین‌کش CC2 — برای کابل وارونه.
+F1,PTC 0.75A,Fuse:Fuse_1206_3216Metric,power,فیوز قابل‌بازگشت (PTC): اگر جریان از حد بگذرد گرم و پرمقاومت می‌شود و پس از سرد شدن دوباره وصل می‌کند.
+D1,SMBJ5.0A,Diode_SMD:D_SMB,power,دیود TVS: ضربه‌های ولتاژ (ESD، اتصال کابل) را به زمین می‌برد تا ESP32 و منبع آسیب نبینند.
+C1,100uF,Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B,power,خازن حجیم ورودی: افت ولتاژ لحظه‌ای هنگام روشن شدن هیترها و ارسال WiFi را جبران می‌کند.
+C2,100nF,Capacitor_SMD:C_0805_2012Metric,power,خازن دکوپلینگ فرکانس بالا روی ریل ۵ ولت.
+Q1,AO3401,Package_TO_SOT_SMD:SOT-23,heater,سوییچ سمت بالای (high-side) هیترهای MQ: ماسفت کانال P. وقتی گیت پایین کشیده شود، ۵ ولت به هیترها می‌رسد.
+R1,10k,Resistor_SMD:R_0805_2012Metric,heater,بالاکش گیت Q1 به ۵ ولت: در حالت پیش‌فرض (بوت، ریست) هیترها خاموش می‌مانند.
+Q2,2N7002,Package_TO_SOT_SMD:SOT-23,heater,مبدل سطح: خروجی ۳٫۳ ولتی ESP32 نمی‌تواند گیت ماسفت P را که به ۵ ولت بالاکش شده مستقیم کنترل کند؛ Q2 گیت Q1 را به زمین می‌کشد.
+R2,1k,Resistor_SMD:R_0805_2012Metric,heater,مقاومت سری گیت: محدودکردن جریان شارژ خازن گیت و نوسان.
+R3,100k,Resistor_SMD:R_0805_2012Metric,heater,پایین‌کش گیت Q2: وقتی پایه ESP32 هنوز تعریف نشده (بوت) Q2 خاموش بماند.
+C3,47uF,Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B,heater,خازن نزدیک سنسورها برای جریان هجومی هیترها (Inrush).
+U1,ESP32 DevKit V1 (30-pin),SaffronKit:ESP32_DevKitV1_30pin_2x15_P2.54,mcu,مغز کیت: ESP32-WROOM-32 روی DevKit V1 با مبدل USB-UART و رگولاتور 3.3V داخلی. سنسورهای آنالوگ فقط روی ADC1 نشسته‌اند تا با WiFi تداخل نکنند.
+C7,10uF,Capacitor_SMD:C_0805_2012Metric,mcu,خازن ذخیره ریل 3.3V برای جریان‌های لحظه‌ای سنسورها.
+C8,100nF,Capacitor_SMD:C_0805_2012Metric,mcu,دکوپلینگ 3.3V نزدیک سنسورهای I2C.
+M1,MQ-135,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,sensors,ماژول MQ-135 (کیفیت هوا/NH3/VOC). هیتر داخلی ۵ ولت ~۱۵۰mA. خروجی AO ولتاژ روی مقاومت بار RL است و تا ۵ ولت بالا می‌رود.
+R4,10k,Resistor_SMD:R_0805_2012Metric,sensors,بالای تقسیم‌کننده: ۵V × 20/(10+20) = 3.33V — محافظت ورودی 3.3V ESP32.
+R5,20k,Resistor_SMD:R_0805_2012Metric,sensors,پایین تقسیم‌کننده ولتاژ MQ-135.
+C4,100nF,Capacitor_SMD:C_0805_2012Metric,sensors,با مقاومت معادل ۶٫۷k یک فیلتر پایین‌گذر RC با فرکانس قطع ~۲۴۰Hz و ذخیره بار برای نمونه‌بردار ADC می‌سازد.
+M2,MQ-3,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,sensors,ماژول MQ-3 (الکل/ترکیبات فرار). همان ساختار MQ-135 با لایه حسگر متفاوت.
+R6,10k,Resistor_SMD:R_0805_2012Metric,sensors,تقسیم‌کننده ولتاژ MQ-3 (بالا).
+R7,20k,Resistor_SMD:R_0805_2012Metric,sensors,تقسیم‌کننده ولتاژ MQ-3 (پایین).
+C5,100nF,Capacitor_SMD:C_0805_2012Metric,sensors,فیلتر RC ورودی ADC (MQ-3).
+M3,MQ-137,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,sensors,ماژول MQ-137 (آمونیاک NH3).
+R8,10k,Resistor_SMD:R_0805_2012Metric,sensors,تقسیم‌کننده ولتاژ MQ-137 (بالا).
+R9,20k,Resistor_SMD:R_0805_2012Metric,sensors,تقسیم‌کننده ولتاژ MQ-137 (پایین).
+C6,100nF,Capacitor_SMD:C_0805_2012Metric,sensors,فیلتر RC ورودی ADC (MQ-137).
+M4,MLX90614 (GY-906),Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,sensors,دماسنج فروسرخ بدون تماس. خروجی دیجیتال SMBus (سازگار با I2C) با آدرس پیش‌فرض 0x5A. ماژول GY-906 رگولاتور و مقاومت‌های بالاکش دارد.
+R10,4.7k,Resistor_SMD:R_0805_2012Metric,sensors,بالاکش SCL — خط I2C از نوع درین‌باز است. اگر ماژول خودش بالاکش دارد، این قطعه نصب نشود (DNP).
+R11,4.7k,Resistor_SMD:R_0805_2012Metric,sensors,بالاکش SDA (اختیاری/DNP).
+M5,DHT22 / AM2302,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,sensors,سنسور دما و رطوبت هوا با پروتکل تک‌سیمه اختصاصی؛ حداقل ۲ ثانیه بین دو خوانش.
+R12,10k,Resistor_SMD:R_0805_2012Metric,sensors,بالاکش خط داده DHT22.

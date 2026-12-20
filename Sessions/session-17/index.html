@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسه ۱۷ — کیت میدانی زعفران با ESP32 | سیستم‌های اندازه‌گیری و کنترل | دکتر مسعود گوهری‌منش</title>
+<meta name="description" content="جلسه هفدهم درس سیستم‌های اندازه‌گیری و کنترل، دانشگاه تربت حیدریه: تاریخچه بردها و سنسورها، دقت و صحت، دیتاشیت‌ها، تخصص ESP32، منبع تغذیه، شماتیک KiCad، جعبه STL و کاوشگر سه‌بعدی کیت.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/amiri@5/arabic-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/amiri@5/arabic-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/atom-one-dark.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
+<link rel="stylesheet" href="assets/css/s17.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/arduino.min.js" defer></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="bg-aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<canvas id="bg-canvas"></canvas>
+<div class="grain"></div>
+<div id="progress"></div>
+
+<!-- ============ سربرگ: مدرس درس ============ -->
+<header class="site-header">
+  <div class="brand"><div class="logo">۱۷</div><div>سیستم‌های اندازه‌گیری و کنترل<small>جلسه هفدهم · کیت میدانی زعفران با ESP32</small></div></div>
+  <button class="menu-btn" id="menu-btn" aria-label="فهرست بخش‌ها">☰ بخش‌ها</button>
+  <div class="instructor">
+    <div class="av">م</div>
+    <div class="who">مدرس: <b>دکتر مسعود گوهری‌منش</b><small>دانشیار گروه مهندسی مکانیک · دانشگاه تربت حیدریه</small></div>
+  </div>
+</header>
+<nav class="menu" id="menu"></nav>
+<nav class="dotnav" id="dotnav"></nav>
+
+<!-- ============ صفحه اول ============ -->
+<section class="hero" id="hero" data-t="آغاز">
+  <div class="floaters">
+    <div class="floater" style="top:18%;right:7%;--d:7s;--rot:2deg"><i>🔌</i><div>ESP32<small>2 هسته · 240MHz</small></div></div>
+    <div class="floater" style="top:58%;right:5%;--d:9s;--dl:-2s;--rot:-2deg"><i>👃</i><div>MQ-135 / 3 / 137<small>بینی الکترونیکی</small></div></div>
+    <div class="floater" style="top:24%;left:6%;--d:8s;--dl:-1s;--rot:-3deg"><i>🌡</i><div>MLX90614<small>±0.5°C بدون تماس</small></div></div>
+    <div class="floater" style="top:62%;left:7%;--d:10s;--dl:-3s;--rot:2deg"><i>💧</i><div>DHT22<small>±2%RH</small></div></div>
+    <div class="floater" style="top:82%;right:22%;--d:8.5s;--dl:-4s"><i>🗂</i><div>KiCad<small>شماتیک واقعی</small></div></div>
+    <div class="floater" style="top:84%;left:22%;--d:11s;--dl:-5s"><i>🖨</i><div>STL<small>بدنه + درب</small></div></div>
+  </div>
+  <div>
+    <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="huwa">هُوَ الْخَلَّاقُ الْعَلِیم</div>
+    <svg class="ornament" viewBox="0 0 360 22" aria-hidden="true"><defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#f5b942" stop-opacity="0"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#f5b942" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 11 H150 M210 11 H360" stroke="url(#og)" stroke-width="1.4"/><path d="M180 2 L189 11 L180 20 L171 11 Z" fill="none" stroke="#f5b942" stroke-width="1.4"/><circle cx="180" cy="11" r="2.5" fill="#a78bfa"/><circle cx="160" cy="11" r="1.6" fill="#f5b942"/><circle cx="200" cy="11" r="1.6" fill="#f5b942"/></svg>
+    <span class="kicker">🌸 درس سیستم‌های اندازه‌گیری و کنترل — جلسه هفدهم</span>
+    <h1>کیت میدانی زعفران:<br>از دیتاشیت تا مزرعه با ESP32</h1>
+    <p class="lead">در این جلسه یک سامانه اندازه‌گیری واقعی را از صفر می‌سازیم: تاریخچه بردها و سنسورها را مرور می‌کنیم، دقت و صحت را از دیتاشیت بیرون می‌کشیم،
+      ESP32 را تا سطح پایه‌ها و ADC می‌شناسیم، منبع تغذیه را بودجه‌بندی می‌کنیم، شماتیک KiCad و جعبه چاپ سه‌بعدی را طراحی می‌کنیم
+      و در پایان به «زیبای خفته»‌های علم سر می‌زنیم؛ مقاله‌هایی که دهه‌ها خوابیدند و امروز در قلب همین سنسورها بیدارند.</p>
+    <div class="chips">
+      <span class="chip"><b>۸</b> داشبورد تعاملی</span><span class="chip"><b>۱۳</b> اسلاید</span><span class="chip"><b>۳۰</b> پایه کلیک‌پذیر ESP32</span>
+      <span class="chip"><b>۳۳</b> قطعه در شماتیک KiCad</span><span class="chip"><b>۳</b> فایل STL</span><span class="chip">کاوشگر سه‌بعدی کیت</span>
+    </div>
+    <div class="teacher-card">
+      <div class="av">م</div>
+      <div class="t"><small>مدرس درس</small><b>دکتر مسعود گوهری‌منش</b><small>دانشیار گروه مهندسی مکانیک — دانشگاه تربت حیدریه</small></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="mouse"></div>اسکرول کنید</div>
+</section>
+
+<!-- ============ ۱. نقشه جلسه ============ -->
+<section class="sec" id="map" data-t="نقشه جلسه">
+  <div class="sec-head reveal"><span class="num">بخش ۱</span><h2>نقشه جلسه</h2>
+    <p>یک مسیر از تاریخ تا مزرعه. هر کارت شما را به بخش مربوط می‌برد؛ داشبوردها با علامت 📊 مشخص شده‌اند.</p></div>
+  <div class="grid g4 agenda" id="agenda"></div>
+  <div class="grid g2" style="margin-top:22px">
+    <figure class="figure parallax-img reveal"><img src="images/01-hero-farm.jpg" alt="مزرعه زعفران و کیت" data-speed="0.12"><figcaption>هدف: اندازه‌گیری دما، رطوبت و بوی گل زعفران در مزرعه با یک کیت کمتر از ۵۰ دلار و گوشی همراه</figcaption></figure>
+    <div class="glass reveal accent-gold">
+      <h3><span class="ico">🎯</span> خروجی این جلسه</h3>
+      <ul>
+        <li>شناخت تاریخی و فنی بردها، ماژول‌ها و سنسورهای رایج</li>
+        <li>توانایی خواندن کامل دیتاشیت و ترجمه «±۰٫۵°C» به عدم قطعیت</li>
+        <li>تخصص عملی ESP32: پایه‌ها، ADC، حالت‌های خواب و تله‌ها</li>
+        <li>انتخاب منبع تغذیه با محاسبه بودجه توان و عمر باتری</li>
+        <li>پروژه KiCad قابل‌باز شدن + سه فایل STL قابل‌چاپ</li>
+        <li>فرم‌ور ESP32 با خروجی JSON و اتصال مستقیم به مرورگر با Web Serial</li>
+      </ul>
+      <div class="callout teal">تمام فایل‌های سخت‌افزار از یک توصیف واحد مدار ساخته شده‌اند؛ شماتیک وب، فایل KiCad، فهرست قطعات و مدل سه‌بعدی همه با هم سازگارند.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ۲. تاریخچه ============ -->
+<section class="sec" id="history" data-t="تاریخچه" style="max-width:none;padding-left:0;padding-right:0">
+  <div class="sec-head reveal" style="max-width:1360px;margin-inline:auto;padding:0 clamp(16px,4vw,48px)"><span class="num">بخش ۲</span><h2>دو قرن تاریخ در یک اسکرول: سنسورها، بردها و پروتکل‌ها</h2>
+    <p>با اسکرول کردن، خط زمان افقی حرکت می‌کند. از اثر سیبک در ۱۸۲۱ تا ESP32-P4. رنگ هر رویداد، نوع آن را نشان می‌دهد.</p>
+    <div class="tl-legend" id="tl-legend"></div></div>
+  <div class="tl-wrap" id="tl-wrap"><div class="tl-track" id="tl-track"></div></div>
+</section>
+
+<!-- ============ ۳. اسلایدها ============ -->
+<section class="sec" id="slides" data-t="اسلایدها">
+  <div class="sec-head reveal"><span class="num">بخش ۳</span><h2>اسلایدهای کلاس</h2>
+    <p>خلاصه تصویری جلسه برای ارائه. با فلش‌های صفحه‌کلید، کشیدن یا دکمه‌ها جابه‌جا شوید؛ «تمام‌صفحه» برای ویدئو پروژکتور است.</p></div>
+  <div class="deck-wrap reveal">
+    <div class="swiper deck" id="deck">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#1e1048,#3b0a2a)"><div class="slide-bg"><img src="images/13-kit-final-field.jpg" alt=""></div>
+          <div class="slide-in"><span class="tag">جلسه ۱۷ · اسلاید ۱</span><h3>کیت میدانی زعفران با ESP32</h3><p>یک سامانه اندازه‌گیری کامل: حسگر ← آماده‌سازی سیگنال ← مبدل ← پردازش ← انتقال ← نمایش و ذخیره.</p><p style="color:var(--gold)">دکتر مسعود گوهری‌منش — دانشگاه تربت حیدریه</p></div></div>
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#0b1d3a,#13294f)"><div class="slide-in"><span class="tag">زنجیره اندازه‌گیری</span><h3>شش حلقه، یک عدد قابل‌اعتماد</h3>
+          <ul><li>🌸 کمیت: دمای گلبرگ، رطوبت هوا، ترکیبات فرار</li><li>🔬 حسگر: MLX90614 ، DHT22 ، سه MQ</li><li>🎛 آماده‌سازی: تقسیم‌کننده ۱۰k/۲۰k + فیلتر RC</li><li>🔢 مبدل: ADC دوازده‌بیتی ESP32</li><li>📡 انتقال: JSON روی USB به گوشی</li><li>📊 نمایش و ذخیره: اپ اندروید / داشبورد وب</li></ul></div></div>
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#10152e,#0a2a36)"><div class="slide-bg"><img src="images/02-esp32-board.jpg" alt=""></div><div class="slide-in"><span class="tag">ESP32 در یک نگاه</span><span class="slide-big">240 MHz × 2</span>
+          <p>520KB SRAM · WiFi 4 · BT 4.2 · ADC 12-bit · ~10µA در Deep-sleep · حدود ۳ دلار</p><p>عرضه: سپتامبر ۲۰۱۶ توسط Espressif شانگهای</p></div></div>
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#2a0f0f,#3a1a05)"><div class="slide-in"><span class="tag">سه قاعده طلایی ADC در ESP32</span><h3>ADC1 · میلی‌ولت کالیبره · میانگین‌گیری</h3>
+          <ul><li>ADC2 با WiFi کار نمی‌کند ← سنسورهای آنالوگ روی ADC1</li><li>Vref هر تراشه فرق دارد ← <code>analogReadMilliVolts()</code> با کالیبراسیون eFuse</li><li>نویز تصادفی با √N کم می‌شود ← ۱۶ نمونه = ۴ برابر کمتر</li></ul></div></div>
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#251036,#11122e)"><div class="slide-bg"><img src="images/04-mq-sensors.jpg" alt=""></div><div class="slide-in"><span class="tag">حسگر گاز MOS</span><h3>گاز می‌آید ← مقاومت می‌افتد</h3>
+          <p>در هوای پاک، اکسیژن جذب‌شده روی SnO₂ الکترون‌ها را به دام می‌اندازد و مقاومت بالاست. گاز کاهنده اکسیژن را مصرف می‌کند و Rs کم می‌شود. منحنی دیتاشیت روی محور لگاریتمی خط راست است: <b>ppm = a·(Rs/R0)<sup>b</sup></b></p></div></div>
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#0d2432,#121a3a)"><div class="slide-bg"><img src="images/05-mlx-module.jpg" alt=""></div><div class="slide-in"><span class="tag">تله میدان دید</span><span class="slide-big">FOV 90°</span>
+          <p>نسخه BAA (رایج در GY-906) لکه‌ای به قطر <b>دو برابر فاصله</b> را می‌بیند. گل ۳ سانتی‌متری فقط وقتی کل لکه را پر می‌کند که سنسور در ۱٫۵ سانتی‌متری آن باشد.</p></div></div>
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#0f2a24,#0b1530)"><div class="slide-in"><span class="tag">دقت در دیتاشیت</span><h3>DHT11 یا DHT22 یا SHT31؟</h3>
+          <div class="slide-cols"><div class="glass"><b>DHT11</b><br>±5%RH · ±2°C</div><div class="glass"><b>DHT22</b><br>±2%RH · ±0.5°C</div><div class="glass"><b>SHT31</b><br>±2%RH · ±0.3°C · I²C</div><div class="glass"><b>BME280</b><br>±3%RH · ±1°C · فشار</div></div></div></div>
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#33150a,#1a0f2e)"><div class="slide-in"><span class="tag">بودجه توان</span><span class="slide-big">450 mA</span>
+          <p>سه هیتر MQ از هر چیز دیگری بیشتر مصرف می‌کنند؛ ESP32 بدون WiFi حدود ۵۰mA است. کابل OTG گوشی معمولاً حدود ۵۰۰mA می‌دهد ← هیترها سوییچ می‌شوند یا منبع جدا می‌گیرند.</p></div></div>
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#1a1a40,#2d0f24)"><div class="slide-in"><span class="tag">آماده‌سازی سیگنال</span><h3>۵ ولت به پایه 3.3 ولتی؟ هرگز!</h3>
+          <p>خروجی AO ماژول MQ تا ۵ ولت بالا می‌رود. تقسیم‌کننده ۱۰k/۲۰k آن را به حداکثر ۳٫۳۳ ولت می‌رساند و خازن ۱۰۰nF با مقاومت معادل ۶٫۷k فیلتر پایین‌گذر حدود ۲۴۰ هرتز می‌سازد.</p></div></div>
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#0a1a33,#18113a)"><div class="slide-bg"><img src="images/08-kicad-schematic.jpg" alt=""></div><div class="slide-in"><span class="tag">KiCad</span><h3>شماتیک ← فوت‌پرینت ← PCB ← Gerber</h3>
+          <p>شماتیک این جلسه ۳۳ قطعه و ۱۹ شبکه دارد و با kicad-cli اعتبارسنجی شده است. شبکه‌ها با برچسب هم‌نام به هم وصل می‌شوند.</p></div></div>
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#2b1406,#0f1b33)"><div class="slide-bg"><img src="images/07-3d-print.jpg" alt=""></div><div class="slide-in"><span class="tag">جعبه چاپ سه‌بعدی</span><h3>120 × 80 × 38 mm · PETG</h3>
+          <p>شیار USB، پنجره MLX، شیار تهویه DHT، گریل گاز در درب، پایه‌های PCB و درب پیچی M3. اول مکعب کالیبراسیون ۲۰ میلی‌متری را چاپ کنید.</p></div></div>
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#21103d,#0d0f24)"><div class="slide-in"><span class="tag">زیبای خفته</span><h3>مقاله‌هایی که دهه‌ها خوابیدند</h3>
+          <p>جذب فروندلیش (۱۹۰۶ → ۲۰۰۲)، PCA پیرسون (۱۹۰۱ → ۲۰۰۲)، اکسید گرافیت هامرز (۱۹۵۸ → ۲۰۰۷)… و همه امروز در حسگرهای گاز و بینی الکترونیکی بیدارند.</p></div></div>
+        <div class="swiper-slide" style="background:linear-gradient(135deg,#0d2a1f,#1a1033)"><div class="slide-bg"><img src="images/12-photo-protocol.jpg" alt=""></div><div class="slide-in"><span class="tag">تکلیف</span><h3>از شبیه‌سازی به مزرعه</h3>
+          <ul><li>باز کردن پروژه KiCad و طراحی PCB دولایه</li><li>چاپ مکعب کالیبراسیون و گزارش تلورانس</li><li>بودجه عدم قطعیت MLX90614 برای گلبرگ</li><li>اتصال کیت به داشبورد Web Serial و ثبت ۳ دقیقه داده</li></ul></div></div>
+      </div>
+      <div class="swiper-pagination"></div><div class="swiper-button-prev"></div><div class="swiper-button-next"></div>
+    </div>
+    <div class="deck-tools"><button class="btn ghost sm" id="deck-fs">⛶ تمام‌صفحه</button><button class="btn ghost sm" id="deck-auto">▶ پخش خودکار</button></div>
+  </div>
+</section>
+
+<!-- ============ ۴. دقت و صحت ============ -->
+<section class="sec" id="metrology" data-t="دقت و صحت">
+  <div class="sec-head reveal"><span class="num">بخش ۴</span><h2>دقت، صحت، تکرارپذیری: زبان مشترک همه دیتاشیت‌ها</h2>
+    <p>واژه «دقت» در گفت‌وگوی روزمره برای همه‌چیز به کار می‌رود، ولی واژه‌نامه بین‌المللی اندازه‌شناسی (VIM) و استاندارد ISO 5725 آن را دقیق تفکیک می‌کنند. پیش از خواندن هر دیتاشیت، این واژه‌ها را مسلط باشید.</p></div>
+  <div class="grid g4">
+    <div class="glass tilt reveal accent-gold"><h3>🎯 صحت (Trueness)</h3><p>نزدیکی <b>میانگین</b> اندازه‌گیری‌ها به مقدار واقعی. خطای سیستماتیک یا بایاس آن را خراب می‌کند. مثال: ضریب گسیل اشتباه در MLX90614.</p></div>
+    <div class="glass tilt reveal accent-violet"><h3>🎲 دقت تکرار (Precision)</h3><p>پراکندگی اندازه‌گیری‌ها حول میانگین خودشان (انحراف معیار). نویز ADC و لرزش دست آن را خراب می‌کند.</p></div>
+    <div class="glass tilt reveal accent-red"><h3>✅ درستی کلی (Accuracy)</h3><p>ترکیب صحت و دقت تکرار. عدد «±0.5°C» دیتاشیت معمولاً حد خطای کلی در یک بازه مشخص است، نه انحراف معیار.</p></div>
+    <div class="glass tilt reveal accent-teal"><h3>🔬 تفکیک‌پذیری (Resolution)</h3><p>کوچک‌ترین تغییر قابل‌نمایش. MLX: 0.02°C. تفکیک‌پذیری بالا یعنی دقت بالا نیست؛ DHT22 هم 0.1 نشان می‌دهد ولی ±0.5 خطا دارد.</p></div>
+    <div class="glass tilt reveal"><h3>📐 حساسیت</h3><p>نسبت تغییر خروجی به تغییر ورودی: LM35 ده میلی‌ولت بر درجه. در حسگر MOS، شیب خط لگاریتمی Rs/R0.</p></div>
+    <div class="glass tilt reveal"><h3>↔ گستره و دامنه</h3><p>محدوده‌ای که مشخصات تضمین شده‌اند. دقت MLX فقط در ۰ تا ۵۰ درجه ±0.5 است؛ بیرون از آن بزرگ‌تر می‌شود.</p></div>
+    <div class="glass tilt reveal"><h3>〰 پسماند و دریفت</h3><p>اختلاف خروجی در مسیر رفت و برگشت (رطوبت‌سنج‌ها) و تغییر کند با زمان (حسگرهای MOS در ماه‌های اول).</p></div>
+    <div class="glass tilt reveal"><h3>⏱ زمان پاسخ</h3><p>زمان رسیدن به ۶۳٪ یا ۹۰٪ تغییر پله‌ای. DHT22 کند است (ثانیه‌ها)، MLX سریع (ده‌ها میلی‌ثانیه)، پیش‌گرم MQ چند دقیقه.</p></div>
+  </div>
+  <div class="dash reveal" style="margin-top:26px">
+    <div class="dash-h"><span class="badge">📊 داشبورد ۱</span><h3>هدف‌گیری: صحت در برابر دقت تکرار</h3></div>
+    <p class="desc">بایاس (خطای سیستماتیک) و پراکندگی (نویز تصادفی) را تغییر دهید و «شلیک» کنید. مرکز هدف مقدار واقعی است. سمت راست، توزیع فاصله‌ها از مرکز را می‌بینید.</p>
+    <div class="ctrls">
+      <label class="ctrl">بایاس افقی: <b id="t-bx">0.0</b><input type="range" id="t-bx-r" min="-3" max="3" step="0.1" value="1.6"></label>
+      <label class="ctrl">بایاس عمودی: <b id="t-by">0.0</b><input type="range" id="t-by-r" min="-3" max="3" step="0.1" value="1.2"></label>
+      <label class="ctrl">پراکندگی σ: <b id="t-s">0.0</b><input type="range" id="t-s-r" min="0.05" max="2" step="0.05" value="0.35"></label>
+      <label class="ctrl">تعداد شلیک: <b id="t-n">0</b><input type="range" id="t-n-r" min="5" max="200" step="5" value="40"></label>
+      <button class="btn sm" id="t-shoot">🎯 شلیک دوباره</button>
+    </div>
+    <div class="grid g2"><div id="ch-target" class="chart"></div><div id="ch-target-h" class="chart"></div></div>
+    <div class="kpis" id="t-kpis"></div>
+  </div>
+  <div class="dash reveal" style="margin-top:22px">
+    <div class="dash-h"><span class="badge">📊 داشبورد ۲</span><h3>بودجه عدم قطعیت یک خوانش MLX90614 از گلبرگ</h3></div>
+    <p class="desc">مشخصه‌های دیتاشیت را به عدم قطعیت استاندارد تبدیل می‌کنیم (روش GUM): حد خطای «±a» با توزیع مستطیلی ← a/√3 ؛ تفکیک‌پذیری r ← r/√12 ؛ تکرارپذیری ← s/√n . خطای ضریب گسیل با تابش محیط محاسبه می‌شود.</p>
+    <div class="ctrls">
+      <label class="ctrl">دقت دیتاشیت ±a (°C): <b id="u-a">0.5</b><input type="range" id="u-a-r" min="0.1" max="2" step="0.05" value="0.5"></label>
+      <label class="ctrl">انحراف معیار خوانش‌ها s: <b id="u-s">0.12</b><input type="range" id="u-s-r" min="0" max="1" step="0.01" value="0.12"></label>
+      <label class="ctrl">تعداد خوانش n: <b id="u-n">10</b><input type="range" id="u-n-r" min="1" max="60" step="1" value="10"></label>
+      <label class="ctrl">ε تنظیم‌شده: <b id="u-e1">1.00</b><input type="range" id="u-e1-r" min="0.8" max="1" step="0.01" value="1.00"></label>
+      <label class="ctrl">ε واقعی گلبرگ: <b id="u-e2">0.95</b><input type="range" id="u-e2-r" min="0.8" max="1" step="0.01" value="0.95"></label>
+      <label class="ctrl">دمای گلبرگ / محیط (°C): <b id="u-t">18 / 12</b><input type="range" id="u-t-r" min="5" max="35" step="1" value="18"></label>
+    </div>
+    <div class="grid g2"><div id="ch-unc" class="chart short"></div><div><div class="kpis" id="u-kpis"></div><div id="u-formula"></div></div></div>
+  </div>
+</section>
+
+<!-- ============ ۵. انواع سنسورها ============ -->
+<section class="sec" id="sensors" data-t="انواع سنسورها">
+  <div class="sec-head reveal"><span class="num">بخش ۵</span><h2>انواع سنسورها و ماژول‌ها</h2>
+    <p>سنسورها را از سه زاویه دسته‌بندی می‌کنیم: <b>کمیت</b> (دما، گاز، رطوبت…)، <b>اصل فیزیکی</b> (MOS، ترموپایل، خازنی…) و <b>نوع خروجی</b> (آنالوگ، I²C، تک‌سیمه، SPI، UART). نوع خروجی تعیین می‌کند به کدام پایه ESP32 وصل شود و چه آماده‌سازی‌ای لازم است. کارت‌های طلایی در کیت ما هستند.</p></div>
+  <div class="filters" id="s-filters"></div>
+  <div class="grid g4" id="sensor-grid"></div>
+  <div class="dash reveal" style="margin-top:26px">
+    <div class="dash-h"><span class="badge">📊 داشبورد ۳</span><h3>مقایسه سنسورها: دقت، قیمت و توان</h3></div>
+    <p class="desc">هر نقطه یک سنسور است: محور افقی قیمت تقریبی (دلار، لگاریتمی)، محور عمودی امتیاز دقت (۱ = بدون مشخصه دقت تا ۴ = دقیق و کالیبره در کارخانه)، اندازه نقطه = توان مصرفی. روی نقطه بروید تا مشخصات را ببینید.</p>
+    <div id="ch-sensors" class="chart tall"></div>
+  </div>
+</section>
+
+<!-- ============ ۶. دیتاشیت ============ -->
+<section class="sec" id="datasheets" data-t="دیتاشیت‌ها">
+  <div class="sec-head reveal"><span class="num">بخش ۶</span><h2>خواندن کامل دیتاشیت</h2>
+    <p>هر دیتاشیت پنج بخش کلیدی دارد. اشتباه رایج دانشجویان این است که فقط جدول اول را می‌خوانند و از «شرایط آزمون» و «منحنی‌های نوعی» می‌گذرند.</p></div>
+  <div class="grid g4" style="margin-bottom:22px">
+    <div class="glass reveal fl" style="--d:9s"><h3>⛔ Absolute Maximum</h3><p>مرز آسیب، نه شرایط کار. ESP32: ولتاژ پایه‌ها حداکثر VDD+0.3V. نزدیک این اعداد کار نکنید.</p></div>
+    <div class="glass reveal fl" style="--d:10s;--dl:-2s"><h3>✅ Recommended Operating</h3><p>جایی که مشخصات تضمین شده‌اند: 3.0 تا 3.6 ولت، −40 تا 85 درجه.</p></div>
+    <div class="glass reveal fl" style="--d:11s;--dl:-4s"><h3>📋 Electrical Characteristics</h3><p>ستون‌های Min / Typ / Max. برای طراحی، Max را در نظر بگیرید نه Typ.</p></div>
+    <div class="glass reveal fl" style="--d:12s;--dl:-6s"><h3>📈 Typical Curves + شرایط آزمون</h3><p>منحنی‌های «نوعی» فقط یک نمونه‌اند. MQ-135 در ۲۰°C و ۶۵٪ رطوبت آزمون شده؛ مزرعه شما این‌طور نیست.</p></div>
+  </div>
+  <div class="tabs" id="ds-tabs"></div>
+  <div class="glass reveal" id="ds-panel"></div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="dash reveal">
+      <div class="dash-h"><span class="badge">📊 داشبورد ۴</span><h3>منحنی حساسیت MQ و ماشین‌حساب ppm</h3></div>
+      <p class="desc">منحنی‌ها روی محور لگاریتمی رسم شده‌اند (مثل دیتاشیت). نسبت Rs/R0 را تغییر دهید تا غلظت تخمینی هر گاز را ببینید. ضرایب، برازش تقریبی از نمودار دیتاشیت‌اند؛ برای اندازه‌گیری واقعی، کالیبراسیون با گاز مرجع لازم است.</p>
+      <div class="ctrls"><label class="ctrl">سنسور<select id="mq-sel"><option>MQ-135</option><option>MQ-3</option><option>MQ-137</option></select></label>
+        <label class="ctrl">Rs/R0: <b id="mq-r">1.00</b><input type="range" id="mq-r-r" min="-0.7" max="0.8" step="0.01" value="0"></label></div>
+      <div id="ch-mq" class="chart"></div><div class="kpis" id="mq-kpis"></div>
+    </div>
+    <div class="dash reveal">
+      <div class="dash-h"><span class="badge">📊 داشبورد ۵</span><h3>میدان دید MLX90614: لکه دید و خطای پس‌زمینه</h3></div>
+      <p class="desc">قطر لکه D = 2·d·tan(FOV/2). اگر گل لکه را پر نکند، سنسور میانگین وزنی گل و خاک را می‌خواند (تقریب خطی برای اختلاف دمای کم).</p>
+      <div class="ctrls"><label class="ctrl">نسخه<select id="fov-sel"><option value="90">BAA — 90°</option><option value="35">BCC — 35°</option><option value="10">BCF — 10°</option><option value="5">DCI — 5°</option></select></label>
+        <label class="ctrl">فاصله تا گل (cm): <b id="fov-d">3</b><input type="range" id="fov-d-r" min="0.5" max="30" step="0.5" value="3"></label>
+        <label class="ctrl">قطر گل (cm): <b id="fov-g">3</b><input type="range" id="fov-g-r" min="1" max="8" step="0.5" value="3"></label>
+        <label class="ctrl">گل / خاک (°C): <b id="fov-t">16 / 24</b><input type="range" id="fov-t-r" min="5" max="40" step="1" value="24"></label></div>
+      <div id="ch-fov" class="chart"></div><div class="kpis" id="fov-kpis"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ۷. ESP32 ============ -->
+<section class="sec" id="esp32" data-t="تخصص ESP32">
+  <div class="sec-head reveal"><span class="num">بخش ۷</span><h2>تخصص ESP32: از معماری تا تک‌تک پایه‌ها</h2>
+    <p>ESP32 فقط «یک آردوینو با WiFi» نیست. یک سیستم روی تراشه با دو هسته، پردازنده کم‌مصرف RTC، دو ADC، رمزنگاری سخت‌افزاری و رادیوی کامل است. شناخت معماری آن جلوی نیمی از باگ‌ها را می‌گیرد.</p></div>
+  <div class="grid g2">
+    <div class="glass reveal">
+      <h3>🧩 نمودار بلوکی ساده‌شده ESP32</h3>
+      <div class="blockdiag" style="margin-top:10px">
+        <div class="bd span2" style="--c:#f5b942"><b>دو هسته Xtensa LX6</b><small>تا 240MHz · PRO_CPU و APP_CPU · FreeRTOS</small></div>
+        <div class="bd span2" style="--c:#60a5fa"><b>رادیو</b><small>WiFi 802.11 b/g/n · BT 4.2 + BLE · آنتن روی ماژول</small></div>
+        <div class="bd" style="--c:#a78bfa"><b>حافظه</b><small>520KB SRAM · فلش ۴MB خارجی</small></div>
+        <div class="bd" style="--c:#2dd4bf"><b>ADC1 / ADC2</b><small>SAR 12-bit · ۱۸ کانال</small></div>
+        <div class="bd" style="--c:#4ade80"><b>RTC + ULP</b><small>کمک‌پردازنده کم‌مصرف · Deep-sleep</small></div>
+        <div class="bd" style="--c:#f472b6"><b>امنیت</b><small>AES، SHA، RSA، Secure Boot</small></div>
+        <div class="bd span4" style="--c:#fb923c"><b>رابط‌ها</b><small>۳ UART · ۴ SPI · ۲ I²C · ۲ I²S · ۱۶ کانال LED PWM · MCPWM · CAN (TWAI) · Touch ×10 · DAC ×2 · SD/SDIO · Ethernet MAC</small></div>
+      </div>
+    </div>
+    <div class="glass reveal">
+      <h3>🔋 حالت‌های توان (مقادیر نوعی دیتاشیت)</h3>
+      <div class="tbl-wrap" style="margin-top:8px"><table class="t">
+        <tr><th>حالت</th><th>چه روشن است</th><th>جریان نوعی</th></tr>
+        <tr><td>Active + WiFi TX</td><td>همه‌چیز، ارسال رادیو</td><td class="ltr">~160–260 mA</td></tr>
+        <tr><td>Active بدون رادیو</td><td>CPU 240MHz</td><td class="ltr">~30–70 mA</td></tr>
+        <tr><td>Modem-sleep</td><td>CPU روشن، رادیو خاموش بین بیکن‌ها</td><td class="ltr">~20–70 mA</td></tr>
+        <tr><td>Light-sleep</td><td>CPU متوقف، حافظه حفظ</td><td class="ltr">~0.8 mA</td></tr>
+        <tr><td>Deep-sleep</td><td>فقط RTC و حافظه RTC</td><td class="ltr">~10 µA</td></tr>
+        <tr><td>Hibernation</td><td>فقط تایمر RTC</td><td class="ltr">~5 µA</td></tr>
+      </table></div>
+      <div class="callout red">برد DevKit با LED تغذیه، مبدل USB و رگولاتور AMS1117 در Deep-sleep چند میلی‌آمپر می‌کشد، نه ۱۰ میکروآمپر! برای باتری، ماژول خام یا بردهای کم‌مصرف مثل FireBeetle لازم است.</div>
+    </div>
+  </div>
+
+  <h3 class="sub reveal">🖱 پین‌اوت تعاملی DevKit V1 (۳۰ پایه) — روی هر پایه کلیک کنید</h3>
+  <div class="pinout reveal">
+    <div class="glass" style="padding:10px"><svg id="pinout-svg" viewBox="0 0 520 620"></svg>
+      <div class="legend" id="pin-legend"></div></div>
+    <div class="glass pin-info" id="pin-info"><h3>یک پایه را انتخاب کنید</h3><p>پایه‌های طلایی همان‌هایی هستند که در کیت سیم‌کشی شده‌اند. پایه‌های قرمز Strapping‌اند و در لحظه بوت حساس‌اند.</p></div>
+  </div>
+
+  <div class="dash reveal" style="margin-top:26px">
+    <div class="dash-h"><span class="badge">📊 داشبورد ۶</span><h3>کاوشگر ADC ESP32: تضعیف، غیرخطی بودن، Vref و میانگین‌گیری</h3></div>
+    <p class="desc">ADC ESP32 در دو سر بازه غیرخطی است و Vref هر تراشه بین حدود ۱۰۰۰ تا ۱۲۰۰ میلی‌ولت فرق می‌کند. منحنی‌ها مدل آموزشی‌اند (شکل کیفی رفتار واقعی). بازه توصیه‌شده Espressif برای هر تضعیف با نوار سبز مشخص است.</p>
+    <div class="ctrls">
+      <label class="ctrl">تضعیف<select id="adc-att"><option value="0">0 dB (100–950 mV)</option><option value="1">2.5 dB (100–1250 mV)</option><option value="2">6 dB (150–1750 mV)</option><option value="3" selected>11 dB (150–2450 mV)</option></select></label>
+      <label class="ctrl">Vref این تراشه (mV): <b id="adc-vref">1100</b><input type="range" id="adc-vref-r" min="1000" max="1200" step="5" value="1135"></label>
+      <label class="ctrl">ولتاژ ورودی (mV): <b id="adc-vin">1200</b><input type="range" id="adc-vin-r" min="0" max="3300" step="10" value="1200"></label>
+      <label class="ctrl">نمونه برای میانگین N: <b id="adc-n">1</b><input type="range" id="adc-n-r" min="0" max="6" step="1" value="4"></label>
+    </div>
+    <div class="grid g2"><div id="ch-adc" class="chart"></div><div id="ch-adc-noise" class="chart"></div></div>
+    <div class="kpis" id="adc-kpis"></div>
+  </div>
+
+  <h3 class="sub reveal">🧬 خانواده ESP32 — کدام را انتخاب کنیم؟</h3>
+  <div class="tbl-wrap reveal"><table class="t" id="esp-family"></table></div>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="glass reveal accent-red tilt"><h3>⚠ پنج تله مرگبار</h3><ol><li>۵ ولت روی هر GPIO</li><li>بالاکش GPIO12 (بوت نمی‌شود)</li><li>ADC2 با WiFi</li><li>کشیدن بیش از ۴۰mA از یک پایه</li><li>منبع ضعیف: ریست هنگام ارسال WiFi (Brownout)</li></ol></div>
+    <div class="glass reveal accent-teal tilt"><h3>✅ پنج عادت حرفه‌ای</h3><ol><li><code>analogReadMilliVolts</code> به‌جای <code>analogRead</code></li><li>خازن ۱۰ تا ۱۰۰µF کنار VIN</li><li>میانگین‌گیری و فیلتر EMA</li><li>Watchdog و بازیابی خطای I²C</li><li>ذخیره ثابت‌های کالیبراسیون در Preferences (NVS)</li></ol></div>
+    <div class="glass reveal accent-violet tilt"><h3>🛠 ابزارها</h3><ul><li>Arduino IDE 2 + هسته Arduino-ESP32</li><li>ESP-IDF (حرفه‌ای، FreeRTOS کامل)</li><li>PlatformIO در VS Code</li><li>MicroPython برای نمونه‌سازی سریع</li><li>Wokwi: شبیه‌ساز آنلاین ESP32</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ ۸. منبع تغذیه ============ -->
+<section class="sec" id="power" data-t="منبع تغذیه">
+  <div class="sec-head reveal"><span class="num">بخش ۸</span><h2>منبع تغذیه: پنهان‌ترین منبع خطای اندازه‌گیری</h2>
+    <p>ریپل منبع مستقیماً روی خروجی MQ (که نسبت به VC اندازه‌گیری می‌شود) و روی مرجع ADC می‌نشیند. افت ولتاژ هنگام روشن شدن هیتر یا ارسال WiFi می‌تواند ESP32 را ریست کند. انتخاب منبع یعنی انتخاب بخشی از عدم قطعیت.</p></div>
+  <div class="grid g3">
+    <div class="glass reveal tilt"><h3>📱 گوشی + کابل OTG</h3><p><b>5V، معمولاً تا حدود ۵۰۰mA.</b> بدون باتری اضافه، ولی سه هیتر MQ به‌همراه ESP32 تقریباً کل سقف را می‌گیرند. هیترها باید سوییچ شوند.</p></div>
+    <div class="glass reveal tilt"><h3>🔋 پاوربانک USB</h3><p><b>5V پایدار تا ۲A.</b> ساده‌ترین گزینه مزرعه. تله: برخی پاوربانک‌ها زیر ~۵۰mA خاموش می‌شوند (حالت خواب ESP32).</p></div>
+    <div class="glass reveal tilt"><h3>🔋 سلول 18650 + TP4056 + بوست</h3><p><b>3.0 تا 4.2V ← 5V.</b> شارژر خطی ۱ آمپر و مبدل افزاینده (مثلاً MT3608). راندمان بوست ~۸۵٪ در محاسبه عمر لحاظ شود.</p></div>
+    <div class="glass reveal tilt"><h3>🔋 سه باتری قلمی</h3><p><b>4.5V که تا ~3V افت می‌کند.</b> با LDO معمولی تا آخر شارژ کار نمی‌کند؛ مبدل باک‌بوست لازم است.</p></div>
+    <div class="glass reveal tilt"><h3>☀ پنل خورشیدی + 18650</h3><p><b>برای پایش چندروزه.</b> انرژی روزانه ≈ توان پنل × ساعات آفتاب مؤثر × راندمان. خراسان رضوی آفتاب خوبی دارد.</p></div>
+    <div class="glass reveal tilt"><h3>🔌 آداپتور دیواری</h3><p><b>برای آزمایشگاه.</b> پایدارترین مرجع برای کالیبراسیون R0 سنسورهای MQ.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="glass reveal">
+      <h3>📉 LDO یا سوییچینگ؟</h3>
+      <p>رگولاتور خطی (LDO) اختلاف ولتاژ را به گرما تبدیل می‌کند:</p>
+      <div>$$\eta_{LDO}=\frac{V_{out}}{V_{in}},\qquad P_{loss}=(V_{in}-V_{out})\,I_{load}$$</div>
+      <p>AMS1117-3.3 روی DevKit افت ولتاژ (Dropout) حدود <b>1.1V</b> دارد: برای 3.3V خروجی حداقل ~4.4V ورودی می‌خواهد. پس سلول لیتیوم 3.7V مستقیم به آن کافی نیست؛ ME6211 یا HT7333 (افت ~۰٫۱ تا ۰٫۲V) یا مبدل باک‌بوست لازم است. مبدل سوییچینگ راندمان ۸۵ تا ۹۵٪ دارد ولی ریپل فرکانس بالا می‌سازد که برای ADC باید فیلتر شود.</p>
+    </div>
+    <div class="glass reveal">
+      <h3>🛡 حفاظت در کیت ما</h3>
+      <ul><li><b>فیوز PTC 0.75A:</b> اتصال کوتاه را محدود و پس از سرد شدن خودش وصل می‌کند.</li>
+        <li><b>TVS SMBJ5.0A:</b> ضربه‌های ESD و اتصال داغ کابل را جذب می‌کند.</li>
+        <li><b>100µF + 100nF:</b> ذخیره انرژی برای جریان هجومی و فیلتر نویز فرکانس بالا.</li>
+        <li><b>سوییچ سمت بالا AO3401 + 2N7002:</b> هیترها در بوت خاموش‌اند و با GPIO26 روشن می‌شوند.</li>
+        <li><b>مقاومت‌های 5.1k روی CC:</b> بدون آن‌ها شارژر USB-C به ورودی برق نمی‌دهد.</li></ul>
+    </div>
+  </div>
+  <div class="dash reveal" style="margin-top:22px">
+    <div class="dash-h"><span class="badge">📊 داشبورد ۷</span><h3>بودجه توان و عمر باتری کیت</h3></div>
+    <p class="desc">منبع و الگوی کار را انتخاب کنید. مصرف متوسط از رابطه P = Σ V·I·(نسبت زمان روشن) / η به‌دست می‌آید. هیترهای MQ باید پیش از هر خوانش گرم شوند؛ «زمان پیش‌گرم» هزینه واقعی خاموش کردن آن‌هاست.</p>
+    <div class="ctrls">
+      <label class="ctrl">منبع<select id="pw-src">
+        <option value="otg">گوشی (OTG) — سقف ۵۰۰mA</option><option value="bank" selected>پاوربانک 10000mAh</option><option value="18650">18650 3000mAh + بوست</option>
+        <option value="aa">۳× قلمی 2500mAh + باک‌بوست</option><option value="solar">18650 + پنل ۲ وات</option></select></label>
+      <label class="ctrl">تعداد MQ فعال: <b id="pw-mq">3</b><input type="range" id="pw-mq-r" min="0" max="3" step="1" value="3"></label>
+      <label class="ctrl">دوره اندازه‌گیری (دقیقه): <b id="pw-T">10</b><input type="range" id="pw-T-r" min="1" max="60" step="1" value="10"></label>
+      <label class="ctrl">پیش‌گرم MQ هر دوره (ثانیه): <b id="pw-w">180</b><input type="range" id="pw-w-r" min="0" max="600" step="10" value="180"></label>
+      <label class="ctrl">ارسال WiFi در هر دوره (ثانیه): <b id="pw-wifi">0</b><input type="range" id="pw-wifi-r" min="0" max="20" step="1" value="0"></label>
+      <label class="ctrl">بین اندازه‌گیری‌ها<select id="pw-sleep"><option value="deep" selected>Deep-sleep (ماژول خام)</option><option value="devkit">Deep-sleep روی DevKit (~8mA)</option><option value="on">بیدار</option></select></label>
+    </div>
+    <div class="grid g2"><div id="ch-power" class="chart"></div><div id="ch-power-bar" class="chart"></div></div>
+    <div class="kpis" id="pw-kpis"></div>
+  </div>
+</section>
+
+<!-- ============ ۹. شماتیک ============ -->
+<section class="sec" id="schematic" data-t="شماتیک مدار">
+  <div class="sec-head reveal"><span class="num">بخش ۹</span><h2>نقشه شماتیک مدار: تعاملی و KiCad</h2>
+    <p>روی هر قطعه کلیک کنید تا نقش آن را ببینید؛ روی هر پایه کلیک کنید تا شبکه آن روشن شود و همه پایه‌های هم‌شبکه مشخص شوند. با چرخ ماوس بزرگ‌نمایی کنید و با کشیدن جابه‌جا شوید. این همان مداری است که در فایل KiCad آمده است.</p></div>
+  <div class="sch-wrap reveal">
+    <div class="sch-stage" id="sch-stage"><div class="sch-zoom"><button class="btn ghost sm" id="sch-in">＋</button><button class="btn ghost sm" id="sch-out">－</button><button class="btn ghost sm" id="sch-fit">⤢ همه</button></div><svg id="sch-svg"></svg></div>
+    <div class="glass info-panel" id="sch-info"><h4>راهنما</h4><p>بلوک‌ها: ورودی تغذیه، سوییچ هیتر، ESP32، سنسورهای گاز، دما و رطوبت. شبکه‌ها را از فهرست زیر هم می‌توانید انتخاب کنید.</p><div class="netlist" id="sch-nets"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:22px">
+    <figure class="figure reveal" style="background:#f5f4ef"><img src="images/kicad-schematic-render.png" alt="خروجی شماتیک KiCad" style="object-fit:contain"><figcaption>خروجی واقعی kicad-cli از فایل saffron-kit.kicad_sch (اندازه A3)</figcaption></figure>
+    <div class="glass reveal">
+      <h3>📦 فایل‌های KiCad و سخت‌افزار</h3>
+      <div class="grid" style="gap:10px;margin-top:10px">
+        <a class="dl" href="hardware/kicad/saffron-kit.kicad_sch" download><span class="i">🗂</span><div>شماتیک KiCad<small>saffron-kit.kicad_sch</small></div></a>
+        <a class="dl" href="hardware/kicad/saffron-kit.kicad_pro" download><span class="i">📁</span><div>فایل پروژه KiCad (همراه شماتیک باز کنید)<small>saffron-kit.kicad_pro</small></div></a>
+        <a class="dl" href="hardware/saffron-kit-schematic.pdf" target="_blank"><span class="i">📄</span><div>PDF شماتیک برای چاپ<small>saffron-kit-schematic.pdf</small></div></a>
+        <a class="dl" href="hardware/saffron-kit.net" download><span class="i">🔗</span><div>نت‌لیست<small>saffron-kit.net</small></div></a>
+        <a class="dl" href="hardware/bom.csv" download><span class="i">🧾</span><div>فهرست قطعات (BOM)<small>bom.csv</small></div></a>
+      </div>
+      <div class="callout">در KiCad 7 یا بالاتر: File ← Open Project ← <code>saffron-kit.kicad_pro</code>. نمادها داخل فایل شماتیک جاسازی شده‌اند و کتابخانه جداگانه لازم نیست. فوت‌پرینت‌ها نام کتابخانه استاندارد KiCad را دارند؛ برای ESP32 DevKit فوت‌پرینت دو ردیف ۱۵ پایه با گام 2.54 بسازید (تمرین).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ۱۰. کاوشگر سه‌بعدی ============ -->
+<section class="sec" id="kit3d" data-t="کاوشگر سه‌بعدی">
+  <div class="sec-head reveal"><span class="num">بخش ۱۰</span><h2>کاوشگر سه‌بعدی کیت: بچرخانید، باز کنید، روی هر بخش کلیک کنید</h2>
+    <p>بدنه و درب از همان فایل‌های STL قابل‌دانلود بارگذاری می‌شوند. با ماوس بچرخانید (چپ)، جابه‌جا کنید (راست) و بزرگ‌نمایی کنید (چرخ). روی نقطه‌های شماره‌دار یا دکمه‌های پایین کلیک کنید تا دوربین به آن بخش برود. روی <b>هر پایه</b> ESP32 و ماژول‌ها کلیک کنید تا توضیح آن نمایش داده شود.</p></div>
+  <div class="viewer reveal" id="viewer" data-lenis-prevent>
+    <div class="v-toolbar"><button class="btn sm ghost" id="v-reset">⟲ نمای اولیه</button><button class="btn sm ghost" id="v-rot">⟳ چرخش خودکار</button>
+      <button class="btn sm ghost" id="v-lid">درب: نیمه‌شفاف</button><button class="btn sm ghost" id="v-pins">نمایش برچسب پایه‌ها</button><span class="grow"></span><button class="btn sm ghost" id="v-fs">⛶ تمام‌صفحه</button></div>
+    <div class="v-panel v-sliders"><label>باز کردن (انفجاری): <input type="range" id="v-explode" min="0" max="1" step="0.01" value="0.35"></label>
+      <label>شفافیت بدنه: <input type="range" id="v-alpha" min="0.05" max="1" step="0.05" value="0.35"></label>
+      <label><input type="checkbox" id="v-grid" checked style="width:auto"> صفحه شطرنجی</label><small>بارگذاری: <span id="v-status">…</span></small></div>
+    <div class="v-panel v-info" id="v-info"><h4>کیت میدانی زعفران</h4><p>یک نقطه شماره‌دار یا یک پایه را انتخاب کنید.</p></div>
+    <div class="v-panel v-hot" id="v-hot"></div>
+    <div class="v-tip" id="v-tip"></div>
+  </div>
+  <div class="grid g3" style="margin-top:22px">
+    <a class="dl reveal" href="hardware/stl/enclosure_body.stl" download><span class="i">🧊</span><div>بدنه جعبه — 120×80×36mm<small>enclosure_body.stl</small></div></a>
+    <a class="dl reveal" href="hardware/stl/enclosure_lid.stl" download><span class="i">🧊</span><div>درب با گریل گاز (برای چاپ برعکس شود)<small>enclosure_lid.stl</small></div></a>
+    <a class="dl reveal" href="hardware/stl/calibration_cube_20mm.stl" download><span class="i">🧊</span><div>مکعب کالیبراسیون ۲۰mm با سوراخ M3<small>calibration_cube_20mm.stl</small></div></a>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="glass reveal"><h3>🖨 تنظیمات چاپ</h3><p>PETG (نازل ۲۳۰–۲۴۰°C، بستر ۷۵–۸۰°C)، لایه 0.2mm، سه دیواره، پرشدگی ۲۰٪ Gyroid. بدنه بدون ساپورت چاپ می‌شود؛ درب را رو به پایین بگذارید.</p></div>
+    <div class="glass reveal"><h3>📏 تلورانس‌ها</h3><p>دیواره 2.4mm؛ لبه درب با لقی 0.2mm؛ سوراخ پایه‌ها Ø2.5 برای پیچ خودکار M3؛ سوراخ درب Ø3.4 با خزینه. ابتدا مکعب را چاپ و با کولیس اندازه بگیرید.</p></div>
+    <div class="glass reveal"><h3>🌬 چرا این هندسه؟</h3><p>MQها زیر گریل درب‌اند تا هوا آزادانه برسد؛ MLX پشت پنجره Ø10 در دیواره روبه‌رو؛ DHT22 کنار شیارهای تهویه و دور از گرمای هیترها؛ دو شکاف کف برای تسمه روی میخ مزرعه.</p></div>
+  </div>
+</section>
+
+<!-- ============ ۱۱. فرم‌ور ============ -->
+<section class="sec" id="firmware" data-t="فرم‌ور و تله‌متری">
+  <div class="sec-head reveal"><span class="num">بخش ۱۱</span><h2>فرم‌ور ESP32 و تله‌متری زنده</h2>
+    <p>فرم‌ور هر ثانیه یک خط JSON روی USB می‌فرستد. داشبورد زیر آن را به دو صورت نمایش می‌دهد: شبیه‌سازی (بدون سخت‌افزار) یا <b>اتصال واقعی</b> به برد با Web Serial در Chrome/Edge دسکتاپ.</p></div>
+  <div class="grid g2">
+    <div class="code reveal"><div class="code-h"><span>firmware/saffron_kit/saffron_kit.ino</span><a class="btn sm ghost" href="firmware/saffron_kit/saffron_kit.ino" download>⬇ دانلود</a></div><pre><code class="language-arduino" id="fw-code">در حال بارگذاری…</code></pre></div>
+    <div class="dash reveal">
+      <div class="dash-h"><span class="badge">📊 داشبورد ۸</span><h3>تله‌متری زنده: شبیه‌سازی یا برد واقعی</h3></div>
+      <div class="ctrls"><button class="btn sm" id="tm-sim">▶ شبیه‌سازی</button><button class="btn sm ghost" id="tm-serial">🔌 اتصال به ESP32 (Web Serial)</button>
+        <button class="btn sm ghost" id="tm-heat">🔥 هیتر: روشن</button><button class="btn sm ghost" id="tm-csv">⬇ CSV</button></div>
+      <div class="kpis" id="tm-kpis"></div>
+      <div id="ch-tm" class="chart"></div>
+      <div id="ch-tm2" class="chart short"></div>
+      <p class="desc" id="tm-status">آماده.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ۱۲. زیبای خفته ============ -->
+<section class="sec" id="beauties" data-t="زیبای خفته">
+  <div class="sec-head reveal"><span class="num">بخش ۱۲</span><h2>زیبای خفته‌های علم: مقاله‌هایی که دهه‌ها خوابیدند</h2>
+    <p>«زیبای خفته» (Sleeping Beauty) مقاله‌ای است که سال‌ها تقریباً دیده نمی‌شود و ناگهان با ارجاع یک «شاهزاده» بیدار می‌شود. وان‌رآن (۲۰۰۴) این نام را رایج کرد؛ پیش از او گارفیلد از «بازشناسی تأخیری» نوشته بود.
+      Ke و همکاران (PNAS، ۲۰۱۵) با بررسی ۲۲ میلیون مقاله نشان دادند این پدیده برخلاف تصور نادر نیست و برای آن «ضریب زیبایی» B تعریف کردند.</p></div>
+  <div class="grid g2">
+    <div class="glass reveal">
+      <h3>📐 ضریب زیبایی B</h3>
+      <p>اگر c<sub>t</sub> تعداد ارجاع در سال t پس از انتشار و t<sub>m</sub> سال بیشینه ارجاع باشد، خط مرجع از (0, c<sub>0</sub>) تا (t<sub>m</sub>, c<sub>t<sub>m</sub></sub>) کشیده می‌شود:</p>
+      <div>$$B=\sum_{t=0}^{t_m}\frac{\dfrac{c_{t_m}-c_0}{t_m}\,t+c_0-c_t}{\max(1,c_t)}$$</div>
+      <p>هرچه خواب طولانی‌تر و بیداری شدیدتر باشد، B بزرگ‌تر است. مقاله‌ای که بلافاصله پرارجاع شود، B نزدیک صفر یا منفی دارد. <b>زمان بیداری</b> سالی است که منحنی بیشترین فاصله را از این خط دارد.</p>
+      <div class="callout teal">نکته جالب برای ما: بسیاری از زیبای خفته‌ها در رشته‌ای غیر از رشته خودشان بیدار شده‌اند؛ آمار و شیمی سطح در قلب حسگرها و بینی الکترونیکی.</div>
+    </div>
+    <div class="dash">
+      <div class="dash-h"><span class="badge">📊 داشبورد ۹</span><h3>آزمایشگاه ضریب زیبایی (منحنی نمونه)</h3></div>
+      <p class="desc">این منحنی‌ها داده واقعی نیستند؛ یک منحنی نمونه می‌سازید تا رفتار B را ببینید.</p>
+      <div class="ctrls"><label class="ctrl">طول خواب (سال): <b id="sb-s">60</b><input type="range" id="sb-s-r" min="0" max="100" step="1" value="60"></label>
+        <label class="ctrl">ارجاع سالانه در خواب: <b id="sb-c0">1</b><input type="range" id="sb-c0-r" min="0" max="10" step="0.5" value="1"></label>
+        <label class="ctrl">شدت بیداری (بیشینه سالانه): <b id="sb-max">300</b><input type="range" id="sb-max-r" min="20" max="1500" step="10" value="300"></label></div>
+      <div id="ch-sb" class="chart short"></div><div class="kpis" id="sb-kpis"></div>
+    </div>
+  </div>
+  <h3 class="sub reveal">شش زیبای خفته و پیوند آن‌ها با حسگرهای این جلسه</h3>
+  <div class="grid g2" id="beauty-list"></div>
+</section>
+
+<!-- ============ ۱۳. مقالات زعفران ============ -->
+<section class="sec" id="saffron" data-t="مقالات زعفران">
+  <div class="sec-head reveal"><span class="num">بخش ۱۳</span><h2>پیشینه پژوهشی: بینی الکترونیکی و بینایی ماشین برای زعفران</h2>
+    <p>کیت ما نسخه میدانی و ارزان ایده‌ای است که پژوهشگران ایرانی در آزمایشگاه نشان داده‌اند.</p></div>
+  <div class="grid g3">
+    <div class="glass reveal tilt accent-violet"><h3>👃 ای‌نوز و تقلب زعفران</h3><p>Heidarbeigi و همکاران (International Journal of Food Properties، ۲۰۱۵) با بینی الکترونیکی، زعفران خالص را از نمونه‌های دارای خامه زرد، گلرنگ و کلاله ذرت رنگ‌شده جدا کردند. تحلیل با PCA و شبکه عصبی پس‌انتشار بود؛ همان PCA پیرسون، زیبای خفته ۱۹۰۱.</p></div>
+    <div class="glass reveal tilt accent-gold"><h3>👁 بینایی + بویایی</h3><p>Kiani، Minaei و Ghasemi-Varnamkhasti (Computers and Electronics in Agriculture، ۲۰۱۷) بینایی ماشین و بینی الکترونیکی را برای تشخیص تقلب زعفران تلفیق کردند: دقیقاً معماری «تصویر × گاز» کیت ما.</p></div>
+    <div class="glass reveal tilt accent-teal"><h3>📷 سامانه قابل‌حمل رنگ</h3><p>Minaei و همکاران (J. Applied Research on Medicinal and Aromatic Plants، ۲۰۱۷) یک سامانه خبره قابل‌حمل مبتنی بر بینایی ماشین برای ارزیابی کیفیت رنگ زعفران ارائه کردند.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <figure class="figure parallax-img reveal"><img src="images/11-android-otg.jpg" alt="اتصال گوشی" data-speed="0.1"><figcaption>گوشی: نمایشگر، دوربین، GPS و ذخیره‌ساز</figcaption></figure>
+    <figure class="figure parallax-img reveal"><img src="images/12-photo-protocol.jpg" alt="پروتکل عکاسی" data-speed="0.14"><figcaption>کارت رنگ مرجع در هر عکس: کالیبراسیون رنگ میدانی</figcaption></figure>
+    <figure class="figure parallax-img reveal"><img src="images/10-soldering.jpg" alt="لحیم‌کاری" data-speed="0.12"><figcaption>از برد سوراخ‌دار تا PCB اختصاصی</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ ۱۴. تمرین ============ -->
+<section class="sec" id="practice" data-t="تمرین و تحویل">
+  <div class="sec-head reveal"><span class="num">بخش ۱۴</span><h2>تمرین‌ها و خروجی گروه‌ها</h2></div>
+  <div class="grid g3">
+    <div class="glass reveal tilt"><h3>۱. پین‌اوت</h3><p>پنج پایه استفاده‌شده در کیت را با نقش، کانال ADC و هشدار هر یک گزارش کنید. چرا MQ-137 روی GPIO32 است و نه GPIO25؟</p></div>
+    <div class="glass reveal tilt"><h3>۲. بودجه عدم قطعیت</h3><p>با داشبورد ۲، عدم قطعیت گسترش‌یافته دمای گلبرگ را با ε صحیح و اشتباه محاسبه کنید. سهم غالب کدام است؟</p></div>
+    <div class="glass reveal tilt"><h3>۳. میدان دید</h3><p>برای MLX90614 BAA و DCI، حداکثر فاصله‌ای را که گل ۳ سانتی‌متری هنوز ۹۰٪ لکه را پر می‌کند حساب کنید.</p></div>
+    <div class="glass reveal tilt"><h3>۴. KiCad</h3><p>پروژه را باز کنید، فوت‌پرینت DevKit را بسازید، PCB دولایه 110×70mm طراحی کنید و Gerber بگیرید.</p></div>
+    <div class="glass reveal tilt"><h3>۵. چاپ و تلورانس</h3><p>مکعب کالیبراسیون را چاپ کنید؛ ابعاد و قطر سوراخ را با کولیس در ۵ تکرار اندازه بگیرید و میانگین ± انحراف معیار گزارش کنید.</p></div>
+    <div class="glass reveal tilt"><h3>۶. تله‌متری واقعی</h3><p>برد را با Web Serial وصل کنید، ۳ دقیقه منحنی پیش‌گرم MQ را ثبت و CSV را در Excel یا پایتون رسم کنید.</p></div>
+  </div>
+  <div class="callout" style="margin-top:20px">🏁 تحویل هر گروه: گزارش پین‌اوت + بودجه عدم قطعیت + پروژه KiCad با PCB + عکس قطعات چاپ‌شده + فایل CSV پیش‌گرم + یک صفحه درباره یک «زیبای خفته» در حوزه حسگر که خودتان پیدا کرده‌اید.</div>
+</section>
+
+<!-- ============ ۱۵. منابع ============ -->
+<section class="sec" id="refs" data-t="منابع">
+  <div class="sec-head reveal"><span class="num">بخش ۱۵</span><h2>منابع</h2></div>
+  <div class="glass reveal" style="direction:ltr;text-align:left;font-size:.86rem">
+    <ol style="padding-left:20px;line-height:2">
+      <li>Espressif Systems, <i>ESP32-WROOM-32 Datasheet</i> and <i>ESP32 Technical Reference Manual</i>; ESP-IDF ADC documentation. <a href="https://www.espressif.com/en/support/documents/technical-documents" target="_blank">espressif.com</a></li>
+      <li>Melexis, <i>MLX90614 family datasheet</i>. Aosong, <i>AM2302 (DHT22) datasheet</i>. Hanwei Electronics, <i>MQ-135 / MQ-3 technical data</i>. Winsen, <i>MQ-137 manual</i>.</li>
+      <li>JCGM 200:2012, <i>International Vocabulary of Metrology (VIM)</i>; JCGM 100:2008, <i>Guide to the Expression of Uncertainty in Measurement (GUM)</i>; ISO 5725-1.</li>
+      <li>Seiyama T., Kato A., Fujiishi K., Nagatani M. (1962). A new detector for gaseous components using semiconductive thin films. <i>Analytical Chemistry</i>, 34, 1502.</li>
+      <li>Neri G. (2015). First fifty years of chemoresistive gas sensors. <i>Chemosensors</i>, 3(1), 1.</li>
+      <li>Ke Q., Ferrara E., Radicchi F., Flammini A. (2015). Defining and identifying Sleeping Beauties in science. <i>PNAS</i>, 112(24), 7426–7431.</li>
+      <li>van Raan A. F. J. (2004). Sleeping Beauties in science. <i>Scientometrics</i>, 59(3), 467–472.</li>
+      <li>Heidarbeigi K. et al. (2015). Detection of adulteration in saffron samples using electronic nose. <i>Int. J. Food Properties</i>, 18(7), 1391–1401.</li>
+      <li>Kiani S., Minaei S., Ghasemi-Varnamkhasti M. (2017). Integration of computer vision and electronic nose as non-destructive systems for saffron adulteration detection. <i>Comput. Electron. Agric.</i>, 141, 46–53.</li>
+      <li>Minaei S., Kiani S., Ayyari M., Ghasemi-Varnamkhasti M. (2017). A portable computer-vision-based expert system for saffron color quality characterization. <i>J. Appl. Res. Med. Aromat. Plants</i>, 7, 124–130.</li>
+      <li>KiCad EDA documentation — <a href="https://docs.kicad.org" target="_blank">docs.kicad.org</a>; Web Serial API — <a href="https://developer.mozilla.org/docs/Web/API/Web_Serial_API" target="_blank">MDN</a>.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="slogan">همسویی علم و عمل برای آینده‌ای روشن</div>
+  جلسه هفدهم · درس سیستم‌های اندازه‌گیری و کنترل · مدرس: دکتر مسعود گوهری‌منش · دانشگاه تربت حیدریه
+</footer>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

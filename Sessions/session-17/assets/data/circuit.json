@@ -1,0 +1,2128 @@
+{
+ "blocks": [
+  {
+   "t": "POWER INPUT: USB-C 5V, PTC fuse, TVS, bulk caps",
+   "x1": 25.4,
+   "y1": 38.1,
+   "x2": 157.48,
+   "y2": 76.2
+  },
+  {
+   "t": "MQ HEATER HIGH-SIDE SWITCH (GPIO26 -> 2N7002 -> AO3401)",
+   "x1": 15.24,
+   "y1": 132.08,
+   "x2": 111.76,
+   "y2": 213.36
+  },
+  {
+   "t": "ESP32 DevKit V1 (30-pin): ADC1 for analog, I2C 21/22",
+   "x1": 160.02,
+   "y1": 78.74,
+   "x2": 264.16,
+   "y2": 175.26
+  },
+  {
+   "t": "GAS SENSORS: MQ-135 / MQ-3 / MQ-137 + 10k/20k divider + 100nF",
+   "x1": 264.16,
+   "y1": 35.56,
+   "x2": 365.76,
+   "y2": 170.18
+  },
+  {
+   "t": "IR TEMPERATURE (I2C 0x5A) + AIR T/RH (DHT22)",
+   "x1": 284.48,
+   "y1": 180.34,
+   "x2": 365.76,
+   "y2": 248.92
+  }
+ ],
+ "components": [
+  {
+   "ref": "J1",
+   "sym": "USB_C_Power",
+   "value": "USB-C 5V in",
+   "x": 50.8,
+   "y": 60.96,
+   "desc": "ورودی تغذیه USB-C فقط برق (از پاوربانک یا شارژر ۵ ولت). مقاومت‌های ۵٫۱k روی CC به منبع USB-C می‌گویند «من یک مصرف‌کننده‌ام» تا ۵ ولت را روشن کند.",
+   "block": "power",
+   "fp": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "w": 15.24,
+   "kind": "box",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "VBUS",
+     "x": 10.16,
+     "y": 3.81,
+     "side": "right",
+     "net": "VBUS_IN",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "CC1",
+     "x": 10.16,
+     "y": 1.27,
+     "side": "right",
+     "net": "CC1",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 3,
+     "name": "3",
+     "label": "CC2",
+     "x": 10.16,
+     "y": -1.27,
+     "side": "right",
+     "net": "CC2",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 4,
+     "name": "4",
+     "label": "GND",
+     "x": 10.16,
+     "y": -3.81,
+     "side": "right",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "R13",
+   "sym": "R",
+   "value": "5.1k",
+   "x": 73.66,
+   "y": 60.96,
+   "desc": "پایین‌کش CC1 — شناسایی مصرف‌کننده در استاندارد USB-C (Rd = 5.1kΩ).",
+   "block": "power",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "CC1",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "R14",
+   "sym": "R",
+   "value": "5.1k",
+   "x": 86.36,
+   "y": 60.96,
+   "desc": "پایین‌کش CC2 — برای کابل وارونه.",
+   "block": "power",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "CC2",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "F1",
+   "sym": "Fuse",
+   "value": "PTC 0.75A",
+   "x": 101.6,
+   "y": 60.96,
+   "desc": "فیوز قابل‌بازگشت (PTC): اگر جریان از حد بگذرد گرم و پرمقاومت می‌شود و پس از سرد شدن دوباره وصل می‌کند.",
+   "block": "power",
+   "fp": "Fuse:Fuse_1206_3216Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "VBUS_IN",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "+5V",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "D1",
+   "sym": "D_TVS",
+   "value": "SMBJ5.0A",
+   "x": 116.84,
+   "y": 60.96,
+   "desc": "دیود TVS: ضربه‌های ولتاژ (ESD، اتصال کابل) را به زمین می‌برد تا ESP32 و منبع آسیب نبینند.",
+   "block": "power",
+   "fp": "Diode_SMD:D_SMB",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "+5V",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "C1",
+   "sym": "CP",
+   "value": "100uF",
+   "x": 132.08,
+   "y": 60.96,
+   "desc": "خازن حجیم ورودی: افت ولتاژ لحظه‌ای هنگام روشن شدن هیترها و ارسال WiFi را جبران می‌کند.",
+   "block": "power",
+   "fp": "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "+5V",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "C2",
+   "sym": "C",
+   "value": "100nF",
+   "x": 147.32,
+   "y": 60.96,
+   "desc": "خازن دکوپلینگ فرکانس بالا روی ریل ۵ ولت.",
+   "block": "power",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "+5V",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "Q1",
+   "sym": "PMOS",
+   "value": "AO3401",
+   "x": 73.66,
+   "y": 160.02,
+   "desc": "سوییچ سمت بالای (high-side) هیترهای MQ: ماسفت کانال P. وقتی گیت پایین کشیده شود، ۵ ولت به هیترها می‌رسد.",
+   "block": "heater",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "w": 10.16,
+   "kind": "box",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "G",
+     "x": -7.62,
+     "y": 1.27,
+     "side": "left",
+     "net": "Q1_GATE",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "S",
+     "x": 7.62,
+     "y": 1.27,
+     "side": "right",
+     "net": "+5V",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 3,
+     "name": "3",
+     "label": "D",
+     "x": 7.62,
+     "y": -1.27,
+     "side": "right",
+     "net": "HEAT_5V",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "R1",
+   "sym": "R",
+   "value": "10k",
+   "x": 53.34,
+   "y": 149.86,
+   "desc": "بالاکش گیت Q1 به ۵ ولت: در حالت پیش‌فرض (بوت، ریست) هیترها خاموش می‌مانند.",
+   "block": "heater",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "+5V",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "Q1_GATE",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "Q2",
+   "sym": "NMOS",
+   "value": "2N7002",
+   "x": 48.26,
+   "y": 182.88,
+   "desc": "مبدل سطح: خروجی ۳٫۳ ولتی ESP32 نمی‌تواند گیت ماسفت P را که به ۵ ولت بالاکش شده مستقیم کنترل کند؛ Q2 گیت Q1 را به زمین می‌کشد.",
+   "block": "heater",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "w": 10.16,
+   "kind": "box",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "G",
+     "x": -7.62,
+     "y": 1.27,
+     "side": "left",
+     "net": "Q2_GATE",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 3,
+     "name": "3",
+     "label": "D",
+     "x": 7.62,
+     "y": 1.27,
+     "side": "right",
+     "net": "Q1_GATE",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "S",
+     "x": 7.62,
+     "y": -1.27,
+     "side": "right",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "R2",
+   "sym": "R",
+   "value": "1k",
+   "x": 27.94,
+   "y": 182.88,
+   "desc": "مقاومت سری گیت: محدودکردن جریان شارژ خازن گیت و نوسان.",
+   "block": "heater",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "HEAT_EN",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "Q2_GATE",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "R3",
+   "sym": "R",
+   "value": "100k",
+   "x": 38.1,
+   "y": 198.12,
+   "desc": "پایین‌کش گیت Q2: وقتی پایه ESP32 هنوز تعریف نشده (بوت) Q2 خاموش بماند.",
+   "block": "heater",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "Q2_GATE",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "C3",
+   "sym": "CP",
+   "value": "47uF",
+   "x": 96.52,
+   "y": 167.64,
+   "desc": "خازن نزدیک سنسورها برای جریان هجومی هیترها (Inrush).",
+   "block": "heater",
+   "fp": "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "HEAT_5V",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "U1",
+   "sym": "ESP32_DevKitV1_30",
+   "value": "ESP32 DevKit V1 (30-pin)",
+   "x": 203.2,
+   "y": 127.0,
+   "desc": "مغز کیت: ESP32-WROOM-32 روی DevKit V1 با مبدل USB-UART و رگولاتور 3.3V داخلی. سنسورهای آنالوگ فقط روی ADC1 نشسته‌اند تا با WiFi تداخل نکنند.",
+   "block": "mcu",
+   "fp": "SaffronKit:ESP32_DevKitV1_30pin_2x15_P2.54",
+   "w": 30.48,
+   "kind": "box",
+   "pins": [
+    {
+     "num": 1,
+     "name": "EN",
+     "label": "EN",
+     "x": -17.78,
+     "y": 17.78,
+     "side": "left",
+     "net": null,
+     "desc": "ریست (Enable). LOW = ریست تراشه. روی DevKit به دکمه EN و یک شبکه RC وصل است.",
+     "cat": "ctrl"
+    },
+    {
+     "num": 2,
+     "name": "GPIO36 / VP",
+     "label": "VP/IO36",
+     "x": -17.78,
+     "y": 15.24,
+     "side": "left",
+     "net": null,
+     "desc": "ورودی فقط؛ ADC1_CH0؛ بدون مقاومت pull داخلی. در این کیت آزاد.",
+     "cat": "adc1"
+    },
+    {
+     "num": 3,
+     "name": "GPIO39 / VN",
+     "label": "VN/IO39",
+     "x": -17.78,
+     "y": 12.7,
+     "side": "left",
+     "net": null,
+     "desc": "ورودی فقط؛ ADC1_CH3؛ بدون pull داخلی. آزاد.",
+     "cat": "adc1"
+    },
+    {
+     "num": 4,
+     "name": "GPIO34",
+     "label": "IO34",
+     "x": -17.78,
+     "y": 10.16,
+     "side": "left",
+     "net": "ADC_MQ135",
+     "desc": "ورودی فقط؛ ADC1_CH6. در کیت: ولتاژ تقسیم‌شده MQ-135.",
+     "cat": "used"
+    },
+    {
+     "num": 5,
+     "name": "GPIO35",
+     "label": "IO35",
+     "x": -17.78,
+     "y": 7.62,
+     "side": "left",
+     "net": "ADC_MQ3",
+     "desc": "ورودی فقط؛ ADC1_CH7. در کیت: MQ-3.",
+     "cat": "used"
+    },
+    {
+     "num": 6,
+     "name": "GPIO32",
+     "label": "IO32",
+     "x": -17.78,
+     "y": 5.08,
+     "side": "left",
+     "net": "ADC_MQ137",
+     "desc": "ADC1_CH4، Touch9، اتصال کریستال 32kHz. در کیت: MQ-137.",
+     "cat": "used"
+    },
+    {
+     "num": 7,
+     "name": "GPIO33",
+     "label": "IO33",
+     "x": -17.78,
+     "y": 2.54,
+     "side": "left",
+     "net": null,
+     "desc": "ADC1_CH5، Touch8. آزاد برای سنسور آنالوگ چهارم (مثلاً رطوبت خاک).",
+     "cat": "adc1"
+    },
+    {
+     "num": 8,
+     "name": "GPIO25",
+     "label": "IO25",
+     "x": -17.78,
+     "y": 0.0,
+     "side": "left",
+     "net": null,
+     "desc": "DAC1 (۸ بیتی)، ADC2_CH8. ADC2 هنگام روشن بودن WiFi قابل استفاده نیست.",
+     "cat": "adc2"
+    },
+    {
+     "num": 9,
+     "name": "GPIO26",
+     "label": "IO26",
+     "x": -17.78,
+     "y": -2.54,
+     "side": "left",
+     "net": "HEAT_EN",
+     "desc": "DAC2، ADC2_CH9. در کیت: HEAT_EN — فرمان روشن/خاموش هیترها (خروجی دیجیتال، پس مشکلی با WiFi ندارد).",
+     "cat": "used"
+    },
+    {
+     "num": 10,
+     "name": "GPIO27",
+     "label": "IO27",
+     "x": -17.78,
+     "y": -5.08,
+     "side": "left",
+     "net": null,
+     "desc": "ADC2_CH7، Touch7. آزاد.",
+     "cat": "adc2"
+    },
+    {
+     "num": 11,
+     "name": "GPIO14",
+     "label": "IO14",
+     "x": -17.78,
+     "y": -7.62,
+     "side": "left",
+     "net": null,
+     "desc": "ADC2_CH6، HSPI CLK. در لحظه بوت سیگنال PWM خروجی می‌دهد.",
+     "cat": "adc2"
+    },
+    {
+     "num": 12,
+     "name": "GPIO12 / MTDI",
+     "label": "IO12",
+     "x": -17.78,
+     "y": -10.16,
+     "side": "left",
+     "net": null,
+     "desc": "پایه Strapping: سطح آن در بوت ولتاژ فلش را تعیین می‌کند. اگر در بوت HIGH باشد، ممکن است برد بوت نشود. بالاکش نکنید.",
+     "cat": "strap"
+    },
+    {
+     "num": 13,
+     "name": "GPIO13",
+     "label": "IO13",
+     "x": -17.78,
+     "y": -12.7,
+     "side": "left",
+     "net": null,
+     "desc": "ADC2_CH4، HSPI MOSI. آزاد.",
+     "cat": "adc2"
+    },
+    {
+     "num": 14,
+     "name": "GND",
+     "label": "GND",
+     "x": -17.78,
+     "y": -15.24,
+     "side": "left",
+     "net": "GND",
+     "desc": "زمین.",
+     "cat": "pwr"
+    },
+    {
+     "num": 15,
+     "name": "VIN",
+     "label": "VIN",
+     "x": -17.78,
+     "y": -17.78,
+     "side": "left",
+     "net": "+5V",
+     "desc": "ورودی ۵ ولت به رگولاتور داخلی (معمولاً AMS1117-3.3). در کیت به ریل +5V وصل است.",
+     "cat": "used"
+    },
+    {
+     "num": 16,
+     "name": "GPIO23",
+     "label": "IO23",
+     "x": 17.78,
+     "y": 17.78,
+     "side": "right",
+     "net": null,
+     "desc": "VSPI MOSI. آزاد.",
+     "cat": "gpio"
+    },
+    {
+     "num": 17,
+     "name": "GPIO22",
+     "label": "IO22/SCL",
+     "x": 17.78,
+     "y": 15.24,
+     "side": "right",
+     "net": "I2C_SCL",
+     "desc": "SCL پیش‌فرض I2C در Arduino. در کیت: کلاک MLX90614.",
+     "cat": "used"
+    },
+    {
+     "num": 18,
+     "name": "TX0 / GPIO1",
+     "label": "TX0/IO1",
+     "x": 17.78,
+     "y": 12.7,
+     "side": "right",
+     "net": null,
+     "desc": "UART0 TX — به مبدل USB متصل است و جریان JSON به گوشی از همین مسیر می‌رود. استفاده نکنید.",
+     "cat": "uart"
+    },
+    {
+     "num": 19,
+     "name": "RX0 / GPIO3",
+     "label": "RX0/IO3",
+     "x": 17.78,
+     "y": 10.16,
+     "side": "right",
+     "net": null,
+     "desc": "UART0 RX — مسیر برنامه‌ریزی و فرمان از گوشی.",
+     "cat": "uart"
+    },
+    {
+     "num": 20,
+     "name": "GPIO21",
+     "label": "IO21/SDA",
+     "x": 17.78,
+     "y": 7.62,
+     "side": "right",
+     "net": "I2C_SDA",
+     "desc": "SDA پیش‌فرض I2C. در کیت: داده MLX90614.",
+     "cat": "used"
+    },
+    {
+     "num": 21,
+     "name": "GPIO19",
+     "label": "IO19",
+     "x": 17.78,
+     "y": 5.08,
+     "side": "right",
+     "net": null,
+     "desc": "VSPI MISO. آزاد.",
+     "cat": "gpio"
+    },
+    {
+     "num": 22,
+     "name": "GPIO18",
+     "label": "IO18",
+     "x": 17.78,
+     "y": 2.54,
+     "side": "right",
+     "net": null,
+     "desc": "VSPI CLK. آزاد.",
+     "cat": "gpio"
+    },
+    {
+     "num": 23,
+     "name": "GPIO5",
+     "label": "IO5",
+     "x": 17.78,
+     "y": 0.0,
+     "side": "right",
+     "net": null,
+     "desc": "پایه Strapping (زمان‌بندی SDIO) و VSPI CS؛ در بوت PWM می‌دهد.",
+     "cat": "strap"
+    },
+    {
+     "num": 24,
+     "name": "TX2 / GPIO17",
+     "label": "TX2/IO17",
+     "x": 17.78,
+     "y": -2.54,
+     "side": "right",
+     "net": null,
+     "desc": "UART2 TX — مناسب برای ماژول GPS یا LoRa.",
+     "cat": "uart"
+    },
+    {
+     "num": 25,
+     "name": "RX2 / GPIO16",
+     "label": "RX2/IO16",
+     "x": 17.78,
+     "y": -5.08,
+     "side": "right",
+     "net": null,
+     "desc": "UART2 RX.",
+     "cat": "uart"
+    },
+    {
+     "num": 26,
+     "name": "GPIO4",
+     "label": "IO4",
+     "x": 17.78,
+     "y": -7.62,
+     "side": "right",
+     "net": "DHT_DATA",
+     "desc": "ADC2_CH0، Touch0. در کیت: داده DHT22.",
+     "cat": "used"
+    },
+    {
+     "num": 27,
+     "name": "GPIO2",
+     "label": "IO2",
+     "x": 17.78,
+     "y": -10.16,
+     "side": "right",
+     "net": null,
+     "desc": "پایه Strapping؛ LED آبی روی برد. برای ورود به حالت دانلود باید LOW یا شناور باشد.",
+     "cat": "strap"
+    },
+    {
+     "num": 28,
+     "name": "GPIO15 / MTDO",
+     "label": "IO15",
+     "x": 17.78,
+     "y": -12.7,
+     "side": "right",
+     "net": null,
+     "desc": "پایه Strapping؛ کنترل لاگ بوت روی UART0.",
+     "cat": "strap"
+    },
+    {
+     "num": 29,
+     "name": "GND",
+     "label": "GND",
+     "x": 17.78,
+     "y": -15.24,
+     "side": "right",
+     "net": "GND",
+     "desc": "زمین.",
+     "cat": "pwr"
+    },
+    {
+     "num": 30,
+     "name": "3V3",
+     "label": "3V3",
+     "x": 17.78,
+     "y": -17.78,
+     "side": "right",
+     "net": "+3V3",
+     "desc": "خروجی رگولاتور 3.3 ولت برد. در کیت: تغذیه MLX90614 و DHT22. هرگز ۵ ولت به این پایه ندهید.",
+     "cat": "used"
+    }
+   ]
+  },
+  {
+   "ref": "C7",
+   "sym": "C",
+   "value": "10uF",
+   "x": 243.84,
+   "y": 165.1,
+   "desc": "خازن ذخیره ریل 3.3V برای جریان‌های لحظه‌ای سنسورها.",
+   "block": "mcu",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "+3V3",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "C8",
+   "sym": "C",
+   "value": "100nF",
+   "x": 254.0,
+   "y": 165.1,
+   "desc": "دکوپلینگ 3.3V نزدیک سنسورهای I2C.",
+   "block": "mcu",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "+3V3",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "M1",
+   "sym": "MQ_Module",
+   "value": "MQ-135",
+   "x": 337.82,
+   "y": 55.88,
+   "desc": "ماژول MQ-135 (کیفیت هوا/NH3/VOC). هیتر داخلی ۵ ولت ~۱۵۰mA. خروجی AO ولتاژ روی مقاومت بار RL است و تا ۵ ولت بالا می‌رود.",
+   "block": "sensors",
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+   "w": 15.24,
+   "kind": "box",
+   "pins": [
+    {
+     "num": 1,
+     "name": "VCC",
+     "label": "VCC",
+     "x": -10.16,
+     "y": 1.27,
+     "side": "left",
+     "net": "HEAT_5V",
+     "desc": "VCC — تغذیه ۵ ولت هیتر و مدار مقایسه‌گر.",
+     "cat": "mod"
+    },
+    {
+     "num": 2,
+     "name": "GND",
+     "label": "GND",
+     "x": -10.16,
+     "y": -1.27,
+     "side": "left",
+     "net": "GND",
+     "desc": "GND — زمین.",
+     "cat": "mod"
+    },
+    {
+     "num": 3,
+     "name": "DO",
+     "label": "DO",
+     "x": 10.16,
+     "y": 1.27,
+     "side": "right",
+     "net": null,
+     "desc": "DO — خروجی دیجیتال مقایسه‌گر LM393 با آستانه پتانسیومتر روی ماژول. در کیت استفاده نشده.",
+     "cat": "mod"
+    },
+    {
+     "num": 4,
+     "name": "AO",
+     "label": "AO",
+     "x": 10.16,
+     "y": -1.27,
+     "side": "right",
+     "net": "MQ135_AO",
+     "desc": "AO — خروجی آنالوگ: ولتاژ روی مقاومت بار RL. با افزایش گاز، Rs کم و AO زیاد می‌شود.",
+     "cat": "mod"
+    }
+   ]
+  },
+  {
+   "ref": "R4",
+   "sym": "R",
+   "value": "10k",
+   "x": 299.72,
+   "y": 50.8,
+   "desc": "بالای تقسیم‌کننده: ۵V × 20/(10+20) = 3.33V — محافظت ورودی 3.3V ESP32.",
+   "block": "sensors",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "MQ135_AO",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "ADC_MQ135",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "R5",
+   "sym": "R",
+   "value": "20k",
+   "x": 284.48,
+   "y": 63.5,
+   "desc": "پایین تقسیم‌کننده ولتاژ MQ-135.",
+   "block": "sensors",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "ADC_MQ135",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "C4",
+   "sym": "C",
+   "value": "100nF",
+   "x": 274.32,
+   "y": 63.5,
+   "desc": "با مقاومت معادل ۶٫۷k یک فیلتر پایین‌گذر RC با فرکانس قطع ~۲۴۰Hz و ذخیره بار برای نمونه‌بردار ADC می‌سازد.",
+   "block": "sensors",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "ADC_MQ135",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "M2",
+   "sym": "MQ_Module",
+   "value": "MQ-3",
+   "x": 337.82,
+   "y": 101.6,
+   "desc": "ماژول MQ-3 (الکل/ترکیبات فرار). همان ساختار MQ-135 با لایه حسگر متفاوت.",
+   "block": "sensors",
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+   "w": 15.24,
+   "kind": "box",
+   "pins": [
+    {
+     "num": 1,
+     "name": "VCC",
+     "label": "VCC",
+     "x": -10.16,
+     "y": 1.27,
+     "side": "left",
+     "net": "HEAT_5V",
+     "desc": "VCC — تغذیه ۵ ولت هیتر و مدار مقایسه‌گر.",
+     "cat": "mod"
+    },
+    {
+     "num": 2,
+     "name": "GND",
+     "label": "GND",
+     "x": -10.16,
+     "y": -1.27,
+     "side": "left",
+     "net": "GND",
+     "desc": "GND — زمین.",
+     "cat": "mod"
+    },
+    {
+     "num": 3,
+     "name": "DO",
+     "label": "DO",
+     "x": 10.16,
+     "y": 1.27,
+     "side": "right",
+     "net": null,
+     "desc": "DO — خروجی دیجیتال مقایسه‌گر LM393 با آستانه پتانسیومتر روی ماژول. در کیت استفاده نشده.",
+     "cat": "mod"
+    },
+    {
+     "num": 4,
+     "name": "AO",
+     "label": "AO",
+     "x": 10.16,
+     "y": -1.27,
+     "side": "right",
+     "net": "MQ3_AO",
+     "desc": "AO — خروجی آنالوگ: ولتاژ روی مقاومت بار RL. با افزایش گاز، Rs کم و AO زیاد می‌شود.",
+     "cat": "mod"
+    }
+   ]
+  },
+  {
+   "ref": "R6",
+   "sym": "R",
+   "value": "10k",
+   "x": 299.72,
+   "y": 96.52,
+   "desc": "تقسیم‌کننده ولتاژ MQ-3 (بالا).",
+   "block": "sensors",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "MQ3_AO",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "ADC_MQ3",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "R7",
+   "sym": "R",
+   "value": "20k",
+   "x": 284.48,
+   "y": 109.22,
+   "desc": "تقسیم‌کننده ولتاژ MQ-3 (پایین).",
+   "block": "sensors",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "ADC_MQ3",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "C5",
+   "sym": "C",
+   "value": "100nF",
+   "x": 274.32,
+   "y": 109.22,
+   "desc": "فیلتر RC ورودی ADC (MQ-3).",
+   "block": "sensors",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "ADC_MQ3",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "M3",
+   "sym": "MQ_Module",
+   "value": "MQ-137",
+   "x": 337.82,
+   "y": 147.32,
+   "desc": "ماژول MQ-137 (آمونیاک NH3).",
+   "block": "sensors",
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+   "w": 15.24,
+   "kind": "box",
+   "pins": [
+    {
+     "num": 1,
+     "name": "VCC",
+     "label": "VCC",
+     "x": -10.16,
+     "y": 1.27,
+     "side": "left",
+     "net": "HEAT_5V",
+     "desc": "VCC — تغذیه ۵ ولت هیتر و مدار مقایسه‌گر.",
+     "cat": "mod"
+    },
+    {
+     "num": 2,
+     "name": "GND",
+     "label": "GND",
+     "x": -10.16,
+     "y": -1.27,
+     "side": "left",
+     "net": "GND",
+     "desc": "GND — زمین.",
+     "cat": "mod"
+    },
+    {
+     "num": 3,
+     "name": "DO",
+     "label": "DO",
+     "x": 10.16,
+     "y": 1.27,
+     "side": "right",
+     "net": null,
+     "desc": "DO — خروجی دیجیتال مقایسه‌گر LM393 با آستانه پتانسیومتر روی ماژول. در کیت استفاده نشده.",
+     "cat": "mod"
+    },
+    {
+     "num": 4,
+     "name": "AO",
+     "label": "AO",
+     "x": 10.16,
+     "y": -1.27,
+     "side": "right",
+     "net": "MQ137_AO",
+     "desc": "AO — خروجی آنالوگ: ولتاژ روی مقاومت بار RL. با افزایش گاز، Rs کم و AO زیاد می‌شود.",
+     "cat": "mod"
+    }
+   ]
+  },
+  {
+   "ref": "R8",
+   "sym": "R",
+   "value": "10k",
+   "x": 299.72,
+   "y": 142.24,
+   "desc": "تقسیم‌کننده ولتاژ MQ-137 (بالا).",
+   "block": "sensors",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "MQ137_AO",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "ADC_MQ137",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "R9",
+   "sym": "R",
+   "value": "20k",
+   "x": 284.48,
+   "y": 154.94,
+   "desc": "تقسیم‌کننده ولتاژ MQ-137 (پایین).",
+   "block": "sensors",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "ADC_MQ137",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "C6",
+   "sym": "C",
+   "value": "100nF",
+   "x": 274.32,
+   "y": 154.94,
+   "desc": "فیلتر RC ورودی ADC (MQ-137).",
+   "block": "sensors",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "ADC_MQ137",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "GND",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "M4",
+   "sym": "MLX90614_GY906",
+   "value": "MLX90614 (GY-906)",
+   "x": 337.82,
+   "y": 203.2,
+   "desc": "دماسنج فروسرخ بدون تماس. خروجی دیجیتال SMBus (سازگار با I2C) با آدرس پیش‌فرض 0x5A. ماژول GY-906 رگولاتور و مقاومت‌های بالاکش دارد.",
+   "block": "sensors",
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+   "w": 15.24,
+   "kind": "box",
+   "pins": [
+    {
+     "num": 1,
+     "name": "VIN",
+     "label": "VIN",
+     "x": -10.16,
+     "y": 1.27,
+     "side": "left",
+     "net": "+3V3",
+     "desc": "VIN — تغذیه (ماژول GY-906 رگولاتور دارد؛ اینجا 3.3V).",
+     "cat": "mod"
+    },
+    {
+     "num": 2,
+     "name": "GND",
+     "label": "GND",
+     "x": -10.16,
+     "y": -1.27,
+     "side": "left",
+     "net": "GND",
+     "desc": "GND — زمین.",
+     "cat": "mod"
+    },
+    {
+     "num": 3,
+     "name": "SCL",
+     "label": "SCL",
+     "x": 10.16,
+     "y": 1.27,
+     "side": "right",
+     "net": "I2C_SCL",
+     "desc": "SCL — کلاک SMBus/I2C، حداکثر 100kHz.",
+     "cat": "mod"
+    },
+    {
+     "num": 4,
+     "name": "SDA",
+     "label": "SDA",
+     "x": 10.16,
+     "y": -1.27,
+     "side": "right",
+     "net": "I2C_SDA",
+     "desc": "SDA — داده SMBus/I2C؛ آدرس پیش‌فرض 0x5A.",
+     "cat": "mod"
+    }
+   ]
+  },
+  {
+   "ref": "R10",
+   "sym": "R",
+   "value": "4.7k",
+   "x": 297.18,
+   "y": 190.5,
+   "desc": "بالاکش SCL — خط I2C از نوع درین‌باز است. اگر ماژول خودش بالاکش دارد، این قطعه نصب نشود (DNP).",
+   "block": "sensors",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "+3V3",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "I2C_SCL",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "R11",
+   "sym": "R",
+   "value": "4.7k",
+   "x": 307.34,
+   "y": 190.5,
+   "desc": "بالاکش SDA (اختیاری/DNP).",
+   "block": "sensors",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "+3V3",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "I2C_SDA",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  },
+  {
+   "ref": "M5",
+   "sym": "DHT22",
+   "value": "DHT22 / AM2302",
+   "x": 337.82,
+   "y": 236.22,
+   "desc": "سنسور دما و رطوبت هوا با پروتکل تک‌سیمه اختصاصی؛ حداقل ۲ ثانیه بین دو خوانش.",
+   "block": "sensors",
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+   "w": 15.24,
+   "kind": "box",
+   "pins": [
+    {
+     "num": 1,
+     "name": "VCC",
+     "label": "VCC",
+     "x": -10.16,
+     "y": 1.27,
+     "side": "left",
+     "net": "+3V3",
+     "desc": "VCC — تغذیه 3.3 تا 6 ولت.",
+     "cat": "mod"
+    },
+    {
+     "num": 4,
+     "name": "GND",
+     "label": "GND",
+     "x": -10.16,
+     "y": -1.27,
+     "side": "left",
+     "net": "GND",
+     "desc": "GND — زمین.",
+     "cat": "mod"
+    },
+    {
+     "num": 2,
+     "name": "DATA",
+     "label": "DATA",
+     "x": 10.16,
+     "y": 1.27,
+     "side": "right",
+     "net": "DHT_DATA",
+     "desc": "DATA — خط داده تک‌سیمه با بالاکش 10kΩ.",
+     "cat": "mod"
+    },
+    {
+     "num": 3,
+     "name": "NC",
+     "label": "NC",
+     "x": 10.16,
+     "y": -1.27,
+     "side": "right",
+     "net": null,
+     "desc": "NC — بدون اتصال.",
+     "cat": "mod"
+    }
+   ]
+  },
+  {
+   "ref": "R12",
+   "sym": "R",
+   "value": "10k",
+   "x": 307.34,
+   "y": 226.06,
+   "desc": "بالاکش خط داده DHT22.",
+   "block": "sensors",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "w": 0,
+   "kind": "two",
+   "pins": [
+    {
+     "num": 1,
+     "name": "1",
+     "label": "~",
+     "x": 0,
+     "y": 3.81,
+     "side": "top",
+     "net": "+3V3",
+     "desc": "",
+     "cat": "pass"
+    },
+    {
+     "num": 2,
+     "name": "2",
+     "label": "~",
+     "x": 0,
+     "y": -3.81,
+     "side": "bottom",
+     "net": "DHT_DATA",
+     "desc": "",
+     "cat": "pass"
+    }
+   ]
+  }
+ ],
+ "nets": {
+  "VBUS_IN": {
+   "desc": "۵ ولت خام کانکتور USB-C پیش از فیوز.",
+   "pins": [
+    [
+     "J1",
+     1
+    ],
+    [
+     "F1",
+     1
+    ]
+   ]
+  },
+  "CC1": {
+   "desc": "پایه پیکربندی USB-C ۱.",
+   "pins": [
+    [
+     "J1",
+     2
+    ],
+    [
+     "R13",
+     1
+    ]
+   ]
+  },
+  "CC2": {
+   "desc": "پایه پیکربندی USB-C ۲.",
+   "pins": [
+    [
+     "J1",
+     3
+    ],
+    [
+     "R14",
+     1
+    ]
+   ]
+  },
+  "GND": {
+   "desc": "زمین مشترک همه مدارها.",
+   "pins": [
+    [
+     "J1",
+     4
+    ],
+    [
+     "R13",
+     2
+    ],
+    [
+     "R14",
+     2
+    ],
+    [
+     "D1",
+     2
+    ],
+    [
+     "C1",
+     2
+    ],
+    [
+     "C2",
+     2
+    ],
+    [
+     "Q2",
+     2
+    ],
+    [
+     "R3",
+     2
+    ],
+    [
+     "C3",
+     2
+    ],
+    [
+     "U1",
+     14
+    ],
+    [
+     "U1",
+     29
+    ],
+    [
+     "C7",
+     2
+    ],
+    [
+     "C8",
+     2
+    ],
+    [
+     "M1",
+     2
+    ],
+    [
+     "R5",
+     2
+    ],
+    [
+     "C4",
+     2
+    ],
+    [
+     "M2",
+     2
+    ],
+    [
+     "R7",
+     2
+    ],
+    [
+     "C5",
+     2
+    ],
+    [
+     "M3",
+     2
+    ],
+    [
+     "R9",
+     2
+    ],
+    [
+     "C6",
+     2
+    ],
+    [
+     "M4",
+     2
+    ],
+    [
+     "M5",
+     4
+    ]
+   ]
+  },
+  "+5V": {
+   "desc": "ریل اصلی ۵ ولت پس از فیوز و TVS؛ تغذیه VIN برد ESP32 و ورودی سوییچ هیتر.",
+   "pins": [
+    [
+     "F1",
+     2
+    ],
+    [
+     "D1",
+     1
+    ],
+    [
+     "C1",
+     1
+    ],
+    [
+     "C2",
+     1
+    ],
+    [
+     "Q1",
+     2
+    ],
+    [
+     "R1",
+     1
+    ],
+    [
+     "U1",
+     15
+    ]
+   ]
+  },
+  "Q1_GATE": {
+   "desc": "گیت ماسفت P؛ HIGH = هیتر خاموش، LOW = روشن.",
+   "pins": [
+    [
+     "Q1",
+     1
+    ],
+    [
+     "R1",
+     2
+    ],
+    [
+     "Q2",
+     3
+    ]
+   ]
+  },
+  "HEAT_5V": {
+   "desc": "۵ ولت سوییچ‌شده هیترهای سه سنسور MQ (~۴۵۰mA در مجموع).",
+   "pins": [
+    [
+     "Q1",
+     3
+    ],
+    [
+     "C3",
+     1
+    ],
+    [
+     "M1",
+     1
+    ],
+    [
+     "M2",
+     1
+    ],
+    [
+     "M3",
+     1
+    ]
+   ]
+  },
+  "Q2_GATE": {
+   "desc": "گیت ماسفت N مبدل سطح.",
+   "pins": [
+    [
+     "Q2",
+     1
+    ],
+    [
+     "R2",
+     2
+    ],
+    [
+     "R3",
+     1
+    ]
+   ]
+  },
+  "HEAT_EN": {
+   "desc": "فرمان روشن‌کردن هیترها از GPIO26 (HIGH = روشن).",
+   "pins": [
+    [
+     "R2",
+     1
+    ],
+    [
+     "U1",
+     9
+    ]
+   ]
+  },
+  "ADC_MQ135": {
+   "desc": "ولتاژ تقسیم‌شده (حداکثر ۳٫۳۳V) به GPIO34 / ADC1_CH6.",
+   "pins": [
+    [
+     "U1",
+     4
+    ],
+    [
+     "R4",
+     2
+    ],
+    [
+     "R5",
+     1
+    ],
+    [
+     "C4",
+     1
+    ]
+   ]
+  },
+  "ADC_MQ3": {
+   "desc": "ولتاژ تقسیم‌شده به GPIO35 / ADC1_CH7.",
+   "pins": [
+    [
+     "U1",
+     5
+    ],
+    [
+     "R6",
+     2
+    ],
+    [
+     "R7",
+     1
+    ],
+    [
+     "C5",
+     1
+    ]
+   ]
+  },
+  "ADC_MQ137": {
+   "desc": "ولتاژ تقسیم‌شده به GPIO32 / ADC1_CH4.",
+   "pins": [
+    [
+     "U1",
+     6
+    ],
+    [
+     "R8",
+     2
+    ],
+    [
+     "R9",
+     1
+    ],
+    [
+     "C6",
+     1
+    ]
+   ]
+  },
+  "I2C_SCL": {
+   "desc": "کلاک I2C (GPIO22).",
+   "pins": [
+    [
+     "U1",
+     17
+    ],
+    [
+     "M4",
+     3
+    ],
+    [
+     "R10",
+     2
+    ]
+   ]
+  },
+  "I2C_SDA": {
+   "desc": "داده I2C (GPIO21).",
+   "pins": [
+    [
+     "U1",
+     20
+    ],
+    [
+     "M4",
+     4
+    ],
+    [
+     "R11",
+     2
+    ]
+   ]
+  },
+  "DHT_DATA": {
+   "desc": "خط داده تک‌سیمه DHT22 (GPIO4).",
+   "pins": [
+    [
+     "U1",
+     26
+    ],
+    [
+     "M5",
+     2
+    ],
+    [
+     "R12",
+     2
+    ]
+   ]
+  },
+  "+3V3": {
+   "desc": "خروجی رگولاتور 3.3V روی برد DevKit؛ تغذیه MLX و DHT22.",
+   "pins": [
+    [
+     "U1",
+     30
+    ],
+    [
+     "C7",
+     1
+    ],
+    [
+     "C8",
+     1
+    ],
+    [
+     "M4",
+     1
+    ],
+    [
+     "R10",
+     1
+    ],
+    [
+     "R11",
+     1
+    ],
+    [
+     "M5",
+     1
+    ],
+    [
+     "R12",
+     1
+    ]
+   ]
+  },
+  "MQ135_AO": {
+   "desc": "خروجی آنالوگ MQ-135 (۰ تا ۵ ولت).",
+   "pins": [
+    [
+     "M1",
+     4
+    ],
+    [
+     "R4",
+     1
+    ]
+   ]
+  },
+  "MQ3_AO": {
+   "desc": "خروجی آنالوگ MQ-3 (۰ تا ۵ ولت).",
+   "pins": [
+    [
+     "M2",
+     4
+    ],
+    [
+     "R6",
+     1
+    ]
+   ]
+  },
+  "MQ137_AO": {
+   "desc": "خروجی آنالوگ MQ-137 (۰ تا ۵ ولت).",
+   "pins": [
+    [
+     "M3",
+     4
+    ],
+    [
+     "R8",
+     1
+    ]
+   ]
+  }
+ }
+}
